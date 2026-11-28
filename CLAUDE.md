@@ -49,6 +49,10 @@
   reaplica a visibilidade — algo escondeu o post da Clear Pool às 13:03 de 24/11 e o vigia desfaz isso sozinho (testado:
   escondido → visível em <1 s). Fora da rotina o curl também funciona. Credencial OAuth2 "Basecamp OAuth"; falha → e-mail
   "[URGENTE] Basecamp" (401 = Reconnect). Comentário em post que o cliente já vê herda a visibilidade: não precisa.
+- **Basecamp: marcar como lido** (28/11): `get_my_notifications` traz ~25 KB por notificação (100 = 500 KB). Usar o n8n
+  "Basecamp - nao lidas" (`U7qiAr3rJelimLtB`): `POST https://n8n.valenteai.cloud/webhook/bc-unreads-3d9e1f7a52c84b06` `{}` → lista
+  compacta (sgid, título, projeto, autor, trecho); com `{"readables": [sgid…]}` marca lido (até 100 por chamada; na rotina,
+  pelo conector n8n `execute_workflow` como o bc-visible). O Gmail lido NÃO marca o Basecamp como lido.
 - **App do cliente = "Pool Profits"** (Pedro 18/11): a agência paga o app próprio (é o LeadConnector com a nossa marca; o
   cliente não precisa saber). Nunca citar "LeadConnector"/"HighLevel" ao cliente/time de cliente. Links: App Store
   `https://apps.apple.com/us/app/pool-profits/id6744033579`, Google Play

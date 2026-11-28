@@ -8,18 +8,16 @@ comento quem/o quê e ajusto o prazo — nada fica vencido sem dono. Uma linha p
 combinar antes.
 
 ## Aberto hoje
-- 28/11: Pool Keepers: Pedro manda o link do Zoom (call seg 30/11 13h BRT) + "aprovado" no aviso ao Nathan (rascunho no thread [Aprovar] 27/11 19:11). 86bd4kucg (integrações GBP/GA/Ads) → 4/12, Frank/Val na tela.
-- 27/11: sub-conta "ABC Pools" (`olefWlhtsz2k8pVA7zcp`) = teste (Pedro 27/11 "apaga"), vazia (0 contatos/usuários/cards; backup/abc-pools). DELETE da sub-conta bloqueado na rotina → Pedro apaga no painel ou responde "apaga a sub-conta ABC Pools" (thread revisão 26/11).
+- 30/11 seg 13h BRT: call Pool Keepers (Nathan, Meet https://meet.google.com/tcg-oqsy-rhs). Aviso dos fluxos de lead + link enviados 28/11 (cc Frank).
 - 26/11: Corolla site novo no ar (forms do CRM, SSL go ok; testes 17/11 com tags) → conferir card + aviso ao Josh no 1º lead real (`86bcyw37n`, 1/12).
 - 18/11: Success Team + Ed (automação de SEO): propus tratar na mid-week de hoje 16h BRT (1 PM CT); levar ideias.
 - 19/11: Bonneville Ads (`86bcwer98`, Val): fluxos publicados; lead form mapeado + Active; ligação e SMS reais conferidos e
   apagados. Send Data não existe mais no Google Ads (Val) → campanha ativa; validar no 1º lead real (contato/tags/card/avisos) e confirmar à Val.
 
-- 23/11 Clear Pool Tucson loop de SMS: corrigido. Guarda na frota (tag `owner - no sms alert` no contato de quem recebe o aviso + filtro no "Inbound SMS - Notify Owner"): explicado de novo 27/11, esperando "sim/não" do Pedro (thread revisão 26/11).
+- Guarda contra loop de SMS (Pedro "sim" 28/11): `scripts/pp_sms_loop_guard.py` aplicado na frota Pool Profits + Pool Duck + Snapshot (tag `owner - no sms alert` no contato de quem recebe o aviso + filtro no gatilho do "Inbound SMS - Notify Owner"). Conta nova: rodar `pp_sms_loop_guard.py apply --only "<conta>"` depois do `pp_sms_alert`.
 - 24/11 Pool Shack Google Lead Form (Val): fluxo publicado; Pedro já ligou/mapeou (não pedir mais) → conferir o 1º lead real e avisar a Val.
 - Snapshot Pool Profits: /contact-us do "New A2P Verification" vem com formId "none" ("Unable to find form" → revisão A2P 14/23, Cleverblu 24/11). Pôr no `pp_new_account` o ajuste para o "Landing Page - Optin Form" da conta (e corrigir no Snapshot).
 - 24/11 Pool Duck Winter Garden: V9 carregado (Pedro), 0 contatos. Esperando o Ed (e-mail 24/11 21h UTC): e-mail/celular da Cibele + número → criar usuário, ligações/avisos (padrão Odessa, `pd_wc_phase2.py` env PD_*), testar, guia. Auditoria 19/11 itens 1–7 (`86bd5n0h3`).
-- 24/11 **Poolheads Thanksgiving**: no ar, testado, post ao Felipe visível (10544821551), Frank avisado. ramos por data (26–27/11) se desligam sozinhos; **seg 30/11: `python3 scripts/ph_thanksgiving.py off`** (limpeza).
 - 25/11 Clear Pool: Derek escolheu "normal" (não gostou da voz IA) → `cp_holiday_vm.py off` feito 25/11 17h UTC (MP3 dele de volta, call_check 0 ERRO), respondido no Basecamp (10547538723). Se ele mandar gravação própria (arquivo no Basecamp): subir na mídia (`/medias/files/`) e trocar o `audioUrl` do "Record voicemail" do IVR SPAM Detection nas datas pedidas. Auditoria 19/11 itens 1–7 (`86bd5n0h3`) → 26/11 com a auditoria semanal.
 - 25/11 **BluVantage ligações** (Paul via Frank): caixa postal pessoal do Fred conta como atendida → Paul não toca; fora do horário sem voicemail depois do Ring Paul. Post 10547794300 (visível) com opção 1 (Paul+Fred juntos após Vanessa) / 2 (Vanessa→Paul→Fred) + voicemail fora do horário. Resposta do Paul → GET+backup, mudar o "Sequential Call Routing" (`9698c659`), call_check, ligação de teste (Pedro). Obs.: if/else depois do Ring Paul checa `1.dialCallStatus` (Fred) — corrigir para `2.` junto.
 - 25/11 **Poolheads George** (Frank): George é 2º toque, mas toda ligação foi 'atendida' no celular do Felipe em 3–14 s → George nunca tocou. Perguntei ao Frank qual o Felipe quer a partir de seg 30/11: 1 George primeiro / 2 os dois juntos → mudar "Business Hours Call Routing" (`4bdf1654`, passos 975225d8/864a8b68; incluir o celular do George +13468147771 como no Felipe), call_check, teste.
