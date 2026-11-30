@@ -8,6 +8,7 @@ comento quem/o quê e ajusto o prazo — nada fica vencido sem dono. Uma linha p
 combinar antes.
 
 ## Aberto hoje
+- 30/11 **Corolla + Clear Pool Google Ads** (Val, `86bcp75bk` / `86bc6vvha`): revisão feita (`pp_ads_audit.py`). Prontos e testados, escrita bloqueada na rotina → [Aprovar] ao Pedro: `pp_ads_leadflows.py corolla apply` (Lead Form + SMS 252-600-2066), `pp_ads_leadflows.py clearpool apply` (Lead Form), `pp_won_conv.py hhXkAONzl78btBsxb35f --conversion "Converted Lead - GHL" --apply` e `pp_won_conv.py ghUi89uCpNyNunNpbtAt --apply` (re-entry off). Passo do Pedro: envio real nas 2 LPs da Corolla e nas 2 da Clear Pool com foto → conferir, apagar, confirmar à Val.
 - 26/11: Corolla site novo no ar (forms do CRM, SSL go ok; testes 17/11 com tags) → conferir card + aviso ao Josh no 1º lead real (`86bcyw37n`, 1/12).
 - 18/11: Success Team + Ed (automação de SEO): propus tratar na mid-week de hoje 16h BRT (1 PM CT); levar ideias.
 - 19/11: Bonneville Ads (`86bcwer98`, Val): fluxos publicados; lead form mapeado + Active; ligação e SMS reais conferidos e
