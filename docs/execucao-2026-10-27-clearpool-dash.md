@@ -1789,3 +1789,4 @@ Bonneville. Backups em `backup/west-coast-pool-care/` e `backup/capital-lawn-poo
 - Inbox 30/11 15h: **Aqua Clear** (Alex→Frank, GBP verificado) — sem me marcar, sem resposta; review link/Review Request já com o place. Lido (Gmail + Basecamp, + Poolheads/Felipe).
 - Inbox 30/11 15h30 UTC: 4 follow-ups da Val pós-Thanksgiving (Odessa/Matthew, Reign/Stephen, Clear Pool/Derek, Poolheads/Felipe — Google Ads, + Corolla no Basecamp) — sem me marcar, não é CRM → sem resposta; Gmail + Basecamp lidos, ledger done.
 - Inbox 30/11 15h46 UTC: Corolla Basecamp "Google Ads" (Val→Josh, aprovação das 2 landing pages) — sem me marcar, não é CRM → sem resposta; Gmail lido, Basecamp 0 não lidas, ledger done (1a22d145bd836151).
+- Inbox 30/11 16h UTC: Corolla Basecamp "Google Ads" — Josh aprovou as 2 LPs da Val ("lets move forward") — não me marca, não é CRM → sem resposta; Gmail + Basecamp lidos, ledger done (1a22d2ef4f1c9ecf).
