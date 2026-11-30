@@ -1787,3 +1787,4 @@ Bonneville. Backups em `backup/west-coast-pool-care/` e `backup/capital-lawn-poo
 - Inbox 30/11 14h30 UTC: o item pedro_reply 1a22cd03051fd861 era a minha própria confirmação do token (o n8n leu como resposta do Pedro) → nada a fazer; ledger done, sweep 0 pendentes.
 - Inbox 30/11 15h UTC: Poolheads Basecamp "Google Ads" — Felipe aprovou as landing pages para a Val (Google Ads = Val responde, não me marcou) → sem resposta minha; Gmail lido, ledger done.
 - Inbox 30/11 15h: **Aqua Clear** (Alex→Frank, GBP verificado) — sem me marcar, sem resposta; review link/Review Request já com o place. Lido (Gmail + Basecamp, + Poolheads/Felipe).
+- Inbox 30/11 15h30 UTC: 4 follow-ups da Val pós-Thanksgiving (Odessa/Matthew, Reign/Stephen, Clear Pool/Derek, Poolheads/Felipe — Google Ads, + Corolla no Basecamp) — sem me marcar, não é CRM → sem resposta; Gmail + Basecamp lidos, ledger done.
