@@ -47,8 +47,9 @@
   que `visible_to_clients` = true; senão e-mail ao Pedro. O webhook guarda o post na tabela n8n "Basecamp Visible Posts"
   (`n0wKfvJQD64aHQaH`) e o vigia "Basecamp - manter visivel ao cliente" (`60GANo1enQkUUXDP`, a cada 15 min, 30 dias)
   reaplica a visibilidade — algo escondeu o post da Clear Pool às 13:03 de 24/11 e o vigia desfaz isso sozinho (testado:
-  escondido → visível em <1 s). Fora da rotina o curl também funciona. Credencial OAuth2 "Basecamp OAuth"; falha → e-mail
-  "[URGENTE] Basecamp" (401 = Reconnect). Comentário em post que o cliente já vê herda a visibilidade: não precisa.
+  escondido → visível em <1 s). Fora da rotina o curl também funciona. Credencial OAuth2 "Basecamp OAuth". Erro temporário do Basecamp (522 Cloudflare, 30/11): o webhook tenta 3x (5 s) e só
+  então responde `{"ok":false,"status":N}` (HTTP 200: o proxy Easypanel troca 502 pela página dele) + e-mail; o vigia NÃO
+  avisa 5xx (tenta de novo em 15 min) e só manda e-mail em 401/403 (= Reconnect na credencial), no máximo 1 por hora. Comentário em post que o cliente já vê herda a visibilidade: não precisa.
 - **Basecamp: marcar como lido** (28/11): `get_my_notifications` traz ~25 KB por notificação (100 = 500 KB). Usar o n8n
   "Basecamp - nao lidas" (`U7qiAr3rJelimLtB`): `POST https://n8n.valenteai.cloud/webhook/bc-unreads-3d9e1f7a52c84b06` `{}` → lista
   compacta (sgid, título, projeto, autor, trecho); com `{"readables": [sgid…]}` marca lido (até 100 por chamada; na rotina,
