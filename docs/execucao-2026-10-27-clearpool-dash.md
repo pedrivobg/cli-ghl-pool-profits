@@ -1786,3 +1786,4 @@ Bonneville. Backups em `backup/west-coast-pool-care/` e `backup/capital-lawn-poo
 - Inbox 30/11 14h UTC: Pedro renovou o token do ClickUp ("feito") → `cu_mark_read.py --sweep` saída 0 (2 limpos, 0 pendentes); confirmado no fio (resposta não lida). Token anterior durou ~3 dias (27→30/11). Ledger done.
 - Inbox 30/11 14h30 UTC: o item pedro_reply 1a22cd03051fd861 era a minha própria confirmação do token (o n8n leu como resposta do Pedro) → nada a fazer; ledger done, sweep 0 pendentes.
 - Inbox 30/11 15h UTC: Poolheads Basecamp "Google Ads" — Felipe aprovou as landing pages para a Val (Google Ads = Val responde, não me marcou) → sem resposta minha; Gmail lido, ledger done.
+- Inbox 30/11 15h: **Aqua Clear** (Alex→Frank, GBP verificado) — sem me marcar, sem resposta; review link/Review Request já com o place. Lido (Gmail + Basecamp, + Poolheads/Felipe).
