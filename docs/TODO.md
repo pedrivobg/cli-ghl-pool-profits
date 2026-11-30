@@ -8,7 +8,6 @@ comento quem/o quê e ajusto o prazo — nada fica vencido sem dono. Uma linha p
 combinar antes.
 
 ## Aberto hoje
-- 30/11 seg 13h BRT: call Pool Keepers (Nathan, Meet https://meet.google.com/tcg-oqsy-rhs). Aviso dos fluxos de lead + link enviados 28/11 (cc Frank).
 - 26/11: Corolla site novo no ar (forms do CRM, SSL go ok; testes 17/11 com tags) → conferir card + aviso ao Josh no 1º lead real (`86bcyw37n`, 1/12).
 - 18/11: Success Team + Ed (automação de SEO): propus tratar na mid-week de hoje 16h BRT (1 PM CT); levar ideias.
 - 19/11: Bonneville Ads (`86bcwer98`, Val): fluxos publicados; lead form mapeado + Active; ligação e SMS reais conferidos e
@@ -114,7 +113,7 @@ contas antigas para ver com o time e Pool Duck LWR/Odessa (fase 2 depois de quin
 - **Ed (25/11) — SMS imediato em toda ligação de lead nova: APROVADO** (Ed 25/11 18:39): vai para quem atende o telefone em cada conta
   (usuários que a linha toca hoje), não só o dono; BluVantage → Vanessa (Paul não). Respondi ao Ed (confirmo quando testado).
   Falta: montar (fleet), teste ZZ, `pp_line_audit.py` antes/depois, `pp_call_check`, confirmar ao Ed (`86bd349d8`). GID/Legion/Pooltexx/Clear Conceptz = inativas.
-- **Skimmer/Pool Keepers**: call seg 30/11 8 AM PT = 13h BRT (Zoom: link do Pedro, ainda não veio). Opção A no ar 27/11 e testada (`pk_form_card.py`, `pk_lead_flows.py`: form RSM0 → card; ligação atendida/perdida + "Inbound SMS - New Lead" → card + SMS ao Nathan; "Skimmer Note - Existing Customer" → tag; leads pulam spam/dnd/existing customer). Rascunho de aviso ao Nathan em [Aprovar] (thread 1a213b1b0c9cd053). Conferir o 1º SMS de entrada real.
+- **Skimmer/Pool Keepers**: call feita 30/11. Nathan quer manter a Skimmer dona da conversao (form do site → lead na Skimmer, aprovacao do orcamento → cliente). [Aprovar] ao Pedro 30/11 (msg 1a22d681b51bc394): nota CustomerAdded/Active move o card para Won (estender "Skimmer Note - Existing Customer", draft + ZZ TEST), Lead conversion GHL→Skimmer off, conferir o que poe o lead do site na Skimmer antes de mexer. Fluxos de lead (opcao A) no ar desde 27/11; conferir o 1o SMS de entrada real.
 - **Cleverblu – site novo (`86bd66w02`)**: no ar desde 26–27/11 (Kinsta); http/https/www e link do sticker (UTMs) ok 27/11. GTM-NG5R54QZ manda para G-HWLQW7F0YQ, não G-X8ZK57LS47 → pedi ao Success Team (Group DM 27/11; eles abriram 86bd7bj63, GTM ainda sem a X8ZK às 19h UTC) para incluir a X8ZK ou confirmar; depois GA4 Realtime (source sticker) e mandar ao Nomar onde ver (sticker / qr).
 - **Cleverblu – calculadora + forms (Nomar 26/11, Basecamp 10550875653)**: respondido 27/11 (comentário 10553285056). Site (página /instant-quote/, menu, botões, preços, link) = Atif via Frank (DM 27/11; posso fazer se preferirem). Meu: `86bd7bqdw` (1/12) — fluxo inbound webhook "Website Instant Quote - New Lead" (tag por leadType, card com preço, SMS+e-mail ao Nomar) → submitUrl ao Atif; 3 forms do CRM com keep_redirect; 3 envios de teste ao Nomar com a página no ar.
 - **Cleverblu A2P**: enviado 24/11 (23/23), brand PENDING → acompanhar aprovação (1–5 dias úteis) e vincular o número.
