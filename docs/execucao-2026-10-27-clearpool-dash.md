@@ -1804,3 +1804,4 @@ Bonneville. Backups em `backup/west-coast-pool-care/` e `backup/capital-lawn-poo
 - Nathan: respostas M1-M17 enviadas (1a2320c62d8011fd, cc Frank) + pedido dos destinatários dos avisos. Val avisada nas 2 tarefas; Frank no thread da Pool Time.
 - Playbook Skimmer + CRM (6 p.) para Frank e Ed: `scripts/pp_skimmer_playbook_pdf.py` → `reports/skimmer/Skimmer-CRM-Integration-Playbook.pdf`, e-mail 1a2323c008350fbe (frank@, sales@).
 - Gmail: 5 [Aprovar]/[Passo seu] lidos, ZZ TEST da Corolla na lixeira; Basecamp 0 não lidas; ClickUp sweep 0 pendentes.
+- Inbox 1/12 15h40 UTC: Pool Duck LWR Basecamp 'Marketing Meeting' (Connie quer call sobre marketing) → sem tag e fora do CRM: sem resposta (Frank/Success Team), Gmail e Basecamp lidos. Ledger 1 linha.
