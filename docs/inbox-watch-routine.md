@@ -161,3 +161,37 @@ sexta 13/11 que tinham ficado de fora captados. O ledger evita repetir item já 
   de idade em e-mail nem ClickUp) e manda todo item de ação na mesma rodada (sem segurar médios). A regra dos 5 min é da
   rotina: nenhuma resposta a uma pessoa sai antes de 5 min do `received_at` do item (antes o n8n esperava 5 min para
   captar: o "aprovado" das 12h56 só seria visto às 14h).
+
+## Proatividade com o time (item "proactive-checkin-<data>", seg–sex a partir das 11h BRT; Pedro 1/12)
+O time (Frank, Val, Ed) pediu: quando fica muito tempo sem nada entre eles e o Pedro, o Pedro puxa a conversa. Uma
+mensagem curta, humana, diferente toda vez, perguntando se precisam de algo, se viram uma entrega sem resposta, se o
+cliente deu retorno de uma automação nova. Nunca robótica, nunca template.
+
+Quem e onde: Frank (ClickUp `94490678`, DM), Val (ClickUp `100439911`, DM), Ed (sem ClickUp: e-mail, o endereço que ele
+usou por último com o Pedro — sales@poolprofits.com ou ed@poolduck.com; conferir no Gmail).
+
+1. **Silêncio** por pessoa: última troca de trabalho entre ela e o Pedro em qualquer canal (ClickUp DM/threads/comentários,
+   Basecamp interno, e-mail). Só manda se **2 dias úteis ou mais** sem nada E o último check-in dela (tabela n8n "Team
+   Check-ins" `yIT8qv7N3IdDEAbG`) tem **3 dias úteis ou mais**. No máximo 1 pessoa por dia; se duas se qualificam, a mais
+   antiga. Nunca sexta depois das 12h, véspera de feriado dos EUA ou se a pessoa avisou que está fora.
+2. **Assunto real** (obrigatório; sem assunto real, não manda): olhar ledger (`wb0SlsU03MQ4xdgv`), `docs/TODO.md`, log e
+   ClickUp e escolher 1–2 de:
+   - entrega do Pedro para essa pessoa sem resposta há 2+ dias (link curto ou nome da tarefa);
+   - automação/página nova entregue a um cliente dela → "o cliente comentou algo?";
+   - pergunta dela que ficou parada do lado dela (sem cobrar: "quando der");
+   - algo que vem aí (lançamento, cliente novo, campanha da Val) → "quer que eu já adiante X?";
+   - oferta concreta de revisão (ex.: conferir os leads da semana de um cliente dela, revisar uma LP antes de subir).
+   Nada que o Pedro deva entregar e não entregou; nada de cliente que a pessoa não acompanha.
+3. **Variar de verdade**: ler os últimos 6 check-ins da pessoa na tabela; a nova mensagem não pode repetir abertura,
+   ângulo (`angle`: entrega / feedback do cliente / oferta de ajuda / próximo passo / curiosidade sobre o cliente /
+   novidade útil), estrutura nem fecho. Proibido: "just checking in", "circling back", "touching base", "hope you're
+   doing well", "per my last", listas, negrito, mais de 1 emoji. 2–4 frases, inglês natural, primeira pessoa, como o
+   Pedro escreve no chat (pode começar direto no assunto, pode citar o cliente pelo nome, pode ser uma pergunta só).
+   Ex. de tom (NÃO copiar): "Hey Val, did Josh say anything about the Corolla leads this week? The first one came in
+   Monday and he called her back in 2 minutes. Happy to pull a quick lead report for him if that helps."
+4. **Enviar** (regra dos 5 min não se aplica: não é resposta): ClickUp `clickup_send_chat_message` com `user_ids` [id]
+   (DM); Ed por e-mail (assunto curto e específico, sem "check-in"). Gravar linha na tabela: person, channel, sent_at,
+   message_ref (id da mensagem), angle, topics, text, got_reply false. Ledger: linha `done` com item_id do item.
+5. **Resposta**: quando a pessoa responder, é item normal do inbox (tratar o pedido); a rotina marca `got_reply` true na
+   linha. Duas sem resposta seguidas para a mesma pessoa → próxima só depois de 5 dias úteis e por outro canal.
+6. Nada vai ao Pedro por causa disso (só se a resposta pedir decisão dele).

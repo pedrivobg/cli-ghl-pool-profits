@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__ClickUp",
+      "mcp__ClickUp__*",
+      "mcp__Gmail",
+      "mcp__Gmail__*",
+      "mcp__Basecamp",
+      "mcp__Basecamp__*",
+      "mcp__n8n",
+      "mcp__n8n__*",
+      "mcp__Google_Drive__*"
+    ]
+  }
+}
