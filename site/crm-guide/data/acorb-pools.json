@@ -5,7 +5,7 @@
     "slug": "acorb-pools",
     "name": "ACORB POOLS",
     "owner_first": "Gonzalo",
-    "business_phone": "(832) 830-2811",
+    "business_phone": "(832) 818-8584",
     "city": "Sugar Land, TX",
     "location_id": "aGbVqAxRmOcXMlUWOPb4"
   },
@@ -180,7 +180,7 @@
           "code": "M3",
           "channel": "sms",
           "when": "1 day after you move the card to “No Response - Follow Up”",
-          "text": "Hey [First name], still thinking about getting your pool cleaned? We'd love to help! Give us a call at (832) 830-2811 or text us back.",
+          "text": "Hey [First name], still thinking about getting your pool cleaned? We'd love to help! Give us a call at (832) 818-8584 or text us back.",
           "editable": true
         },
         {
@@ -194,7 +194,7 @@
           "code": "M5",
           "channel": "sms",
           "when": "7 days after you move the card to “No Response - Follow Up”, if they haven't replied",
-          "text": "Hi [First name]! We understand now might not be the best time, but if you ever need pool cleaning or maintenance, we're here - ACORB POOLS, (832) 830-2811",
+          "text": "Hi [First name]! We understand now might not be the best time, but if you ever need pool cleaning or maintenance, we're here - ACORB POOLS, (832) 818-8584",
           "editable": true
         }
       ]
@@ -215,7 +215,7 @@
           "code": "M7",
           "channel": "sms",
           "when": "3 days after you move the card to “Quote Sent”, if they haven't replied",
-          "text": "Hi [First name], still deciding? Your quote from ACORB POOLS is ready whenever you are. Just reply here or call us at (832) 830-2811 if you have any questions!",
+          "text": "Hi [First name], still deciding? Your quote from ACORB POOLS is ready whenever you are. Just reply here or call us at (832) 818-8584 if you have any questions!",
           "editable": true
         }
       ]
@@ -229,7 +229,7 @@
           "code": "M8",
           "channel": "sms",
           "when": "Right after you move the card to “No Show”",
-          "text": "Hi [First name], we missed you today! We had a pool service appointment scheduled. Would you like to reschedule? Reply here or call us at (832) 830-2811 🏊",
+          "text": "Hi [First name], we missed you today! We had a pool service appointment scheduled. Would you like to reschedule? Reply here or call us at (832) 818-8584 🏊",
           "editable": true
         },
         {
@@ -251,14 +251,14 @@
           "channel": "email",
           "when": "Right after you move the card to “Won - Weekly Pool Service”",
           "subject": "Welcome to ACORB POOLS!",
-          "text": "[First name],\nWelcome aboard! We're thrilled to have you as part of the ACORB POOLS family.\nHere's what you can expect from us:\n✅ Consistent, reliable service every visit\n✅ Chemical balancing and water testing\n✅ Equipment inspections included\n✅ Direct communication with your technician\nYour first service will be scheduled shortly. If you have any questions before then, don't hesitate to reach out.\n📞 (832) 830-2811\n📧 info@acorbllc.com\nLooking forward to keeping your pool crystal clear!\nGonzalo\nACORB POOLS",
+          "text": "[First name],\nWelcome aboard! We're thrilled to have you as part of the ACORB POOLS family.\nHere's what you can expect from us:\n✅ Consistent, reliable service every visit\n✅ Chemical balancing and water testing\n✅ Equipment inspections included\n✅ Direct communication with your technician\nYour first service will be scheduled shortly. If you have any questions before then, don't hesitate to reach out.\n📞 (832) 818-8584\n📧 info@acorbllc.com\nLooking forward to keeping your pool crystal clear!\nGonzalo\nACORB POOLS",
           "editable": true
         },
         {
           "code": "M11",
           "channel": "sms",
           "when": "2 minutes after you move the card to “Won - Weekly Pool Service” (weekdays 9am–5pm)",
-          "text": "Hi [First name]! Welcome to ACORB POOLS! 🏊 We're excited to have you on board. Your first service will be scheduled shortly. Questions? Call us at (832) 830-2811",
+          "text": "Hi [First name]! Welcome to ACORB POOLS! 🏊 We're excited to have you on board. Your first service will be scheduled shortly. Questions? Call us at (832) 818-8584",
           "editable": true
         }
       ]
@@ -307,7 +307,7 @@
           "code": "M17",
           "channel": "sms",
           "when": "Right after they leave you a Google review of 3 stars or less",
-          "text": "Hi [First name], we're sorry to hear about your experience with ACORB POOLS. We'd love to make it right. Can we give you a call? (832) 830-2811",
+          "text": "Hi [First name], we're sorry to hear about your experience with ACORB POOLS. We'd love to make it right. Can we give you a call? (832) 818-8584",
           "editable": true
         }
       ]
@@ -322,7 +322,7 @@
           "channel": "email",
           "when": "2 days after the card moves to “Lost” (weekdays 9am–5pm)",
           "subject": "Mind sharing some quick feedback, [First name]?",
-          "text": "[First name],\nI know you went a different direction with your pool care and as the business owner I wanted to ask you for a favor. Do you mind letting us know why you chose to go with someone else?\nI am always looking for feedback on how I can make my company stronger and will value any feedback you give us.\nIf you have 30 seconds to spare, just reply to this email or give us a call at (832) 830-2811.\nGonzalo\nACORB POOLS",
+          "text": "[First name],\nI know you went a different direction with your pool care and as the business owner I wanted to ask you for a favor. Do you mind letting us know why you chose to go with someone else?\nI am always looking for feedback on how I can make my company stronger and will value any feedback you give us.\nIf you have 30 seconds to spare, just reply to this email or give us a call at (832) 818-8584.\nGonzalo\nACORB POOLS",
           "editable": true
         },
         {
@@ -330,7 +330,7 @@
           "channel": "email",
           "when": "92 days after the card moves to “Lost” (weekdays 9am–5pm)",
           "subject": "How's your pool service going, [First name]?",
-          "text": "[First name],\nYou spoke to my company a while back and were interested in pool service, but we weren't able to earn your business.\nHow has your current company been performing? Are they doing the following:\n- Before & After pics every week\n- Weekly report with chemical readings\n- Sharing the status of your pool equipment\n- Leaving your yard clean\nIf not, ask them why. Our customers know the details about every single visit we make at their pool. If you're feeling left in the dark about what your pool guy is doing, come experience the ACORB POOLS difference.\nGonzalo\nACORB POOLS\n(832) 830-2811",
+          "text": "[First name],\nYou spoke to my company a while back and were interested in pool service, but we weren't able to earn your business.\nHow has your current company been performing? Are they doing the following:\n- Before & After pics every week\n- Weekly report with chemical readings\n- Sharing the status of your pool equipment\n- Leaving your yard clean\nIf not, ask them why. Our customers know the details about every single visit we make at their pool. If you're feeling left in the dark about what your pool guy is doing, come experience the ACORB POOLS difference.\nGonzalo\nACORB POOLS\n(832) 818-8584",
           "editable": true
         }
       ]
@@ -344,21 +344,21 @@
           "code": "M20",
           "channel": "sms",
           "when": "Right after you start a win-back campaign",
-          "text": "Hi [First name]! It's been a while since we've had the pleasure of servicing your pool. We'd love to have you back at ACORB POOLS! Reply here or call (832) 830-2811 🏊",
+          "text": "Hi [First name]! It's been a while since we've had the pleasure of servicing your pool. We'd love to have you back at ACORB POOLS! Reply here or call (832) 818-8584 🏊",
           "editable": true
         },
         {
           "code": "M21",
           "channel": "sms",
           "when": "3 days after you start a win-back campaign",
-          "text": "Hey [First name], just checking in! We're running some great deals on pool service this month. Interested in getting your pool back in top shape? Just reply here or call us at (832) 830-2811.",
+          "text": "Hey [First name], just checking in! We're running some great deals on pool service this month. Interested in getting your pool back in top shape? Just reply here or call us at (832) 818-8584.",
           "editable": true
         },
         {
           "code": "M22",
           "channel": "sms",
           "when": "7 days after you start a win-back campaign",
-          "text": "Last message from us, [First name]! If you ever need pool service again, we're here. ACORB POOLS. Call us at (832) 830-2811",
+          "text": "Last message from us, [First name]! If you ever need pool service again, we're here. ACORB POOLS. Call us at (832) 818-8584",
           "editable": true
         },
         {
@@ -366,7 +366,7 @@
           "channel": "email",
           "when": "Right after you start a win-back campaign",
           "subject": "We miss you, [First name]! Here's a free inspection",
-          "text": "[First name],\nIt's been a while since we've had the pleasure of caring for your pool, and we wanted to reach out personally.\nAt ACORB POOLS, we pride ourselves on consistent, reliable service, and we'd love to have you back.\nAs a returning customer, we're happy to offer you a complimentary pool inspection on your first visit back. No strings attached.\nReady to get your pool back in top shape?\n📞 Call us: (832) 830-2811\nHope to hear from you soon!\nGonzalo\nACORB POOLS",
+          "text": "[First name],\nIt's been a while since we've had the pleasure of caring for your pool, and we wanted to reach out personally.\nAt ACORB POOLS, we pride ourselves on consistent, reliable service, and we'd love to have you back.\nAs a returning customer, we're happy to offer you a complimentary pool inspection on your first visit back. No strings attached.\nReady to get your pool back in top shape?\n📞 Call us: (832) 818-8584\nHope to hear from you soon!\nGonzalo\nACORB POOLS",
           "editable": true
         },
         {
@@ -374,7 +374,7 @@
           "channel": "email",
           "when": "3 days after you start a win-back campaign",
           "subject": "How's your pool been, [First name]?",
-          "text": "[First name],\nJust checking in to see how your pool has been.\nIf your current service isn't meeting your expectations, we'd love the chance to show you what ACORB POOLS can do.\nOur clients enjoy:\n✅ Consistent weekly visits\n✅ Detailed chemical reports\n✅ Equipment inspections every visit\n✅ Direct communication with their technician\nGive us a shot, reply to this email or give us a call for a free estimate.\nGonzalo\nACORB POOLS\n(832) 830-2811",
+          "text": "[First name],\nJust checking in to see how your pool has been.\nIf your current service isn't meeting your expectations, we'd love the chance to show you what ACORB POOLS can do.\nOur clients enjoy:\n✅ Consistent weekly visits\n✅ Detailed chemical reports\n✅ Equipment inspections every visit\n✅ Direct communication with their technician\nGive us a shot, reply to this email or give us a call for a free estimate.\nGonzalo\nACORB POOLS\n(832) 818-8584",
           "editable": true
         },
         {
@@ -382,7 +382,7 @@
           "channel": "email",
           "when": "7 days after you start a win-back campaign",
           "subject": "One last note from ACORB POOLS",
-          "text": "[First name],\nThis will be our last follow-up. We don't want to overwhelm your inbox!\nIf you ever need pool service in the future, ACORB POOLS will be here. We'd love to earn your business back.\nGonzalo\nACORB POOLS\n(832) 830-2811",
+          "text": "[First name],\nThis will be our last follow-up. We don't want to overwhelm your inbox!\nIf you ever need pool service in the future, ACORB POOLS will be here. We'd love to earn your business back.\nGonzalo\nACORB POOLS\n(832) 818-8584",
           "editable": true
         }
       ]
