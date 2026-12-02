@@ -1,0 +1,16 @@
+{
+ "location": "aGbVqAxRmOcXMlUWOPb4",
+ "source": "ACORB POOLS (Gonzalo), CRM guide answers 02/12/2026 (acorb-720f961c): M5 his text verbatim; M1-M4, M6-M25 OK.",
+ "placeholders": {
+  "[First name]": "{{contact.first_name}}"
+ },
+ "messages": [
+  {
+   "workflow": "No Response Follow-up",
+   "step": "SMS 3",
+   "code": "M5",
+   "by": "Gonzalo (CRM guide 02/12)",
+   "text": "Hi [First name]! We understand that now might not be the best time, but whenever you need professional and reliable pool cleaning or maintenance, we're here to help! Feel free to call, text, or email us. We'd love the opportunity to take care of your pool!\n\nACORB POOLS\nPhone: (832) 818-8584\nEmail: info@acorbllc.com\nWebsite: www.acorbpools.com"
+  }
+ ]
+}
