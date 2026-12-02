@@ -41,7 +41,8 @@ TAGS = ["new lead", "instant quote", "instant quote - residential", "instant quo
         "instant quote - commercial"]
 P = '<p style="margin:0px;font-family:verdana,geneva,sans-serif;font-size:16px;">{}</p>'
 
-DETAILS = ("Pool: " + W % "poolType" + " · " + W % "poolSize" + " · Plan: " + W % "plan"
+DETAILS = ("Property type: " + W % "propertyType" + " · Needs: " + W % "serviceNeeded" + "\n"
+           + "Pool: " + W % "poolType" + " · " + W % "poolSize" + " · Plan: " + W % "plan"
            + " · Spa: " + W % "attachedSpa" + " · Heavy trees: " + W % "heavyTreeDebris"
            + "\nPreferred start: " + W % "preferredStart" + " · Access: " + W % "accessNotes"
            + "\nProperty: " + W % "propertyName" + " · Role: " + W % "role" + " · Pools/spas: " + W % "poolsAndSpas"
@@ -78,7 +79,7 @@ def card() -> dict:
 
 
 SMS = ("💰 NEW INSTANT QUOTE - " + W % "leadType" + "\n\nName: {{contact.name}}\nPhone: {{contact.phone}}\n"
-       "Email: {{contact.email}}\nZIP: " + W % "zip" + "\nQuote: $" + W % "quotedMonthly" + "/mo\nPool: "
+       "Email: {{contact.email}}\nZIP: " + W % "zip" + "\nQuote: $" + W % "quotedMonthly" + "/mo\nNeeds: " + W % "serviceNeeded" + " (" + W % "propertyType" + ")\nPool: "
        + W % "poolType" + ", " + W % "poolSize" + ", " + W % "plan" + "\nProperty: " + W % "propertyName"
        + "\n\nSource: Website Instant Quote")
 
@@ -86,6 +87,7 @@ SMS = ("💰 NEW INSTANT QUOTE - " + W % "leadType" + "\n\nName: {{contact.name}
 def alerts(test_to: str | None) -> list[dict]:
     lines = ["<strong>💰 NEW INSTANT QUOTE FROM YOUR WEBSITE</strong>", "Type: " + W % "leadType",
              "Name: {{contact.name}}", "Phone: {{contact.phone}}", "Email: {{contact.email}}",
+             "Property type: " + W % "propertyType" + " · What they need: " + W % "serviceNeeded",
              "Address: " + W % "street" + ", " + W % "city" + " " + W % "zip",
              "Quoted price: $" + W % "quotedMonthly" + "/month (" + W % "trial" + ")",
              "Pool: " + W % "poolType" + " · " + W % "poolSize" + " · " + W % "plan",
@@ -192,7 +194,7 @@ def upsert(a: Agency, tpl: list[dict]) -> str:
 
 
 BASE = {"source": "Website instant quote", "phone": "", "street": "100 Test Way", "city": "Altamonte Springs",
-        "agreedToTerms": True, "smsConsent": False, "submittedAt": "2026-12-01T18:00:00Z"}
+        "agreedToTerms": True, "smsConsent": False, "propertyType": "Home", "serviceNeeded": "Weekly service", "submittedAt": "2026-12-01T18:00:00Z"}
 SAMPLES = {
     "instant quote - residential": {**BASE, "leadType": "Residential weekly service", "poolType": "Screened pool",
                                     "poolSize": "Medium", "plan": "Full service", "attachedSpa": True,
@@ -207,6 +209,7 @@ SAMPLES = {
                                       "email": "zz-cb-out@example.com", "phone": "+14075550192", "zip": "34747",
                                       "city": "Kissimmee", "message": "Test - outside route"},
     "instant quote - commercial": {**BASE, "leadType": "Commercial", "poolType": "Commercial",
+                                   "propertyType": "Commercial", "serviceNeeded": "Commercial service",
                                    "propertyName": "ZZ Test HOA", "role": "Property manager", "poolsAndSpas": "2 pools, 1 spa",
                                    "firstName": "ZZ TEST", "lastName": "Quote Commercial", "email": "zz-cb-com@example.com",
                                    "phone": "+14075550193", "zip": "32801", "city": "Orlando", "message": "Test - commercial"},
