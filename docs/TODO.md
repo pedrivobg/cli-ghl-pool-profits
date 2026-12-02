@@ -8,7 +8,7 @@ comento quem/o quê e ajusto o prazo — nada fica vencido sem dono. Uma linha p
 combinar antes.
 
 ## Aberto hoje
-- 1/12 **Corolla + Clear Pool Google Ads** (Val, `86bcp75bk` / `86bc6vvha`): tudo no ar (Corolla Lead Form + SMS publicados, Won → "Converted Lead - GHL" re-entry off; Clear Pool Lead Form publicado, Won re-entry off; call_check 0 ERRO); Val avisada 1/12. Falta: **Pedro** submissão real nas 2 LPs da Corolla e nas 2 da Clear Pool (com foto) → confirmar à Val; lead form = 1º lead real.
+- 1/12 **Corolla + Clear Pool Google Ads** (Val, `86bcp75bk` / `86bc6vvha`): tudo no ar (Corolla Lead Form + SMS publicados, Won → "Converted Lead - GHL" re-entry off; Clear Pool Lead Form publicado, Won re-entry off; call_check 0 ERRO); Val avisada 1/12. LP Weekly da Corolla provada por lead real (Lisa B., 1/12). Falta: **Pedro** envio real na LP Repairs da Corolla e nas 2 da Clear Pool (com foto) → confirmar à Val; lead form = 1º lead real.
 - 26/11: Corolla site novo no ar (forms do CRM, SSL go ok; testes 17/11 com tags) → conferir card + aviso ao Josh no 1º lead real (`86bcyw37n`, 1/12).
 - 18/11: Success Team + Ed (automação de SEO): propus tratar na mid-week de hoje 16h BRT (1 PM CT); levar ideias.
 - 19/11: Bonneville Ads (`86bcwer98`, Val): fluxos publicados; lead form mapeado + Active; ligação e SMS reais conferidos e
