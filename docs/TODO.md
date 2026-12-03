@@ -32,7 +32,7 @@ combinar antes.
 - 2/12 **Sunwave form principal** (Chris): `sw_main_form_alert.py` pôs o "New Lead SMS" (David) no "Main Website Form → New Lead" → conferir aviso no 1º lead real do form rmFOzV8B.
 - 3/12 **Capital A2P** enviado (info.capitallawnandpool.com, rodada diária) → quando brand/campanha APPROVED: comentar em 86bcxh0ru + avisar Frank (DM) e fechar o item.
 - 3/12 **Pool Time + Sun Wave: aviso de lead por e-mail** (Chris pediu texto + e-mail; hoje só SMS): [Aprovar] ao Pedro → `scripts/pt_sw_form_email_alert.py --apply` → confirmar ao Chris no thread "New Client Forms - GHL" (cc Frank).
-- 3/12 Smart Chem: Steve quer o "Free Guide" com cadastro (nome, endereço, e-mail) → quando o Frank/dev chegar na página: form do CRM + e-mail automático com o guia + tag da lista (DM Frank 3/12).
+- 3/12 Smart Chem: Steve quer o "Free Guide" com cadastro (nome, endereço, e-mail) → quando o Frank/dev chegar na página: form do CRM + e-mail automático com o guia + tag da lista (DM Frank 3/12; Frank 3/12 14:58 UTC "will look into this and let you know" → esperando ele).
 
 ## Regras da rotina (lidas a cada disparo; Pedro 11/11)
 - **Google Ads do cliente = sempre a Val** (Pedro 19/11: ele não tem acesso). Nunca pedir ao Pedro passo dentro do Google Ads
