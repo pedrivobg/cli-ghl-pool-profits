@@ -30,7 +30,9 @@ combinar antes.
 - 1/12 Reign (Val, `86bd2jrc6`): só "Converted Lead - WON" (já no ar desde 18/11, conferido 1/12). LPs novas esperam aprovação do Stephen → quando a Val trocar as URLs, conferir o 1º lead vindo delas.
 
 - 2/12 **Sunwave form principal** (Chris): `sw_main_form_alert.py` pôs o "New Lead SMS" (David) no "Main Website Form → New Lead" → conferir aviso no 1º lead real do form rmFOzV8B.
-- 2/12 **Capital A2P**: go.capitallawnandpool.com é a LP do Google Ads → Frank conecta info.capitallawnandpool.com (CNAME info → sites.ludicrous.cloud) ao "New A2P Verification"; guia do CRM reenviado ao Zuriel 3/12 (cc Frank).
+- 3/12 **Capital A2P** enviado (info.capitallawnandpool.com, rodada diária) → quando brand/campanha APPROVED: comentar em 86bcxh0ru + avisar Frank (DM) e fechar o item.
+- 3/12 **Pool Time + Sun Wave: aviso de lead por e-mail** (Chris pediu texto + e-mail; hoje só SMS): [Aprovar] ao Pedro → `scripts/pt_sw_form_email_alert.py --apply` → confirmar ao Chris no thread "New Client Forms - GHL" (cc Frank).
+- 3/12 Smart Chem: Steve quer o "Free Guide" com cadastro (nome, endereço, e-mail) → quando o Frank/dev chegar na página: form do CRM + e-mail automático com o guia + tag da lista (DM Frank 3/12).
 
 ## Regras da rotina (lidas a cada disparo; Pedro 11/11)
 - **Google Ads do cliente = sempre a Val** (Pedro 19/11: ele não tem acesso). Nunca pedir ao Pedro passo dentro do Google Ads
