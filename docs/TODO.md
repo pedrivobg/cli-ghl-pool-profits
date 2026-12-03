@@ -33,6 +33,8 @@ combinar antes.
 - 2/12 **Sunwave form principal** (Chris): `sw_main_form_alert.py` pôs o "New Lead SMS" (David) no "Main Website Form → New Lead" → conferir aviso no 1º lead real do form rmFOzV8B.
 - 3/12 **Capital A2P** enviado (info.capitallawnandpool.com, rodada diária) → quando brand/campanha APPROVED: comentar em 86bcxh0ru + avisar Frank (DM) e fechar o item.
 - 3/12 **Pool Time + Sun Wave: aviso de lead por e-mail** (Chris pediu texto + e-mail; hoje só SMS): [Aprovar] ao Pedro → `scripts/pt_sw_form_email_alert.py --apply` → confirmar ao Chris no thread "New Client Forms - GHL" (cc Frank).
+- 3/12 **Sparkling – Bob/CRM** (Val, ClickUp 80140072184174): passo a passo do pipeline postado no Basecamp "Google Ads" (10573030706, visível) + oferta de screen share de 15 min → quando o Bob der dia/hora: [Passo seu] ao Pedro com a call. Avisei a Val que o "I have tried" pode ser da verificação do Google Ads (Val, prazo 13/12).
+- 3/12 **South OC Pools Service And Repairs** (`1k5hqkfezb0`): sub-conta ainda não existe (questionário não respondido) → rodada diária monta quando aparecer.
 - 3/12 Smart Chem: Steve quer o "Free Guide" com cadastro (nome, endereço, e-mail) → quando o Frank/dev chegar na página: form do CRM + e-mail automático com o guia + tag da lista (DM Frank 3/12; Frank 3/12 14:58 UTC "will look into this and let you know" → esperando ele).
 
 ## Regras da rotina (lidas a cada disparo; Pedro 11/11)
