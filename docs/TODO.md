@@ -8,6 +8,7 @@ comento quem/o quê e ajusto o prazo — nada fica vencido sem dono. Uma linha p
 combinar antes.
 
 ## Aberto hoje
+- 3/12 **Townsquare SMS** (Val, DM): (301) 329-4335 mandou link meeting.is/townsquaremedia na Sparkling (card New Lead 2/12) e NorTex (2/12 + 3/12). Perguntei à Val se marco spam/DND nas 2 e tiro o card da Sparkling → fazer quando ela disser sim.
 - 1/12 **Corolla + Clear Pool Google Ads** (Val, `86bcp75bk` / `86bc6vvha`): tudo no ar. Corolla: LP Weekly (lead real 1/12) e Repairs (envio do Pedro 2/12 18:49, conferido, apagado) provadas, Val avisada 2/12. Falta: **Pedro** envio real nas 2 LPs da Clear Pool com foto (nada até 3/12 00:10 UTC; links mandados 2/12 19h: go.clearpooltucson.com/weekly-pool-service e /pump-heater-repair) → conferir card/tags/avisos/foto, apagar, avisar a Val; lead form = 1º lead real.
 - 26/11: Corolla site novo no ar (forms do CRM, SSL go ok; testes 17/11 com tags) → conferir card + aviso ao Josh no 1º lead real (`86bcyw37n`, 1/12).
 - 18/11: Success Team + Ed (automação de SEO): propus tratar na mid-week de hoje 16h BRT (1 PM CT); levar ideias.
