@@ -8,7 +8,7 @@ comento quem/o quê e ajusto o prazo — nada fica vencido sem dono. Uma linha p
 combinar antes.
 
 ## Aberto hoje
-- 4/12 **E-mail único "[Pool Profits] Resumo – 04/12"** (thread 1a241581d06b7ba5) substitui os [Aprovar] da Cleverblu e da Pool Keepers: resposta "1 aprovado" = comentário ao Nomar no post 10573415151 (texto no e-mail); "2 aprovado" = reply ao Nathan no thread "Skimmer + your CRM" (1a20ff26d48e5a42), cc Frank, com "next Tuesday".
+- 4/12 Aprovados pelo Pedro e enviados: comentário ao Nomar (Basecamp 10575860219, visível) e reply ao Nathan (cc Frank, Zoom "next Tuesday"). Falta **Pedro**: desligar CRM→Skimmer na tela da Skimmer + CSV de clientes → aí eu faço a lista de renomeados + recomendação e marco o Zoom.
 - 3/12 **Cleverblu calculadora Dec 3 + Terms/Privacy** (Nomar, post 10573415151): site já no ar (Atif, 20:40-20:44 UTC; Effective date "December 4"), 2 testes da página com 3 cliques = 1 lead cada, apagados → resposta ao Nomar em [Aprovar] 3/12 ~21:10 UTC → "aprovado" = comentar no post. Atif trocou Effective date para December 3 nas 2 páginas (conferido 4/12, respondido).
 - 3/12 **Precision – Mariel (VA Filipinas)**: SMS de aviso falham (21612) → `1k5hqkff099`; perguntei ao Frank (DM 4/12 00:15 UTC, lista única) e-mail ou app → GET+backup, 4 fluxos, teste ZZ.
 - 4/12 Frank: lista única reenviada (DM 2kyd9h1f-1154, itens 1-8, inclui ticket "Replace All Client Sites" `1k5hqkfej0j`: outros sites?). Prazos das tarefas dele → 8-11/12.
@@ -101,9 +101,9 @@ combinar antes.
 
 ## Você faz
 (Limpeza 4/12: a lista de passos do Pedro vive no e-mail único "[Pool Profits] Resumo" e no ClickUp [Live tests with Pedro](https://app.clickup.com/t/86bd1b3b5).)
-1. Reconectar o conector n8n (claude.ai → Settings → Connectors) — sem ele: Basecamp visível, ledger, check-ins.
+1. ~~Reconectar o n8n~~ feito 4/12.
 2. Testes reais: 2 LPs da Clear Pool (com foto), página Starwood da NorTex; 1º número 480 da Puddle Jumper (Persona).
-3. Aprovar: resposta ao Nomar (calculadora Dec 3); resposta ao Nathan + desligar CRM→Skimmer na tela da Skimmer (extensão) + CSV.
+3. Skimmer da Pool Keepers: desligar CRM→Skimmer na tela + exportar CSV de clientes (respostas ao Nomar/Nathan já enviadas 4/12).
 4. (opcional, desde 10/11) API do Claude no n8n para itens fáceis do inbox — só se quiser.
 
 ## Esperando outros
@@ -173,4 +173,4 @@ combinar antes.
 - **Pool Duck WC – pixel do Meta**: corrigido 3/12 (Pixel ID da conta no lugar do token; backup) → Val confere o evento Lead no Events Manager no próximo lead de form (rascunho no e-mail da auditoria 3/12).
 - **Basecamp OAuth (23/11)**: conferir ~07/12 (1º vencimento do token, 2 semanas) que o webhook `bc-visible` ainda responde ok
   (o refresh da 37signals no OAuth2 genérico do n8n não foi testado). Se der 401: Pedro clica Reconnect na credencial.
-- 3/12 auditoria: **conector n8n sem login** (Pedro reconecta em claude.ai → Connectors); Precision avisos SMS para a Mariel (+63) falham (21612) → decidir e-mail/app (`1k5hqkff099`); Pool Duck WC pixel corrigido → Val conferir evento no Events Manager no próximo lead de form.
+- 3/12 auditoria: Precision avisos SMS para a Mariel (+63) falham (21612) → decidir e-mail/app (`1k5hqkff099`, Frank). n8n reconectado 4/12.
