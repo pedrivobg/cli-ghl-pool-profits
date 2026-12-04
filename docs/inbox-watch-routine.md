@@ -162,6 +162,16 @@ sexta 13/11 que tinham ficado de fora captados. O ledger evita repetir item já 
   rotina: nenhuma resposta a uma pessoa sai antes de 5 min do `received_at` do item (antes o n8n esperava 5 min para
   captar: o "aprovado" das 12h56 só seria visto às 14h).
 
+## Relatorio de Won de segunda (item "weekly-won-report-<data>", seg a partir das 10h BRT; Val 4/12)
+Val pediu: toda segunda, quantos leads cada conta marcou como Won nos últimos 14 dias. Nó n8n "Monday won-report item"
+(depois do "Daily new-accounts item"; o ledger evita repetir no dia).
+1. `python3 scripts/pp_won_report.py --days 14` (Pool Profits) e `GHL_AGENCY=poolduck python3 scripts/pp_won_report.py --days 14`
+   (Pool Duck). Won = card numa etapa com "Won" ou status won, mudado dentro da janela; Leads = cards criados na janela.
+2. UMA mensagem na DM da Val no ClickUp (`2kyd9h1f-1134`), como Pedro, no formato de 4/12: janela (datas), clientes com
+   Won (won / leads), depois "leads chegando mas 0 Won" (com Pool Duck à parte) e 1-2 linhas do que mudou vs. a semana
+   anterior (o relatório anterior está na mesma DM). Sem pedir nada, sem repetir a explicação longa toda semana.
+3. Ledger `done`; linha no log de execução.
+
 ## Proatividade com o time (item "proactive-checkin-<data>", seg–sex a partir das 11h BRT; Pedro 1/12)
 O time (Frank, Val, Ed) pediu: quando fica muito tempo sem nada entre eles e o Pedro, o Pedro puxa a conversa. Uma
 mensagem curta, humana, diferente toda vez, perguntando se precisam de algo, se viram uma entrega sem resposta, se o

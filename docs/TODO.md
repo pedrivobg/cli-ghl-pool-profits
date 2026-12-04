@@ -36,7 +36,6 @@ combinar antes.
 - 2/12 **Sunwave + Pool Time form principal** (Chris): SMS (2/12) + e-mail (4/12, `pt_sw_form_email_alert.py`, Chris avisado) ao dono → conferir no 1º lead real de cada form (rmFOzV8B / GTgF) que o card saiu (e-mail interno não aparece na conversa).
 - 3/12 **Sparkling – Bob/CRM** (Val, ClickUp 80140072184174): passo a passo do pipeline postado no Basecamp "Google Ads" (10573030706, visível) + oferta de screen share de 15 min → quando o Bob der dia/hora: [Passo seu] ao Pedro com a call. Avisei a Val que o "I have tried" pode ser da verificação do Google Ads (Val, prazo 13/12).
 - 3/12 **South OC Pools Service And Repairs** (`1k5hqkfezb0`): sub-conta ainda não existe (questionário não respondido) → rodada diária monta quando aparecer.
-- 4/12 **Pipeline parado** (Val, DM 2kyd9h1f-1134): leads 14 d por etapa (`scripts/pp_pipeline_movement.py`) enviados em 3 grupos; ofereci a dica "move your won jobs to Won" → se a Val quiser, escrever o texto para ela/Frank mandarem.
 - 3/12 Smart Chem: Steve quer o "Free Guide" com cadastro (nome, endereço, e-mail) → quando o Frank/dev chegar na página: form do CRM + e-mail automático com o guia + tag da lista (DM Frank 3/12; Frank 3/12 14:58 UTC "will look into this and let you know" → esperando ele).
 
 ## Regras da rotina (lidas a cada disparo; Pedro 11/11)
