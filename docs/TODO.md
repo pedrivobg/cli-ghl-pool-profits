@@ -151,7 +151,6 @@ combinar antes.
   (nome/e-mail/celular), página de privacidade, lista de clientes; Skimmer add-on → aí crio o token (Private Integrations,
   tela) e mando ao Felipe com o Location ID. Review Request da Poolheads fica draft (reviews no Skimmer). Calendário Leak
   Detection pronto e inativo: ligar na virada.
-- GBP posts: Frank conecta os outros GBPs no Social Planner (`86bd1xdbu`, 24/11).
 - Frank (16/11): Pool Smart OC ainda é cliente? (fora da lista de inativos até ele confirmar; Ads precisa reconectar, `86bd1zk8p`) — Frank liga ao cliente (20/11).
 - Bonneville (ativa 19/11; campanha rodando desde 3/12, 1º clique — Val 4/12): Val avisa no 1º lead; conversão de form fill (se quiser) e URL nova da Weekly
   (/weekly-pool-hot-tub-service) nos anúncios.
