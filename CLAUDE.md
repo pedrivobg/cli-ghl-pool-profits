@@ -51,6 +51,8 @@
   então responde `{"ok":false,"status":N}` (HTTP 200: o proxy Easypanel troca 502 pela página dele) + e-mail; o vigia NÃO
   avisa 5xx (tenta de novo em 15 min) e só manda e-mail em 401/403 (= Reconnect na credencial), no máximo 1 por hora. Comentário em post que o cliente já vê herda a visibilidade: não precisa.
 - **Proatividade com o time** (Pedro 1/12): silêncio de 2+ dias úteis com Frank/Val/Ed → 1 mensagem curta, humana, sempre diferente, sobre algo real (item n8n `proactive-checkin-<data>`; regras em `docs/inbox-watch-routine.md` "Proatividade com o time"; histórico na tabela n8n "Team Check-ins" `yIT8qv7N3IdDEAbG`).
+- **"limpeza"** (Pedro 4/12): quando ele escrever "limpeza", revisar TUDO (Gmail, Basecamp, ClickUp, ledger, TODO, testes/backups), fazer o que dá, marcar lido, limpar o TODO e só no fim mandar o que é dele — roteiro em `docs/limpeza.md`.
+- **Nunca ficar parado esperando aprovação** (Pedro 4/12): ele já deixou tudo em aprovação automática; se aparecer pedido de aprovação/negação, anoto o passo no TODO como pendente, sigo com o resto e tento de novo depois (3/12: ~15 h parado).
 - **Basecamp: marcar como lido** (28/11): `get_my_notifications` traz ~25 KB por notificação (100 = 500 KB). Usar o n8n
   "Basecamp - nao lidas" (`U7qiAr3rJelimLtB`): `POST https://n8n.valenteai.cloud/webhook/bc-unreads-3d9e1f7a52c84b06` `{}` → lista
   compacta (sgid, título, projeto, autor, trecho); com `{"readables": [sgid…]}` marca lido (até 100 por chamada; na rotina,
