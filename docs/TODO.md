@@ -104,7 +104,7 @@ combinar antes.
 (Limpeza 4/12: a lista de passos do Pedro vive no e-mail único "[Pool Profits] Resumo" e no ClickUp [Live tests with Pedro](https://app.clickup.com/t/86bd1b3b5).)
 1. ~~Reconectar o n8n~~ feito 4/12.
 2. Testes reais: página Starwood da NorTex. (Clear Pool feito 4/12; 1º número da Puddle Jumper = Frank, DM 4/12 — nunca mais pedir ao Pedro: 1ª compra de número é do Frank.)
-3. Pool Duck LWR (Val 4/12, `1k5hqkff50n`): merge Andrews na tela + OK para comprar o número 941 dos postais ([Passo seu] 4/12 18h UTC).
+3. Pool Duck LWR: número dos postais comprado 4/12 (941) 841-7860, no IVR, tag postcard, gravação; Val/Atif avisados (thread 80140072465151). Falta: ligação de teste + merge Andrews (tela) + mover WON quarta 9/12.
 3. ~~Skimmer CRM→Skimmer~~ desligado pelo Pedro 4/12.
 4. (opcional, desde 10/11) API do Claude no n8n para itens fáceis do inbox — só se quiser.
 

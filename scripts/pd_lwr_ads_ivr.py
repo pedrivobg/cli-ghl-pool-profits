@@ -3,7 +3,8 @@
 main line 941-588-2227. Adds the number to the "Start IVR Trigger" of "Active - Phone Tree IVR" (same as
 bv_call_numbers.py). "Google AdWords - Qualified Lead (Call In)" (call_status on that number) keeps firing with IVR.
 
-    GHL_AGENCY=poolduck ./.venv/bin/python scripts/pd_lwr_ads_ivr.py plan|apply
+    GHL_AGENCY=poolduck ./.venv/bin/python scripts/pd_lwr_ads_ivr.py plan|apply [+1941NUMBER]
+(4/12: optional number = any other LWR line, e.g. the postcard line, into the same IVR.)
 GET + backup before the PUT; then re-reads the trigger and the line (inboundCallService should become the IVR).
 """
 from __future__ import annotations
@@ -27,7 +28,10 @@ def line(a: Agency) -> dict:
 
 
 def main() -> int:
-    apply = sys.argv[1:] == ["apply"]
+    global NUMBER
+    apply = sys.argv[1:2] == ["apply"]
+    if len(sys.argv) > 2:
+        NUMBER = sys.argv[2]
     load_dotenv()
     a = Agency()
     if a.location(LOC)["name"] != "Pool Duck Lakewood Ranch":
