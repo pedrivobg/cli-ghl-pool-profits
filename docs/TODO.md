@@ -102,10 +102,8 @@ combinar antes.
 - **Regra – Basecamp: post novo visível ao cliente** (Pedro 23-24/11, sem clique nunca): `create_message` SEM `visible_to_clients` → logo depois, pelo conector n8n (curl é bloqueado na rotina): `execute_workflow {workflowId: "PkZYrNmhEMVNvltr", executionMode: "production", triggerNodeName: "Make visible request", inputs: {webhookData: {method: "POST", body: {bucket_id, recording_id}}}}` → conferir com `get_by_url` (visible_to_clients true). O vigia n8n `60GANo1enQkUUXDP` reaplica a cada 15 min (tabela "Basecamp Visible Posts"). Detalhes no CLAUDE.md.
 
 ## Você faz
-(Limpeza 4/12: a lista de passos do Pedro vive no e-mail único "[Pool Profits] Resumo" e no ClickUp [Live tests with Pedro](https://app.clickup.com/t/86bd1b3b5).)
-1. ~~Reconectar o n8n~~ feito 4/12.
+(Limpeza 4/12 20h30 UTC: nada pendente do Pedro — testes Clear Pool/NorTex/postais e merge Andrews feitos e conferidos.)
 2. Testes reais: página Starwood da NorTex. (Clear Pool feito 4/12; 1º número da Puddle Jumper = Frank, DM 4/12 — nunca mais pedir ao Pedro: 1ª compra de número é do Frank.)
-3. ~~Skimmer CRM→Skimmer~~ desligado pelo Pedro 4/12.
 4. (opcional, desde 10/11) API do Claude no n8n para itens fáceis do inbox — só se quiser.
 
 ## Esperando outros
