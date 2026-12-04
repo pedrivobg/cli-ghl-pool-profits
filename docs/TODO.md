@@ -103,7 +103,6 @@ combinar antes.
 
 ## Você faz
 (Limpeza 4/12 20h30 UTC: nada pendente do Pedro — testes Clear Pool/NorTex/postais e merge Andrews feitos e conferidos.)
-2. Testes reais: página Starwood da NorTex. (Clear Pool feito 4/12; 1º número da Puddle Jumper = Frank, DM 4/12 — nunca mais pedir ao Pedro: 1ª compra de número é do Frank.)
 4. (opcional, desde 10/11) API do Claude no n8n para itens fáceis do inbox — só se quiser.
 
 ## Esperando outros
