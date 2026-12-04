@@ -8,7 +8,7 @@ comento quem/o quê e ajusto o prazo — nada fica vencido sem dono. Uma linha p
 combinar antes.
 
 ## Aberto hoje
-- 4/12 Aprovados pelo Pedro e enviados: comentário ao Nomar (Basecamp 10575860219, visível) e reply ao Nathan (cc Frank, Zoom "next Tuesday"). Falta **Pedro**: desligar CRM→Skimmer na tela da Skimmer + CSV de clientes → aí eu faço a lista de renomeados + recomendação e marco o Zoom.
+- 4/12 **Pool Keepers**: Pedro desligou CRM→Skimmer (Initial import, Lead conversion, Contact update; Skimmer→CRM e notas ligados). CSV da Skimmer cruzado (`scripts/pk_skimmer_crosscheck.py`): 233 clientes "Updated from GoHighLevel", 66 com 2+ contatos no CRM, 198 contatos de clientes ativos sem tag `existing customer`. Planilha p/ o Nathan: reports/pool-keepers/Pool-Keepers-Skimmer-CRM-check.xlsx. **Pendente de aprovação**: (a) e-mail ao Nathan com a planilha + Zoom; (b) tag `existing customer` nos 198 (escrita em lote barrada pelo modo auto; nenhum gatilho usa a tag, só os fluxos de lead pulam).
 - 3/12 **Cleverblu calculadora Dec 3 + Terms/Privacy** (Nomar, post 10573415151): site já no ar (Atif, 20:40-20:44 UTC; Effective date "December 4"), 2 testes da página com 3 cliques = 1 lead cada, apagados → resposta ao Nomar em [Aprovar] 3/12 ~21:10 UTC → "aprovado" = comentar no post. Atif trocou Effective date para December 3 nas 2 páginas (conferido 4/12, respondido).
 - 3/12 **Precision – Mariel (VA Filipinas)**: SMS de aviso falham (21612) → `1k5hqkff099`; perguntei ao Frank (DM 4/12 00:15 UTC, lista única) e-mail ou app → GET+backup, 4 fluxos, teste ZZ.
 - 4/12 Frank: lista única reenviada (DM 2kyd9h1f-1154, itens 1-8, inclui ticket "Replace All Client Sites" `1k5hqkfej0j`: outros sites?). Prazos das tarefas dele → 8-11/12.
@@ -104,7 +104,7 @@ combinar antes.
 (Limpeza 4/12: a lista de passos do Pedro vive no e-mail único "[Pool Profits] Resumo" e no ClickUp [Live tests with Pedro](https://app.clickup.com/t/86bd1b3b5).)
 1. ~~Reconectar o n8n~~ feito 4/12.
 2. Testes reais: 2 LPs da Clear Pool (com foto), página Starwood da NorTex; 1º número 480 da Puddle Jumper (Persona).
-3. Skimmer da Pool Keepers: desligar CRM→Skimmer na tela + exportar CSV de clientes (respostas ao Nomar/Nathan já enviadas 4/12).
+3. ~~Skimmer CRM→Skimmer~~ desligado pelo Pedro 4/12.
 4. (opcional, desde 10/11) API do Claude no n8n para itens fáceis do inbox — só se quiser.
 
 ## Esperando outros
