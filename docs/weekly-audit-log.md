@@ -61,3 +61,24 @@
   avisado) → rascunho para a Val no e-mail. Passion: 19 fluxos em draft desde 17/11 (pedido do Frank, intencional).
 - **Check-in (rodízio)**: Passion Pool Care (John), Sparkling Clear (Robert), Simple Pool Care (Nathan Taylor) — rascunhos no e-mail
   "[Pool Profits] Auditoria semanal – 26/11" (enviado ~00h UTC 27/11, não lido), junto com o rascunho do pixel da WC para a Val.
+
+## 03/12/2026 (qui)
+
+- **Contas**: 69 da Pool Profits (dump `--all` 6242 chamadas — 1ª tentativa caiu no proxy e foi refeita — + `pp_audit` + `pp_fleet_check`):
+  ALTA igual a 26/11 (ACORB entrou com 0). NorTex "notify NO" no fleet = falso positivo: o ramo Low NPS agora começa com o
+  if/else "Texting hours?" (janela do Frank, 2/12); SMS de feedback + aviso à equipe conferidos dentro dele.
+  `pp_call_check`: Pool Profits só IVRs em draft de propósito (Dream Pools, Ponchos, Precision, toll-free); Pool Duck 0; BurchTech 0.
+- **Leads 26/11–3/12** (`pp_week_leads`): 272 Pool Profits / 26 Pool Duck. Sem card: cards apagados pelo cliente (Clear Pool 3,
+  Corolla 1, Sunwave 1), 5 FL na Pool Time (limpeza combinada), 3 testes do Chris (Pool Time), Pool Palooza 34 ligações GBP
+  (fluxos do Todd; comentado em 86bcz86jw). Corolla: card apagado pelo Josh, follow-ups seguem (apagar ≠ Lost).
+- **SMS** (`pp_sms_failed`): 30034 WP Pools 38 (A2P parado no DNS) e Clear Conceptz (inativa); 21612 Precision = Mariel (VA, +63)
+  nos avisos de lead → tarefa 1k5hqkff099; 30007 BluVantage 1, 30008 Stay Fresh 2 / Simple 1.
+- **Entregas da semana ao vivo**: Corolla LPs (leads reais 1/12 e 2/12 + Repairs do Pedro), Cleverblu /instant-quote/ com o
+  endpoint F4CE… e 3 forms (lead real 2/12 com tipo/cidade/CEP), Pool Time / Sunwave forms do CRM (leads reais com card),
+  Poolheads/Reign/Clear Pool LPs 200. Clear Pool LPs sem envio real ainda (Pedro).
+- **Corrigido**: Pool Duck WC "Facebook - Qualified Lead (Form FIll) (Pool Leads)" — `pixel_id` tinha o token (desde 03/11) →
+  Pixel ID da conta (mesmo do fluxo de ligação; backup, releitura ok; evento = Events Manager no próximo lead, Val).
+  9 contatos "pedro@poolprofits.com" sem tag (criados por avisos de teste por e-mail) apagados com backup (BluVantage, Clear Pool,
+  Cleverblu, NorTex, Orange Tree, Southern, Stay Fresh, Pool Shack, YardSpring); regra no CLAUDE.md, limpeza no `cb_instant_quote.py`.
+- **Bloqueio**: conector n8n sem login desde 3/12 (rotina não marca visível no Basecamp nem grava ledger/check-ins) → Pedro.
+- **Check-in (rodízio)**: Corolla (Josh), Damon's Pool Care (Damon), Wrigley's Pool Co (Shane) — rascunhos no e-mail.

@@ -247,6 +247,8 @@
 - E-mail interno de lead: `internal_notification` `{type: "email", email: {userType: "custom_email", to,
   subject, html}}`, um passo por endereço; merge de campo customizado (`{{contact.<fieldKey>}}`) sai
   preenchido (testado). Não fica registrado nas conversas — conferir na caixa (`pp_lead_email.py test`).
+  **Cria um contato sem tag com o e-mail do destinatário na conta** (3/12: 9 contas tinham "pedro@poolprofits.com" de testes
+  com `--to`; apagados com backup) → todo teste com aviso para o meu e-mail apaga também esse contato no fim.
 
 ## Outra agência: Pool Duck
 

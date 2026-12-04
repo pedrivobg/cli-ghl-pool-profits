@@ -216,7 +216,12 @@ SAMPLES = {
 }
 
 
-def cleanup(a: Agency) -> None:
+def cleanup(a: Agency, test_to: str | None = None) -> None:
+    """Test contacts + the contact GHL creates for the custom_email alert recipient (3/12: 8 accounts had one)."""
+    if test_to:
+        for c in a.call("GET", SERVICES, "/contacts/", params={"locationId": LOC, "query": test_to}).get("contacts", []):
+            if (c.get("email") or "").lower() == test_to.lower() and not c.get("phone") and not c.get("tags"):
+                a.call("DELETE", SERVICES, f"/contacts/{c['id']}")
     for s in SAMPLES.values():
         for c in a.call("GET", SERVICES, "/contacts/", params={"locationId": LOC, "query": s["email"]}).get("contacts", []):
             if c.get("email") == s["email"]:
@@ -284,7 +289,7 @@ def main() -> int:
     time.sleep(45)
     bad = check(a, cf)
     if not args.keep:
-        cleanup(a)
+        cleanup(a, args.to)
         print("   test contacts/cards deleted")
     return 1 if bad else 0
 
