@@ -12,6 +12,7 @@ combinar antes.
 - 4/12 **LWR postal + QR** (Val/Atif, `1k5hqkff4z6`): form "Postcard - Free Quote" `DnXtXJJcDLbPjn2WcCNb` + fluxo "Postcard - Qualified Lead (Form Fill)" publicados e testados (`scripts/pd_lwr_postcard.py`); número + form passados ao Atif. Falta: Atif sobe a página + obrigado → trocar o form para redirecionar (`keep_redirect`) e envio real (Pedro; alerta vai ao Kenton → avisar antes).
 - 4/12 **Pool Keepers**: CRM→Skimmer desligado (Pedro). Com OK do Pedro: tag `existing customer` em 188 contatos de clientes ativos da Skimmer (backup backup/the-pool-keepers/tags-before-existing-customer-20261204.json, releitura 188/188) e e-mail ao Nathan com a planilha (233 mexidos pelo sync, 66 compartilhados) + Zoom terça (1a241638281dfafd, cc Frank). Esperando o Nathan: horário do Zoom.
 - 3/12 **Cleverblu calculadora Dec 3 + Terms/Privacy** (Nomar, post 10573415151): site já no ar (Atif, 20:40-20:44 UTC; Effective date "December 4"), 2 testes da página com 3 cliques = 1 lead cada, apagados → resposta ao Nomar em [Aprovar] 3/12 ~21:10 UTC → "aprovado" = comentar no post. Atif trocou Effective date para December 3 nas 2 páginas (conferido 4/12, respondido).
+- 4/12 **Cleverblu guia do CRM**: postado ao Nomar 4/12 22:01 UTC (Basecamp 10577838229, visível; OK do Frank) → aplicar as respostas quando chegarem (tabela "CRM Guide Answers").
 - 3/12 **Precision – Mariel (VA Filipinas)**: SMS de aviso falham (21612) → `1k5hqkff099`; perguntei ao Frank (DM 4/12 00:15 UTC, lista única) e-mail ou app → GET+backup, 4 fluxos, teste ZZ.
 - 4/12 Frank: lista única reenviada (DM 2kyd9h1f-1154, itens 1-8, inclui ticket "Replace All Client Sites" `1k5hqkfej0j`: outros sites?). Prazos das tarefas dele → 8-11/12.
 - 4/12 **Townsquare/agências ligando para clientes** (Val, DM 2kyd9h1f-1134): (301) 329-4335 já marcado spam/DND na Sparkling + NorTex e card Sparkling Lost (4/12 13:32). Respondi o que dá: números que chegarem → spam nas contas onde aparecem; aviso preventivo a todos os clientes (ofereci rascunho para Val/Frank). Esperando a Val: números da Corolla/outros ou OK para o rascunho.
@@ -102,6 +103,7 @@ combinar antes.
 - **Regra – Basecamp: post novo visível ao cliente** (Pedro 23-24/11, sem clique nunca): `create_message` SEM `visible_to_clients` → logo depois, pelo conector n8n (curl é bloqueado na rotina): `execute_workflow {workflowId: "PkZYrNmhEMVNvltr", executionMode: "production", triggerNodeName: "Make visible request", inputs: {webhookData: {method: "POST", body: {bucket_id, recording_id}}}}` → conferir com `get_by_url` (visible_to_clients true). O vigia n8n `60GANo1enQkUUXDP` reaplica a cada 15 min (tabela "Basecamp Visible Posts"). Detalhes no CLAUDE.md.
 
 ## Você faz
+- 4/12 22h UTC: renovar o token da sessão do ClickUp (e-mail [Passo seu] ClickUp: renovar o token).
 (Limpeza 4/12 20h30 UTC: nada pendente do Pedro — testes Clear Pool/NorTex/postais e merge Andrews feitos e conferidos.)
 4. (opcional, desde 10/11) API do Claude no n8n para itens fáceis do inbox — só se quiser.
 
