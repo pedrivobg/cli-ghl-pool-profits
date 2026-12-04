@@ -8,7 +8,9 @@ comento quem/o quê e ajusto o prazo — nada fica vencido sem dono. Uma linha p
 combinar antes.
 
 ## Aberto hoje
-- 3/12 **Cleverblu calculadora Dec 3 + Terms/Privacy** (Nomar, post 10573415151): site já no ar (Atif, 20:40-20:44 UTC; Effective date "December 4"), 2 testes da página com 3 cliques = 1 lead cada, apagados → resposta ao Nomar em [Aprovar] 3/12 ~21:10 UTC → "aprovado" = comentar no post.
+- 3/12 **Cleverblu calculadora Dec 3 + Terms/Privacy** (Nomar, post 10573415151): site já no ar (Atif, 20:40-20:44 UTC; Effective date "December 4"), 2 testes da página com 3 cliques = 1 lead cada, apagados → resposta ao Nomar em [Aprovar] 3/12 ~21:10 UTC → "aprovado" = comentar no post. Atif trocou Effective date para December 3 nas 2 páginas (conferido 4/12, respondido).
+- 3/12 **Precision – Mariel (VA Filipinas)**: SMS de aviso falham (21612) → `1k5hqkff099`; perguntei ao Frank (DM 4/12 00:15 UTC, lista única) e-mail ou app → GET+backup, 4 fluxos, teste ZZ.
+- 4/12 Frank: lista única reenviada (DM 2kyd9h1f-1154, itens 1-8, inclui ticket "Replace All Client Sites" `1k5hqkfej0j`: outros sites?). Prazos das tarefas dele → 8-11/12.
 - 3/12 **Townsquare SMS** (Val, DM): (301) 329-4335 mandou link meeting.is/townsquaremedia na Sparkling (card New Lead 2/12) e NorTex (2/12 + 3/12). Perguntei à Val se marco spam/DND nas 2 e tiro o card da Sparkling; ela respondeu com ÁUDIO (DM 16:05 UTC, sem transcrição aqui) → [Passo seu] ao Pedro 3/12 ~16:30 UTC pedindo o conteúdo em 1 linha → fazer e responder à Val.
 - 1/12 **Corolla + Clear Pool Google Ads** (Val, `86bcp75bk` / `86bc6vvha`): tudo no ar. Corolla: LP Weekly (lead real 1/12) e Repairs (envio do Pedro 2/12 18:49, conferido, apagado) provadas, Val avisada 2/12. Falta: **Pedro** envio real nas 2 LPs da Clear Pool com foto (nada até 3/12 00:10 UTC; links mandados 2/12 19h: go.clearpooltucson.com/weekly-pool-service e /pump-heater-repair) → conferir card/tags/avisos/foto, apagar, avisar a Val; lead form = 1º lead real.
 - 26/11: Corolla site novo no ar (forms do CRM, SSL go ok; testes 17/11 com tags) → conferir card + aviso ao Josh no 1º lead real (`86bcyw37n`, 1/12).
@@ -32,7 +34,6 @@ combinar antes.
 - 1/12 Reign (Val, `86bd2jrc6`): só "Converted Lead - WON" (já no ar desde 18/11, conferido 1/12). LPs novas esperam aprovação do Stephen → quando a Val trocar as URLs, conferir o 1º lead vindo delas.
 
 - 2/12 **Sunwave form principal** (Chris): `sw_main_form_alert.py` pôs o "New Lead SMS" (David) no "Main Website Form → New Lead" → conferir aviso no 1º lead real do form rmFOzV8B.
-- 3/12 **Capital A2P** enviado (info.capitallawnandpool.com, rodada diária) → quando brand/campanha APPROVED: comentar em 86bcxh0ru + avisar Frank (DM) e fechar o item.
 - 3/12 **Pool Time + Sun Wave: aviso de lead por e-mail** (Chris pediu texto + e-mail; hoje só SMS): [Aprovar] ao Pedro → `scripts/pt_sw_form_email_alert.py --apply` → confirmar ao Chris no thread "New Client Forms - GHL" (cc Frank).
 - 3/12 **Sparkling – Bob/CRM** (Val, ClickUp 80140072184174): passo a passo do pipeline postado no Basecamp "Google Ads" (10573030706, visível) + oferta de screen share de 15 min → quando o Bob der dia/hora: [Passo seu] ao Pedro com a call. Avisei a Val que o "I have tried" pode ser da verificação do Google Ads (Val, prazo 13/12).
 - 3/12 **South OC Pools Service And Repairs** (`1k5hqkfezb0`): sub-conta ainda não existe (questionário não respondido) → rodada diária monta quando aparecer.
