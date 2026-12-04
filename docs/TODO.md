@@ -8,7 +8,9 @@ comento quem/o quê e ajusto o prazo — nada fica vencido sem dono. Uma linha p
 combinar antes.
 
 ## Aberto hoje
-- 3/12 **Cleverblu calculadora Dec 3 + Terms/Privacy** (Nomar, post 10573415151): site já no ar (Atif, 20:40-20:44 UTC; Effective date "December 4"), 2 testes da página com 3 cliques = 1 lead cada, apagados → resposta ao Nomar em [Aprovar] 3/12 ~21:10 UTC → "aprovado" = comentar no post.
+- 3/12 **Cleverblu calculadora Dec 3 + Terms/Privacy** (Nomar, post 10573415151): site já no ar (Atif, 20:40-20:44 UTC; Effective date "December 4"), 2 testes da página com 3 cliques = 1 lead cada, apagados → resposta ao Nomar em [Aprovar] 3/12 ~21:10 UTC → "aprovado" = comentar no post. Atif (DM 3/12 23:04) respondido: página igual à testada; pedi Effective date December 3 nas 2 páginas → conferir.
+- 3/12 **Precision – Mariel (VA Filipinas)**: SMS de aviso falham (21612) → `1k5hqkff099`; perguntei ao Frank (DM 4/12 00:15 UTC, lista única) e-mail ou app → GET+backup, 4 fluxos, teste ZZ.
+- 4/12 Frank: lista única reenviada (DM 2kyd9h1f-1154, itens 1-8, inclui ticket "Replace All Client Sites" `1k5hqkfej0j`: outros sites?). Prazos das tarefas dele → 8-11/12.
 - 3/12 **Townsquare SMS** (Val, DM): (301) 329-4335 mandou link meeting.is/townsquaremedia na Sparkling (card New Lead 2/12) e NorTex (2/12 + 3/12). Perguntei à Val se marco spam/DND nas 2 e tiro o card da Sparkling; ela respondeu com ÁUDIO (DM 16:05 UTC, sem transcrição aqui) → [Passo seu] ao Pedro 3/12 ~16:30 UTC pedindo o conteúdo em 1 linha → fazer e responder à Val.
 - 1/12 **Corolla + Clear Pool Google Ads** (Val, `86bcp75bk` / `86bc6vvha`): tudo no ar. Corolla: LP Weekly (lead real 1/12) e Repairs (envio do Pedro 2/12 18:49, conferido, apagado) provadas, Val avisada 2/12. Falta: **Pedro** envio real nas 2 LPs da Clear Pool com foto (nada até 3/12 00:10 UTC; links mandados 2/12 19h: go.clearpooltucson.com/weekly-pool-service e /pump-heater-repair) → conferir card/tags/avisos/foto, apagar, avisar a Val; lead form = 1º lead real.
 - 26/11: Corolla site novo no ar (forms do CRM, SSL go ok; testes 17/11 com tags) → conferir card + aviso ao Josh no 1º lead real (`86bcyw37n`, 1/12).
