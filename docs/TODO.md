@@ -185,7 +185,7 @@ contas antigas para ver com o time e Pool Duck LWR/Odessa (fase 2 depois de quin
   Detection pronto e inativo: ligar na virada.
 - GBP posts: Frank conecta os outros GBPs no Social Planner (`86bd1xdbu`, 24/11).
 - Frank (16/11): Pool Smart OC ainda é cliente? (fora da lista de inativos até ele confirmar; Ads precisa reconectar, `86bd1zk8p`) — Frank liga ao cliente (20/11).
-- Bonneville (ativa 19/11, anúncios em revisão): Val avisa no 1º lead; conversão de form fill (se quiser) e URL nova da Weekly
+- Bonneville (ativa 19/11; campanha rodando desde 3/12, 1º clique — Val 4/12): Val avisa no 1º lead; conversão de form fill (se quiser) e URL nova da Weekly
   (/weekly-pool-hot-tub-service) nos anúncios.
 - Atif: páginas/obrigado de Poolheads, Pool Shack, YardSpring, BluVantage; tirar o número antigo da página Weekly da NorTex.
 - Val: Google Ads conectado (Poolheads, Pool Shack, YardSpring) e acesso para o Send Data dos Google Lead Forms.
