@@ -103,7 +103,6 @@ combinar antes.
 - **Regra – Basecamp: post novo visível ao cliente** (Pedro 23-24/11, sem clique nunca): `create_message` SEM `visible_to_clients` → logo depois, pelo conector n8n (curl é bloqueado na rotina): `execute_workflow {workflowId: "PkZYrNmhEMVNvltr", executionMode: "production", triggerNodeName: "Make visible request", inputs: {webhookData: {method: "POST", body: {bucket_id, recording_id}}}}` → conferir com `get_by_url` (visible_to_clients true). O vigia n8n `60GANo1enQkUUXDP` reaplica a cada 15 min (tabela "Basecamp Visible Posts"). Detalhes no CLAUDE.md.
 
 ## Você faz
-- 4/12 22h UTC: renovar o token da sessão do ClickUp (e-mail [Passo seu] ClickUp: renovar o token).
 (Limpeza 4/12 20h30 UTC: nada pendente do Pedro — testes Clear Pool/NorTex/postais e merge Andrews feitos e conferidos.)
 4. (opcional, desde 10/11) API do Claude no n8n para itens fáceis do inbox — só se quiser.
 
