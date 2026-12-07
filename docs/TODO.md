@@ -105,10 +105,10 @@ combinar antes.
 ## Você faz
 (Limpeza 7/12:)
 1. ClickUp: renovar o token de sessão (`cu_mark_read.py --sweep` dá 401 desde 4/12) — passos em docs/inbox-watch-routine.md.
-2. Nathan (Pool Keepers, 5/12): aprovar a resposta (rascunho no e-mail de 7/12) + escolher dia/hora do Zoom (seg/qua/qui/sex da semana que vem).
 4. (opcional, desde 10/11) API do Claude no n8n para itens fáceis do inbox — só se quiser.
 
 ## Esperando outros
+- Nathan (Pool Keepers): resposta aprovada pelo Pedro (sem call) agendada para 8/12 9h BRT (send_later trig_01JKrgM5M1fZv9gFNTez9HDR): tag `existing customer` no 2º contato.
 - South OC (`cKHt7uuMxX7yG4twd0LD`, 7/12): perfil A2P + usuário Stephen feitos; Frank = 1º número (949), comentado na tarefa 1k5hqkfezb0; cliente/Frank = DNS go.southocpools.com; sequência do modelo + guia do CRM = rodada diária.
 - Pool Keepers: tirar a chave antiga (Private Integration) da sub-conta velha hh6X9 na tela, quando der (a conexão certa é a KjLd, conferida).
 - **Ed (25/11) — SMS imediato em toda ligação de lead nova: APROVADO** (Ed 25/11 18:39): vai para quem atende o telefone em cada conta
