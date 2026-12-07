@@ -49,3 +49,10 @@ texto (Fix today índigo, Look at linha, On track azul claro, Not live contorno)
    urgente que é meu (ligação, A2P/SMS falhando) eu resolvo na hora pelo roteiro normal. Nada novo → sem mensagem.
 5. Resumo de 3 em 3 dias dos clientes de Google Ads (pedido da Val): segunda e quinta, a seção "Google Ads clients"
    do resumo vai no mesmo comentário.
+
+## Histórico
+- 7/12: revamp pedido pelo Pedro ("não pode parecer IA", manual de marca do site) + conferência das métricas: pipeline
+  "Pricing Update" da Sunwave contava como lead (85 → 10 em 7 dias), conversas paravam em 100 (Sunwave 550), Won/New Lead
+  limitados pelos cards mais novos, textos esperando com e-mail/form/reação (Sunwave 105 → 10). Conferido com a API
+  (Bahama Blue 15, Stay Fresh 10, Reign 5 leads em 7 dias). Testado no ar (desktop/celular, links do CRM). Link mandado à
+  Val e ao Frank no comentário da `86bd0jxy6` pedindo feedback → ajustes conforme a resposta.
