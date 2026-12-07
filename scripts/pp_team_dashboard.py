@@ -258,7 +258,9 @@ def team(a: Agency, lid: str, now: float, sms_convs: int) -> dict:
         if c.get("lastMessageDirection") == "inbound" and c.get("contactId") and c.get("lastMessageType") not in CALLS \
                 and "EMAIL" not in (c.get("lastMessageType") or ""):
             body = (c.get("lastMessageBody") or "").strip().lower()
-            if not body or (body.startswith(DONE) and len(body) < 40):
+            # form submissions shown in the feed and tapback reactions ("Liked “…”") are not texts to answer
+            if not body or (body.startswith(DONE) and len(body) < 40) or body.startswith(("form submitted", "liked “",
+                                                                                          "loved “", "liked \"")):
                 continue
             hours = (now - c["lastMessageDate"]) / 3600000
             waiting.append({"name": c.get("fullName") or c.get("phone") or "?", "hours": int(hours), "contact": c.get("contactId"),
