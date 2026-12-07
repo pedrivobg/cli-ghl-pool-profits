@@ -113,6 +113,9 @@ vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido
 ## Você faz
 (Limpeza 7/12: token do ClickUp renovado e conferido — nada pendente do Pedro.)
 ## Esperando outros
+- 7/12 **Dashboard do time** (`86bd0jxy6`): página nova no ar (marca do site, métricas conferidas) e link mandado à Val e ao
+  Frank no comentário da tarefa pedindo feedback (falta algo? algo é ruído? regras do "Look at"?). Resposta → ajustar
+  `pp_team_dashboard.py`/`index.html`, republicar e fechar a tarefa. Ponto aberto: textos esperando da Pool Palooza têm spam.
 - 7/12 Ed (e-mail "Review requests: BluVantage and Orange Tree, your call", cc Frank): pôr o filtro de nota na frente dos
   passos deles (rodando: BluVantage 12 envios/120 d, Orange Tree 4)? Com o OK: `python3 scripts/pp_review_gate_insert.py
   --only "<conta>" --apply` (testado em ZZ TEST). BluVantage: 5/11 SMS saíram "Hi ," (contato sem nome).
@@ -179,10 +182,8 @@ vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido
 ## Em breve (combinado)
 - Loom do CRM para clientes (Val 7/12, tarefa 1k5hqkffcqz, prazo 11/12): conta demo com leads de teste + roteiro; esperando a Val dizer quem grava.
 - **Ligações e SMS de todo cliente** (Ed 13/11, `86bd349d8`): depois do teste, `pp_sms_alert.py apply --all` (+ `pp_tags_missing`); dono das contas sem usuário com telefone (Stay Fresh, Blue Lagoon, Ponchos…) → Frank; linhas com IVR em draft (Dream Pools, Ponchos, Precision) → proposta ao Pedro antes de mudar encaminhamento. Linhas que só tocam no app (Aqua Clear, Clean Co, GID, Pool Palooza, Pool Keepers, Wrigley's) ficam assim (Pedro 17/11: decisão dos clientes).
-- **Monitor de leads** (Frank/Val, Ed aprovou 13/11, `86bd349dt`, 18/11): alerta de card parado 3/4/5 dias + resumo a cada 3 dias dos clientes de Google Ads (tudo interno). 1º resumo no thread no começo da semana.
-- **Dashboard interno** (Val, 06/11 e 09/11): auditoria diária de todas as sub-contas para prever erros (alertas/tarefas
-  sem usuário, linhas sem encaminhamento, SMS falhando, gatilhos quebrados) e acompanhar quem não está recebendo leads
-  ou não está usando o CRM (0 lead em 3 dias, WON, cards parados). ClickUp: tarefa "Internal dashboard: daily GHL audit".
+- **Monitor de leads + dashboard interno** (Val 06/11, Ed 13/11, `86bd349dt` → `86bd0jxy6`): feito como o dashboard do
+  time (`docs/team-dashboard.md`), roda todo dia no passo 9 da rodada diária; resumo de Google Ads seg/qui no comentário.
 
 - **East Orlando (Luis)**: usuário Pool Duck East Orlando tocando só no app (24/11); conferir as próximas ligações reais (atendidas no app?) e, quando ele criar o Google Business Profile, montar o link de review.
 - **A2P – SMS bloqueados (auditoria 26/11, 86bd772rb)**: WP Pools (DNS go.wppools.com → submit), East Orlando (site da franquia/Ed → submit; aviso de ligação perdida também por e-mail), West Coast (brand FAILED, 86bd3m8c9), Cleverblu (conferir o próximo SMS: campanha VERIFIED 25/11 21:34 UTC); último 30034 25/11 21:57 UTC, nenhum SMS depois até 27/11 00:30 → conferir no próximo aviso de lead). Prazo 1/12. Rodar `scripts/pp_sms_failed.py <data>` na auditoria.
