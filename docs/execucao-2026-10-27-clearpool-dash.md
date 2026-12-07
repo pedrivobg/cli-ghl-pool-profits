@@ -1886,3 +1886,10 @@ Bonneville. Backups em `backup/west-coast-pool-care/` e `backup/capital-lawn-poo
   Orange Tree 4, Clear Conceptz 0 → Clear Conceptz com o filtro de nota (`pp_review_gate_insert --apply`, 2 publicados + 1 draft;
   gate/noscore ok). BluVantage/Orange Tree: comparação por e-mail ao Ed (cc Frank). Brent AMYX (Sparkling) no fluxo novo via
   fluxo avulso de 1 contato (o manual cai no ramo "None" do Review Request); RANKING GEEKS fica (Pedro).
+
+## 07/12 — Dashboard do time (ClickUp 86bd0jxy6)
+- `scripts/pp_team_dashboard.py` (novo, só leitura) + `config/team_dashboard.json` + página Data
+  https://claude.ai/artifact/WPAz3E6UvwuzECFZcYQAp2 (arquivo page.json; passos diários em `docs/team-dashboard.md`, passo 9
+  da rodada diária). 1ª rodada: 53 contas, 375 leads em 7 dias, 26 Won em 7 dias.
+- Achado: WP Pools com SMS falhando por 30034 (número sem A2P). Na 1ª rodada a busca de conversas trouxe 9 conversas e 20+
+  falhas; 10 min depois a mesma busca devolve 1 conversa no total (contatos de cards sem conversa) — conferir A2P e conversas.

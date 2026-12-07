@@ -188,3 +188,5 @@ vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido
 - **Basecamp OAuth (23/11)**: conferir ~07/12 (1º vencimento do token, 2 semanas) que o webhook `bc-visible` ainda responde ok
   (o refresh da 37signals no OAuth2 genérico do n8n não foi testado). Se der 401: Pedro clica Reconnect na credencial.
 - 3/12 auditoria: Precision avisos SMS para a Mariel (+63) falham (21612) → decidir e-mail/app (`1k5hqkff099`, Frank). n8n reconectado 4/12.
+
+- [ ] WP Pools Ponds and spas: SMS saindo com erro 30034 (número sem A2P) e a busca de conversas da conta caiu de 9 para 1 conversa em 10 min (7/12) — conferir A2P/campanha e se as conversas sumiram.

@@ -98,3 +98,4 @@ O n8n (Pedro Inbox Watch, nó "Daily new-accounts item") manda esse item uma vez
 8. E-mail do processo novo já foi (11/11). Quando um A2P enviado pela rodada (`--submit`) aparecer APPROVED/VERIFIED pela 1ª vez →
    responder no thread "GHL update: one snapshot for every client…" (Ed/Frank/Jonathan) que o A2P automático está no ar, e
    fechar a tarefa 86bd1ctcg.
+9. Dashboard do time: `docs/team-dashboard.md` → "Rodada diária" (coletor, subir o page.json, trocar o arquivo das 4 fontes).

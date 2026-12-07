@@ -1,0 +1,28 @@
+{
+ "_note": "Agencies read by scripts/pp_team_dashboard.py (daily team dashboard). poolprofits = every active client account; others = only the accounts listed (name substring).",
+ "agencies": {
+  "poolprofits": {},
+  "poolduck": {
+   "only": [
+    "East Orlando",
+    "Lakewood Ranch",
+    "Odessa",
+    "Wesley Chapel",
+    "Westchase",
+    "Winter Garden"
+   ]
+  }
+ },
+ "known": [
+  {
+   "account": "Dream Pools",
+   "text": "Inbound IVR Call Routing",
+   "why": "IVR in draft on purpose since before 11/11 (line rings through its forwarding; weekly-audit 3b)"
+  },
+  {
+   "account": "Precision Pools",
+   "text": "Off Hours Voicemail",
+   "why": "IVR in draft on purpose (weekly-audit 3b)"
+  }
+ ]
+}
