@@ -1893,3 +1893,4 @@ Bonneville. Backups em `backup/west-coast-pool-care/` e `backup/capital-lawn-poo
   da rodada diária). 1ª rodada: 53 contas, 375 leads em 7 dias, 26 Won em 7 dias.
 - Achado: WP Pools com SMS falhando por 30034 (número sem A2P). Na 1ª rodada a busca de conversas trouxe 9 conversas e 20+
   falhas; 10 min depois a mesma busca devolve 1 conversa no total (contatos de cards sem conversa) — conferir A2P e conversas.
+- 7/12 18:05 UTC inbox: NorTex Paid Ads (Val, $68/sem) e Passion Meta (Val) = time↔cliente, sem resposta, lidos; WP Pools Service Area (Frank) → custom value Service Area vazio = 'Lansing, East Lansing & Dorr, MI' (backup, conferido).
