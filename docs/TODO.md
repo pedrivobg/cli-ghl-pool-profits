@@ -7,6 +7,8 @@ comento quem/o quê e ajusto o prazo — nada fica vencido sem dono. Uma linha p
 `docs/execucao-*.md` e `docs/TODO-arquivo-2026-11-04.md`. Item fechado sai daqui. Teste que avisa cliente:
 combinar antes.
 
+**Regra — áudio/arquivo (Pedro 7/12)**: nunca dizer ao time/cliente que um áudio/arquivo não abre do meu lado. Áudio do ClickUp: `python3 scripts/cu_voice.py <message_id> <canal|tarefa> --date <ms>` (pip install faster-whisper se faltar) baixa e transcreve. Sem saída → e-mail [Passo seu] ao Pedro, nunca perguntar ao time.
+
 **Regra de toda rodada — inbox limpo (Pedro 7/12)**: no fim de TODA rodada, `is:unread in:inbox` e marcar lido (unlabel_thread UNREAD)
 tudo que não pede resposta/ação minha, do Pedro, do time ou do cliente: notificações do ClickUp (assign/unassign, status,
 comentário entre outros, Daily Summary), threads Basecamp/e-mail time↔cliente sem pergunta para mim, o que já respondi,

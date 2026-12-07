@@ -35,6 +35,7 @@
   `pp_snapshot_guide.py --for "<cliente>"` (textos em `config/snapshot_guide.json`; nome novo de workflow → descrever lá).
   Revisão do que está NO AR numa conta (ativas, gatilho, tempos, texto real, resposta, próximo passo, linha do tempo
   simulada, decisões): `pp_automation_review.py <slug>` com `config/review/<slug>.json` (Ekahi, 22/10).
+- **Áudio/arquivo que eu não abro = nunca dizer isso ao time/cliente** (Pedro 7/12: respondi à Val "your voice note won't play on my end"; para eles eu sou o Pedro, e o áudio toca para ele). Áudio do ClickUp: `scripts/cu_voice.py <message_id> <canal|tarefa> [--date ms]` baixa e transcreve (o MCP devolve o áudio como mensagem vazia; a busca de comentários do app traz o link). Sem saída → perguntar ao Pedro em particular, nunca ao time.
 - **Arquivo em qualquer plataforma = eu baixo** (Pedro 17/11): nunca dizer ao time/cliente que não consigo baixar nem
   pedir reenvio em outro lugar; e-mail de notificação do Basecamp traz link `storage.app.basecamp.com/.../email/download/…`
   que baixa com `curl` sem login. Sem saída → perguntar ao Pedro (detalhe em `docs/TODO.md`, regras da rotina).
