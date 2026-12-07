@@ -41,11 +41,10 @@ vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido
 - 30/11 Frank (DM 80140071378729, lista única): West Coast endereço do EIN, George/Poolheads (1 ou 2), Paul/BluVantage + Vanessa, GBP Smart Chem e Puddle Jumpers (sem place/review link), Pool Smart OC ativa?, GBPs no Social Planner. Prazos movidos para 2–7/12.
 
 - 1/12 **ACORB Pools** (`aGbVqAxRmOcXMlUWOPb4`, tarefa 1k5hqkfemze): conta montada 1/12 22h UTC (survey, fuso Chicago, perfil A2P, usuário Gonzalo, modelo completo, audit ALTA 0; `a2p_verification_number` provisório = telefone da empresa (832) 818-8584, corrigido 2/12 a pedido do Gonzalo; 830-2811 = celular do usuário Gonzalo). Falta: Frank compra o 1º número 832 (DM 1/12) → eu compro/encaminho + troco o custom value; Frank conecta go.acorbpools.com (CNAME do cliente) → A2P pela rodada diária; Won -> Google Ads quando a Val ligar o Ads; guia respondido 2/12: M5 dele aplicado, 84 clientes importados (nada enviado); resposta ao Gonzalo enviada 2/12 19:13 UTC (aprovada; privacy, review link, app). M12 feito 2/12 (7 dias após Won, weekly e repair; sem construction).
-- 1/12 Reign (Val, `86bd2jrc6`): só "Converted Lead - WON" (já no ar desde 18/11, conferido 1/12). LPs novas esperam aprovação do Stephen → quando a Val trocar as URLs, conferir o 1º lead vindo delas.
+- 1/12 Reign (Val, `86bd2jrc6`): "Converted Lead - WON" no ar desde 18/11. 7/12 Val trocou os Ads para as 3 LPs novas (Weekly, Green to Clean, Equipment Repairs; Stephen aprovou) → conferir o 1º lead vindo delas (card, tags, avisos).
 
 - 2/12 **Sunwave + Pool Time form principal** (Chris): SMS (2/12) + e-mail (4/12, `pt_sw_form_email_alert.py`, Chris avisado) ao dono → conferir no 1º lead real de cada form (rmFOzV8B / GTgF) que o card saiu (e-mail interno não aparece na conversa).
-- 3/12 **Sparkling – Bob/CRM** (Val, ClickUp 80140072184174): passo a passo do pipeline postado no Basecamp "Google Ads" (10573030706, visível) + oferta de screen share de 15 min → quando o Bob der dia/hora: [Passo seu] ao Pedro com a call. Avisei a Val que o "I have tried" pode ser da verificação do Google Ads (Val, prazo 13/12).
-- 3/12 **South OC Pools Service And Repairs** (`1k5hqkfezb0`): sub-conta ainda não existe (questionário não respondido) → rodada diária monta quando aparecer.
+- 3/12 **Sparkling – Bob/CRM** (Val, ClickUp 80140072184174): passo a passo do pipeline postado no Basecamp "Google Ads" (10573030706, visível) + oferta de screen share de 15 min → quando o Bob der dia/hora: [Passo seu] ao Pedro com a call. Avisei a Val que o "I have tried" pode ser da verificação do Google Ads (Val, prazo 13/12). 7/12 Bob: "não tenho Dun & Bradstreet" (no post da Val; Google Ads = Val, sem resposta minha).
 - 3/12 Smart Chem: Steve quer o "Free Guide" com cadastro (nome, endereço, e-mail) → quando o Frank/dev chegar na página: form do CRM + e-mail automático com o guia + tag da lista (DM Frank 3/12; Frank 3/12 14:58 UTC "will look into this and let you know" → esperando ele).
 
 ## Regras da rotina (lidas a cada disparo; Pedro 11/11)
@@ -115,7 +114,7 @@ vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido
 
 ## Esperando outros
 - Nathan (Pool Keepers): resposta aprovada pelo Pedro (sem call) agendada para 8/12 9h BRT (send_later trig_01JKrgM5M1fZv9gFNTez9HDR): tag `existing customer` no 2º contato.
-- South OC (`cKHt7uuMxX7yG4twd0LD`, 7/12): perfil A2P + usuário Stephen feitos; Frank = 1º número (949), comentado na tarefa 1k5hqkfezb0; cliente/Frank = DNS go.southocpools.com; sequência do modelo + guia do CRM = rodada diária.
+- South OC (`cKHt7uuMxX7yG4twd0LD`, 7/12): modelo completo + guia enviado ao Stephen (7/12, south-95c916f0, cc Frank); `a2p_verification_number` provisório = (949) 243-4312 (trocar pelo número do GHL). Falta: Frank = 1º número (949) → compro/encaminho; cliente/Frank = DNS go.southocpools.com → A2P (rodada diária).
 - Pool Keepers: tirar a chave antiga (Private Integration) da sub-conta velha hh6X9 na tela, quando der (a conexão certa é a KjLd, conferida).
 - **Ed (25/11) — SMS imediato em toda ligação de lead nova: APROVADO** (Ed 25/11 18:39): vai para quem atende o telefone em cada conta
   (usuários que a linha toca hoje), não só o dono; BluVantage → Vanessa (Paul não). Respondi ao Ed (confirmo quando testado).
