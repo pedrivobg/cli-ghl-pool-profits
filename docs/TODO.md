@@ -38,7 +38,7 @@ combinar antes.
 - 1/12 Reign (Val, `86bd2jrc6`): "Converted Lead - WON" no ar desde 18/11. 7/12 Val trocou os Ads para as 3 LPs novas (Weekly, Green to Clean, Equipment Repairs; Stephen aprovou) → conferir o 1º lead vindo delas (card, tags, avisos).
 
 - 2/12 **Sunwave + Pool Time form principal** (Chris): SMS (2/12) + e-mail (4/12, `pt_sw_form_email_alert.py`, Chris avisado) ao dono → conferir no 1º lead real de cada form (rmFOzV8B / GTgF) que o card saiu (e-mail interno não aparece na conversa).
-- 3/12 **Sparkling – Bob/CRM** (Val, ClickUp 80140072184174): passo a passo do pipeline postado no Basecamp "Google Ads" (10573030706, visível) + oferta de screen share de 15 min → quando o Bob der dia/hora: [Passo seu] ao Pedro com a call. Avisei a Val que o "I have tried" pode ser da verificação do Google Ads (Val, prazo 13/12).
+- 3/12 **Sparkling – Bob/CRM** (Val, ClickUp 80140072184174): passo a passo do pipeline postado no Basecamp "Google Ads" (10573030706, visível) + oferta de screen share de 15 min → quando o Bob der dia/hora: [Passo seu] ao Pedro com a call. Avisei a Val que o "I have tried" pode ser da verificação do Google Ads (Val, prazo 13/12). 7/12 Bob: "não tenho Dun & Bradstreet" (no post da Val; Google Ads = Val, sem resposta minha).
 - 3/12 Smart Chem: Steve quer o "Free Guide" com cadastro (nome, endereço, e-mail) → quando o Frank/dev chegar na página: form do CRM + e-mail automático com o guia + tag da lista (DM Frank 3/12; Frank 3/12 14:58 UTC "will look into this and let you know" → esperando ele).
 
 ## Regras da rotina (lidas a cada disparo; Pedro 11/11)
