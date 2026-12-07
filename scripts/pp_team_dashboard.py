@@ -127,7 +127,7 @@ def crm(a: Agency, lid: str, now: float) -> dict:
     ops = opps(a, lid, now - 31 * DAY * 1000)
     won_ids = {sid for sid, (_, _, sn) in stage.items() if "won" in sn.lower()}
     leads = {k: collections.Counter() for k in (1, 3, 7, 30)}
-    daily, skipped = collections.Counter(), collections.Counter()
+    daily, skipped, prev7, lead_list = collections.Counter(), collections.Counter(), 0, []
     # cards with no source created in a burst (15+ in the same hour) = a list import or campaign, not leads
     burst = collections.Counter((o.get("createdAt") or "")[:13] for o in ops if not o.get("source"))
 
@@ -148,12 +148,21 @@ def crm(a: Agency, lid: str, now: float) -> dict:
         for k in leads:
             if age <= k:
                 leads[k][src] += 1
+        if 7 < age <= 14:
+            prev7 += 1
+        if age <= 14:
+            pn, si, sn = stage.get(o.get("pipelineStageId"), ("?", -1, "?"))
+            entered = ((o.get("stageTime") or {}).get("currentStage") or {}).get("enteredAt") or t
+            lead_list.append({"name": o.get("name") or "?", "contact": o.get("contactId"), "opp": o.get("id"),
+                              "source": src, "stage": sn, "first_stage": si == 0, "pipeline": pn,
+                              "status": o.get("status") or "open", "value": o.get("monetaryValue") or 0,
+                              "created": o.get("createdAt"), "stage_days": int((now - entered) / 1000 / DAY)})
         daily[dt.datetime.fromtimestamp(t / 1000, CT).strftime("%Y-%m-%d") + "|" + src] += 1
     wins = []
     for o in ops:
         if o.get("pipelineStageId") in won_ids or o.get("status") == "won":
             when = o.get("lastStageChangeAt") if o.get("pipelineStageId") in won_ids else o.get("lastStatusChangeAt")
-            wins.append((ms(when), o.get("name") or "?", o.get("monetaryValue") or 0, source_of(o)))
+            wins.append((ms(when), o.get("name") or "?", o.get("monetaryValue") or 0, source_of(o), o.get("contactId")))
     wins.sort(reverse=True)
     moved = sum(1 for o in ops if (now - ms(o.get("lastStageChangeAt"))) <= 7 * DAY * 1000
                 and (o.get("lastStageChangeAt") or "")[:16] != (o.get("createdAt") or "")[:16])
@@ -173,7 +182,8 @@ def crm(a: Agency, lid: str, now: float) -> dict:
         if i == 0:
             new_stuck += 1
             recent_new += kind(o) not in ("Import", "Spam") and (now - ms(o.get("createdAt"))) <= 14 * DAY * 1000
-        stuck_list.append({"name": o.get("name") or "?", "stage": sn, "days": int(days)})
+        stuck_list.append({"name": o.get("name") or "?", "stage": sn, "days": int(days), "contact": o.get("contactId"),
+                           "new_lead": i == 0})
     stuck_list.sort(key=lambda x: x["days"])
     day = lambda k: sum(1 for w in wins if (now - w[0]) <= k * DAY * 1000)  # noqa: E731
     return {
@@ -185,11 +195,15 @@ def crm(a: Agency, lid: str, now: float) -> dict:
         "won": {"1": day(1), "7": day(7), "30": day(30)},
         "won_recent": [{"name": n, "value": v, "source": s,
                         "date": dt.datetime.fromtimestamp(t / 1000, dt.timezone.utc).strftime("%Y-%m-%d")}
-                       for t, n, v, s in wins if (now - t) <= 7 * DAY * 1000],
+                       | {"contact": c}
+                       for t, n, v, s, c in wins if (now - t) <= 7 * DAY * 1000],
         "last_won": dt.datetime.fromtimestamp(wins[0][0] / 1000, dt.timezone.utc).strftime("%Y-%m-%d") if wins and wins[0][0] else None,
         "stuck": sum(stuck.values()), "stuck_by_stage": dict(stuck.most_common()), "stuck_new_lead": new_stuck,
         "new_lead_recent": recent_new,
         "stuck_oldest": stuck_list[-5:][::-1],
+        "stuck_list": stuck_list[::-1][:60],
+        "leads_prev7": prev7,
+        "lead_list": sorted(lead_list, key=lambda x: x["created"] or "", reverse=True)[:80],
         "cards": len(ops),
     }
 
@@ -215,9 +229,10 @@ def team(a: Agency, lid: str, now: float, sms_convs: int) -> dict:
             if not body or (body.startswith(DONE) and len(body) < 40):
                 continue
             hours = (now - c["lastMessageDate"]) / 3600000
-            waiting.append({"name": c.get("fullName") or c.get("phone") or "?", "hours": int(hours)})
+            waiting.append({"name": c.get("fullName") or c.get("phone") or "?", "hours": int(hours), "contact": c.get("contactId"),
+                            "conv": c.get("id"), "text": (c.get("lastMessageBody") or "")[:120]})
     # failed outbound SMS, last 7 days, newest conversations only (keeps the daily run light)
-    failed, sent, codes = 0, 0, collections.Counter()
+    failed, sent, codes, failed_list = 0, 0, collections.Counter(), []
     for c in outbound[:sms_convs]:
         try:
             m = retry(a.call, "GET", SERVICES, f"/conversations/{c['id']}/messages", params={"limit": 20})
@@ -233,9 +248,12 @@ def team(a: Agency, lid: str, now: float, sms_convs: int) -> dict:
                 if code not in BENIGN:
                     failed += 1
                     codes[code] += 1
+                    failed_list.append({"name": c.get("fullName") or c.get("phone") or "?", "contact": c.get("contactId"),
+                                        "conv": c.get("id"), "code": code, "date": (x.get("dateAdded") or "")[:10],
+                                        "error": err[:120]})
     return {"convs_7d": convs, "human_7d": human, "waiting": sorted(waiting, key=lambda w: -w["hours"]),
             "last_manual": dt.datetime.fromtimestamp(last_manual / 1000, dt.timezone.utc).strftime("%Y-%m-%d") if last_manual else None,
-            "sms_checked": sent, "sms_failed": failed, "sms_codes": dict(codes)}
+            "sms_checked": sent, "sms_failed": failed, "sms_codes": dict(codes), "sms_failed_list": failed_list[:20]}
 
 
 def one(a: Agency, loc: dict, now: float, others: dict, sms_convs: int) -> dict:
@@ -313,51 +331,49 @@ def alerts(rows: list[dict]) -> list[dict]:
     return sorted(out, key=lambda x: (order[x["level"]], x["account"]))
 
 
+APPS = {"poolprofits": "https://app.poolprofits.com", "poolduck": "https://portal.poolduck.com"}
+
+
 def page_data(data: dict) -> dict:
-    """The one JSON file the team dashboard page reads (artifact 'Pool Profits Team Dashboard')."""
+    """Everything the public team dashboard (site/team-dashboard/index.html) draws, in one JSON."""
     src_keys = [n for n, _ in SOURCES] + ["Calls (line not tagged)", "Unknown"]
-    level = {}
+    start = (dt.datetime.now(CT) - dt.timedelta(days=29)).date()
+    days = [(start + dt.timedelta(days=i)).isoformat() for i in range(30)]
+    by_acc = collections.defaultdict(list)
     for x in data["alerts"]:
-        cur = level.get(x["account"])
-        if x["level"] == "urgent" or (x["level"] == "check" and cur != "urgent") or (x["level"] == "info" and not cur):
-            level[x["account"]] = x["level"]
-    accounts, daily, wins = [], collections.Counter(), []
+        by_acc[x["account"]].append({"level": x["level"], "kind": x["kind"], "text": x["text"]})
+    accounts, daily = [], collections.Counter()
     for r in data["accounts"]:
-        l7, l3 = r.get("leads", {}).get("7", {}), r.get("leads", {}).get("3", {})
-        g30 = (r.get("leads", {}).get("30") or {}).get("Google Ads", 0)
+        al = by_acc.get(r["name"], [])
         live = not (r.get("cards", 1) == 0 and r.get("convs_7d", 1) == 0)
-        accounts.append({
-            "account": r["name"].strip(), "agency": "Pool Duck" if r["agency"] == "poolduck" else "Pool Profits",
-            "status": "Not live" if not live else {"urgent": "Urgent", "check": "Look at"}.get(level.get(r["name"]), "OK"),
-            "leads_1d": r.get("leads_total", {}).get("1", 0), "leads_3d": r.get("leads_total", {}).get("3", 0),
-            "leads_7d": r.get("leads_total", {}).get("7", 0), "leads_30d": r.get("leads_total", {}).get("30", 0),
-            **{f"src7_{k}": l7.get(k, 0) for k in src_keys},
-            "gads_3d": l3.get("Google Ads", 0), "gads_30d": g30, "gads_3d_usual": round(g30 / 10, 1),
-            "runs_ads": "yes" if r.get("ads") else "no",
-            "won_7d": r.get("won", {}).get("7", 0), "won_30d": r.get("won", {}).get("30", 0), "last_won": r.get("last_won"),
-            "moved_7d": r.get("moved_7d", 0), "stuck_3d": r.get("stuck", 0),
-            "new_lead_recent": r.get("new_lead_recent", 0), "new_lead_backlog": r.get("stuck_new_lead", 0),
-            "texts_waiting": len(r.get("waiting", [])), "oldest_wait_h": (r.get("waiting") or [{}])[0].get("hours"),
-            "convs_7d": r.get("convs_7d", 0), "team_msgs_7d": r.get("human_7d", 0), "last_team_msg": r.get("last_manual"),
-            "sms_failed_7d": r.get("sms_failed", 0), "call_errors": len(r.get("calls", [])),
-            "imported_30d": (r.get("skipped_30d") or {}).get("Import", 0)})
+        lv = {x["level"] for x in al}
+        status = "notlive" if not live else "urgent" if "urgent" in lv else "check" if "check" in lv else "ok"
+        per_day = collections.Counter()
         for k, v in (r.get("daily") or {}).items():
-            day, src = k.split("|", 1)
-            daily[(day, src)] += v
-        for w in r.get("won_recent", []):
-            wins.append({"date": w["date"], "account": r["name"].strip(), "card": w["name"], "value": w.get("value") or 0,
-                         "source": w["source"]})
-    start = (dt.datetime.now(CT) - dt.timedelta(days=29)).strftime("%Y-%m-%d")
-    days = sorted({d for d, _ in daily if d >= start})
-    return {"generated": data["generated"],
-            "accounts": accounts,
-            "alerts": [{"level": x["level"], "account": x["account"].strip(), "kind": x["kind"], "alert": x["text"]}
-                       for x in data["alerts"]],
+            d, src = k.split("|", 1)
+            daily[(d, src)] += v
+            per_day[d] += v
+        lt = r.get("leads_total", {})
+        accounts.append({
+            "id": r["id"], "name": r["name"].strip(), "agency": r["agency"], "app": APPS.get(r["agency"], APPS["poolprofits"]),
+            "status": status, "alerts": al,
+            "leads": {k: lt.get(k, 0) for k in ("1", "3", "7", "30")}, "prev7": r.get("leads_prev7", 0),
+            "src7": r.get("leads", {}).get("7", {}), "src30": r.get("leads", {}).get("30", {}),
+            "gads3": (r.get("leads", {}).get("3") or {}).get("Google Ads", 0),
+            "gads30": (r.get("leads", {}).get("30") or {}).get("Google Ads", 0),
+            "won": r.get("won", {}), "last_won": r.get("last_won"), "wins": r.get("won_recent", []),
+            "moved7": r.get("moved_7d", 0), "stuck": r.get("stuck", 0), "stuck_by_stage": r.get("stuck_by_stage", {}),
+            "nl_recent": r.get("new_lead_recent", 0), "nl_backlog": r.get("stuck_new_lead", 0),
+            "stuck_list": r.get("stuck_list", []), "lead_list": r.get("lead_list", []),
+            "waiting": r.get("waiting", []), "convs7": r.get("convs_7d", 0), "team7": r.get("human_7d", 0),
+            "last_team": r.get("last_manual"), "sms_failed": r.get("sms_failed", 0), "sms_codes": r.get("sms_codes", {}),
+            "sms_failed_list": r.get("sms_failed_list", []), "sms_checked": r.get("sms_checked", 0),
+            "calls": r.get("calls", []), "imported30": (r.get("skipped_30d") or {}).get("Import", 0),
+            "spark": [per_day.get(d, 0) for d in days],
+            "errors": [r[k] for k in ("error_crm", "error_team", "error_calls") if r.get(k)]})
+    return {"generated": data["generated"], "date": data["date"], "sources": src_keys, "days": days,
             "daily": [{"date": d, **{k: daily.get((d, k), 0) for k in src_keys}} for d in days],
-            "wins": sorted(wins, key=lambda w: w["date"], reverse=True),
-            "meta": [{"label": "Made by", "value": "scripts/pp_team_dashboard.py (cli-ghl-pool-profits), daily read of every "
-                      "active sub-account; generated " + data["generated"]},
-                     {"label": "pp_team_dashboard.py", "value": open(__file__).read(), "type": "code", "lang": "python"}]}
+            "accounts": accounts}
 
 
 def summary(data: dict) -> str:

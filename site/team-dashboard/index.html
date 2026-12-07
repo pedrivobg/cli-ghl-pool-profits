@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Team Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan
+   Subject: the morning triage board of a marketing agency for pool-service companies. Frank, Val and Ed open it to
+   see who needs them today, then jump straight into the CRM record.
+   Colour: deep-end blue band (#063A52) carries the triage; white working surface; waterline aqua (#14B8C8) marks
+   leads; sunlit yellow (#FFC233) marks wins; coral (#E5484D) urgent; amber (#E8890C) look at.
+   Sources keep the validated categorical order (blue, orange, aqua, yellow, magenta, green, violet).
+   Type: Schibsted Grotesk for headings and figures, Hanken Grotesk for text.
+   Layout: one deep band holds the finding and the queue; below it, leads, Google Ads pace, the account table; a
+   side drawer opens any account with its leads, texts, stuck cards, wins and health, each row a link into the CRM. */
+:root{
+  color-scheme:light;
+  --deep:#063A52;--deep2:#0A4D6B;--deep-ink:#EAF6FA;--deep-mut:#9CC6D6;--deep-line:rgba(255,255,255,.14);
+  --bg:#F3F6F8;--card:#FFFFFF;--ink:#0D2330;--mut:#5A6F7B;--line:#E1E8EC;--soft:#F6F9FA;
+  --aqua:#14B8C8;--sun:#FFC233;--urgent:#D93A3F;--check:#C87400;--ok:#0E8A4B;--muted-chip:#7A8B95;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;
+  --grid:#E7EDF0;--axis:#C2CCD2;--shadow:0 1px 2px rgba(6,58,82,.06),0 8px 24px rgba(6,58,82,.06);
+  --radius:14px;--fd:"Schibsted Grotesk",system-ui,sans-serif;--ft:"Hanken Grotesk",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
+  color-scheme:dark;--deep:#04202E;--deep2:#082F42;--bg:#0B171D;--card:#122229;--ink:#E6F0F4;--mut:#93A9B3;--line:#21363F;--soft:#0F1E24;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;
+  --grid:#1E323A;--axis:#3A5059;--urgent:#F0646A;--check:#F0A43A;--ok:#3CC27A;--shadow:none}}
+:root[data-theme="dark"]{
+  color-scheme:dark;--deep:#04202E;--deep2:#082F42;--bg:#0B171D;--card:#122229;--ink:#E6F0F4;--mut:#93A9B3;--line:#21363F;--soft:#0F1E24;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;
+  --grid:#1E323A;--axis:#3A5059;--urgent:#F0646A;--check:#F0A43A;--ok:#3CC27A;--shadow:none}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--ft);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.num{font-family:var(--fd);font-variant-numeric:tabular-nums}
+
+/* deep band */
+.band{background:var(--deep);color:var(--deep-ink);padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:34px;margin-top:calc(-1*env(safe-area-inset-top,0px))}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:700;font-size:17px;letter-spacing:-.01em;margin-right:auto}
+.brand svg{flex:none}
+.updated{color:var(--deep-mut);font-size:13px}
+.seg{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid var(--deep-line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:var(--deep-mut);padding:6px 12px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--deep-ink);color:var(--deep)}
+.iconbtn{border:1px solid var(--deep-line);background:rgba(255,255,255,.06);color:var(--deep-ink);width:36px;height:36px;border-radius:10px;cursor:pointer;display:grid;place-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;margin-top:30px;align-items:start}
+@media (max-width:960px){.hero{grid-template-columns:minmax(0,1fr);gap:26px}}
+.finding{font-family:var(--fd);font-weight:700;font-size:clamp(30px,4.2vw,46px);line-height:1.06;letter-spacing:-.025em;margin:0;max-width:16ch}
+.finding-sub{color:var(--deep-mut);font-size:16px;margin:12px 0 0;max-width:52ch}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--deep-line);border:1px solid var(--deep-line);border-radius:var(--radius);overflow:hidden}
+.kpi{background:var(--deep2);padding:16px 18px 15px;position:relative}
+.kpi .lab{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--deep-mut)}
+.kpi .val{font-family:var(--fd);font-weight:700;font-size:40px;line-height:1.05;margin-top:6px;letter-spacing:-.02em}
+.kpi .delta{font-size:13px;color:var(--deep-mut);margin-top:2px}
+.kpi .delta b{font-weight:600}
+.kpi .delta .up{color:#7BE3A6}.kpi .delta .down{color:#FF9EA1}
+.info{border:0;background:none;padding:0;width:18px;height:18px;border-radius:50%;cursor:pointer;color:inherit;opacity:.75;display:inline-grid;place-items:center;flex:none}
+.info:hover{opacity:1}
+
+/* queue */
+.queue{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:960px){.queue{grid-template-columns:minmax(0,1fr)}}
+.qcol{background:rgba(255,255,255,.05);border:1px solid var(--deep-line);border-radius:var(--radius);padding:14px 14px 8px;display:flex;flex-direction:column;max-height:360px}
+.qhead{display:flex;align-items:center;gap:8px;font-family:var(--fd);font-weight:600;font-size:15px;margin-bottom:8px}
+.qhead .count{margin-left:auto;font-size:13px;color:var(--deep-mut)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.qlist{overflow:auto;margin:0 -6px;padding:0 6px}
+.qitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 8px;border-radius:10px;cursor:pointer;border:0;background:none;text-align:left;width:100%;color:var(--deep-ink)}
+.qitem:hover{background:rgba(255,255,255,.07)}
+.qitem .acc{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qitem .txt{grid-column:1/-1;color:var(--deep-mut);font-size:13px;line-height:1.4}
+.qitem .go{font-size:12px;color:var(--deep-mut);align-self:center}
+.qempty{color:var(--deep-mut);font-size:14px;padding:8px}
+
+/* body */
+main{padding-top:26px;padding-bottom:60px;display:grid;gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.chead{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.chead h2{font-family:var(--fd);font-weight:700;font-size:20px;letter-spacing:-.015em;margin:0;display:flex;align-items:center;gap:8px}
+.chead p{margin:3px 0 0;color:var(--mut);font-size:14px;max-width:70ch}
+.chead .tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pills{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px}
+.pills button{border:0;background:none;padding:5px 11px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap}
+.pills button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px}
+@media (max-width:960px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.chart{position:relative;height:280px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.chart text{fill:var(--mut);font:12px var(--ft)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-bottom:10px}
+.legend button{border:0;background:none;padding:2px 0;cursor:pointer;color:inherit;display:inline-flex;align-items:center;gap:6px}
+.legend button[aria-pressed="false"]{opacity:.35}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.14);border-radius:10px;padding:10px 12px;font-size:13px;min-width:170px;z-index:5}
+.tip .t{color:var(--mut);margin-bottom:4px}
+.tip .r{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center}
+.tip .r i{height:2px;border-radius:2px}
+.tip .r b{font-variant-numeric:tabular-nums}
+.srcs{display:grid;gap:10px}
+.srow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px;cursor:pointer;border:0;background:none;text-align:left;padding:2px 0;color:inherit}
+.srow .bar{height:12px;background:var(--soft);border-radius:4px;overflow:hidden}
+.srow .bar b{display:block;height:100%;border-radius:4px}
+.srow .v{text-align:right;font-family:var(--fd);font-weight:600;font-variant-numeric:tabular-nums}
+.note{color:var(--mut);font-size:13px;margin-top:12px}
+
+/* google ads pace */
+.pace{display:grid;gap:4px}
+.prow{display:grid;grid-template-columns:minmax(8em,15em) minmax(0,1fr) 9.5em;gap:14px;align-items:center;padding:7px 8px;border-radius:10px;cursor:pointer;border:0;background:none;text-align:left;color:inherit;width:100%}
+.prow:hover{background:var(--soft)}
+.prow .nm{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptrack{position:relative;height:18px}
+.ptrack .rail{position:absolute;left:0;right:0;top:8px;height:2px;background:var(--grid);border-radius:2px}
+.ptrack .seg{position:absolute;top:8px;height:2px;border-radius:2px;background:var(--axis)}
+.ptrack .u,.ptrack .a{position:absolute;top:2px;width:14px;height:14px;border-radius:50%;margin-left:-7px}
+.ptrack .u{border:2px solid var(--mut);background:var(--card)}
+.ptrack .a{background:var(--s1);border:2px solid var(--card)}
+.ptrack .a.low{background:var(--urgent)}
+.prow .v{font-size:13px;color:var(--mut);text-align:right;white-space:nowrap}
+.prow .v b{color:var(--ink);font-family:var(--fd);font-size:15px}
+.prow .v b.low{color:var(--urgent)}
+.pkey{display:flex;gap:18px;font-size:13px;color:var(--mut);margin-bottom:6px;flex-wrap:wrap}
+.pkey span{display:inline-flex;align-items:center;gap:6px}
+.pkey .u{width:12px;height:12px;border-radius:50%;border:2px solid var(--mut)}
+.pkey .a{width:12px;height:12px;border-radius:50%;background:var(--s1)}
+@media (max-width:640px){.prow{grid-template-columns:minmax(0,1fr) 8.5em}.prow .ptrack{grid-column:1/-1;grid-row:2}}
+
+/* table */
+.search{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:7px 11px;font:inherit;font-size:14px;color:var(--ink);width:210px}
+.tscroll{overflow-x:auto;margin:0 -20px;padding:0 20px}
+table.acc{width:100%;border-collapse:collapse;font-size:14px}
+table.acc th{position:sticky;top:0;background:var(--card);text-align:right;font-weight:600;font-size:12.5px;color:var(--mut);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.acc th button{border:0;background:none;padding:0;cursor:pointer;color:inherit;font:inherit;display:inline-flex;gap:4px;align-items:center}
+table.acc th[aria-sort] button{color:var(--ink)}
+table.acc th:first-child,table.acc td:first-child{text-align:left}
+table.acc td{text-align:right;padding:10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.acc tbody tr{cursor:pointer}
+table.acc tbody tr:hover td{background:var(--soft)}
+.an{display:flex;align-items:center;gap:10px;font-weight:600}
+.an .ag{font-weight:500;font-size:12px;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.chip.urgent{background:color-mix(in srgb,var(--urgent) 14%,transparent);color:var(--urgent)}
+.chip.check{background:color-mix(in srgb,var(--check) 16%,transparent);color:var(--check)}
+.chip.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.chip.notlive{background:var(--soft);color:var(--muted-chip)}
+.hot{color:var(--urgent);font-weight:600}
+.dim{color:var(--mut)}
+.delta-up{color:var(--ok)}.delta-down{color:var(--urgent)}
+.spark{display:block}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(3,22,31,.45);z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(720px,100vw);background:var(--bg);z-index:21;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.25)}
+@media (prefers-reduced-motion:no-preference){.drawer{animation:slide .22s ease-out}@keyframes slide{from{transform:translateX(24px);opacity:.4}}}
+.dhead{background:var(--deep);color:var(--deep-ink);padding:calc(env(safe-area-inset-top,0px) + 18px) 22px 18px}
+.dtop{display:flex;align-items:flex-start;gap:12px}
+.dtop h3{font-family:var(--fd);font-weight:700;font-size:24px;letter-spacing:-.02em;margin:0;line-height:1.15}
+.dtop .sub{color:var(--deep-mut);font-size:13px;margin-top:4px}
+.dtop .x{margin-left:auto}
+.dacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:7px;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--deep-line);background:rgba(255,255,255,.08);color:var(--deep-ink);cursor:pointer;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.16)}
+.btn.pri{background:var(--aqua);border-color:var(--aqua);color:#03202C}
+.dkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--deep-line);border-radius:12px;overflow:hidden;margin-top:16px}
+@media (max-width:560px){.dkpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dk{background:var(--deep2);padding:10px 12px}
+.dk .l{font-size:12px;color:var(--deep-mut)}
+.dk .v{font-family:var(--fd);font-weight:700;font-size:24px;line-height:1.15}
+.tabs{display:flex;gap:4px;padding:10px 22px 0;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:none;padding:10px 12px;border-bottom:2px solid transparent;cursor:pointer;font-weight:600;font-size:14px;color:var(--mut);white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--aqua)}
+.tabs .n{font-size:12px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:5px}
+.dbody{overflow:auto;padding:18px 22px 40px;flex:1}
+.alertline{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;font-size:14px}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit}
+a.row:hover{border-color:var(--aqua)}
+.row .n1{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .m{color:var(--mut);font-size:13px;grid-column:1/-1;display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center}
+.row .r{font-size:13px;color:var(--mut);white-space:nowrap;align-self:center;display:flex;align-items:center;gap:6px}
+.row .q{grid-column:1/-1;font-size:14px;background:var(--soft);border-radius:8px;padding:8px 10px;margin-top:4px}
+.stag{display:inline-flex;align-items:center;gap:5px}
+.empty{color:var(--mut);padding:18px 4px;font-size:14px}
+.minirow{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.minirow .chip{background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:500}
+
+/* popover */
+.pop{position:fixed;z-index:40;max-width:min(340px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.2);padding:14px 16px;font-size:14px;line-height:1.5}
+.pop h4{margin:0 0 6px;font-family:var(--fd);font-size:15px}
+.pop p{margin:0 0 6px}
+.pop .do{color:var(--mut);font-size:13px;margin:0}
+footer{color:var(--mut);font-size:13px;padding-bottom:40px}
+@media (max-width:640px){
+  .kpi .val{font-size:32px}
+  .search{width:100%}
+  .chead .tools{margin-left:0;width:100%}
+  .chart{height:230px}
+}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#14B8C8"/><path d="M5 17c2.3 0 2.3-2 4.6-2s2.3 2 4.6 2 2.3-2 4.6-2 2.3 2 4.2 2" stroke="#063A52" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M5 11.5c2.3 0 2.3-2 4.6-2s2.3 2 4.6 2 2.3-2 4.6-2 2.3 2 4.2 2" stroke="#063A52" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".55"/></svg>
+        Pool Profits team board
+      </div>
+      <span class="updated" id="updated"></span>
+      <div class="seg" role="group" aria-label="Agency" id="agency">
+        <button aria-pressed="true" data-v="all">All clients</button>
+        <button aria-pressed="false" data-v="poolprofits">Pool Profits</button>
+        <button aria-pressed="false" data-v="poolduck">Pool Duck</button>
+      </div>
+      <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </div>
+
+    <div class="hero">
+      <div>
+        <h1 class="finding" id="finding">Loading today's board</h1>
+        <p class="finding-sub" id="finding-sub"></p>
+      </div>
+      <div class="kpis" id="kpis">
+        <div class="kpi"><div class="lab">New leads, last 24 h <button class="info" data-info="leads24" aria-label="What this means"></button></div><div class="val" id="k-l1">–</div><div class="delta" id="k-l1d"></div></div>
+        <div class="kpi"><div class="lab">New leads, last 7 days <button class="info" data-info="leads7" aria-label="What this means"></button></div><div class="val" id="k-l7">–</div><div class="delta" id="k-l7d"></div></div>
+        <div class="kpi"><div class="lab">Won, last 7 days <button class="info" data-info="won" aria-label="What this means"></button></div><div class="val" id="k-w7">–</div><div class="delta" id="k-w7d"></div></div>
+        <div class="kpi"><div class="lab">Texts waiting for a reply <button class="info" data-info="waiting" aria-label="What this means"></button></div><div class="val" id="k-tw">–</div><div class="delta" id="k-twd"></div></div>
+      </div>
+    </div>
+
+    <div class="queue" id="queue">
+      <section class="qcol" aria-labelledby="q-u"><div class="qhead" id="q-u"><span class="dot" style="background:var(--urgent)"></span>Fix today <button class="info" data-info="urgent" aria-label="What this means"></button><span class="count" id="qc-urgent"></span></div><div class="qlist" id="ql-urgent"></div></section>
+      <section class="qcol" aria-labelledby="q-c"><div class="qhead" id="q-c"><span class="dot" style="background:#F0A43A"></span>Look at <button class="info" data-info="check" aria-label="What this means"></button><span class="count" id="qc-check"></span></div><div class="qlist" id="ql-check"></div></section>
+      <section class="qcol" aria-labelledby="q-w"><div class="qhead" id="q-w"><span class="dot" style="background:var(--sun)"></span>Wins, last 7 days <button class="info" data-info="won" aria-label="What this means"></button><span class="count" id="qc-win"></span></div><div class="qlist" id="ql-win"></div></section>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid2">
+    <section class="card" id="leads">
+      <div class="chead">
+        <div><h2>New leads per day <button class="info" data-info="leads7" aria-label="What this means"></button></h2><p id="leads-sub">Every client account, split by where the lead came from. Imports and spam are left out.</p></div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="chart" id="daily" role="img" aria-label="Stacked bars of new leads per day for the last 30 days, by source"></div>
+    </section>
+    <section class="card" id="sources">
+      <div class="chead">
+        <div><h2>Where leads came from <button class="info" data-info="source" aria-label="What this means"></button></h2><p>Share of new leads by source. Click a source to filter the chart.</p></div>
+        <div class="tools"><div class="pills" role="group" aria-label="Period" id="srcper"><button aria-pressed="true" data-v="7">7 days</button><button aria-pressed="false" data-v="30">30 days</button></div></div>
+      </div>
+      <div class="srcs" id="srcs"></div>
+      <p class="note" id="src-note"></p>
+    </section>
+  </div>
+
+  <section class="card" id="pace">
+    <div class="chead">
+      <div><h2>Google Ads clients: last 3 days against their usual <button class="info" data-info="pace" aria-label="What this means"></button></h2>
+      <p>The ring is what a normal 3 days brings each account at its own 30-day pace; the dot is what came in. A red dot means nothing came in where 2 or more were expected.</p></div>
+    </div>
+    <div class="pkey"><span><i class="a"></i>Last 3 days</span><span><i class="u"></i>Usual 3 days</span></div>
+    <div class="pace" id="pacelist"></div>
+  </section>
+
+  <section class="card" id="accounts">
+    <div class="chead">
+      <div><h2>Every account</h2><p>Click any row to open the account: its leads, waiting texts, stuck cards and wins, each with a link straight into the CRM.</p></div>
+      <div class="tools">
+        <div class="pills" role="group" aria-label="Status" id="fstatus">
+          <button aria-pressed="true" data-v="">All</button><button aria-pressed="false" data-v="urgent">Fix today</button><button aria-pressed="false" data-v="check">Look at</button><button aria-pressed="false" data-v="ok">OK</button><button aria-pressed="false" data-v="notlive">Not live</button>
+        </div>
+        <input class="search" id="q" type="search" placeholder="Find an account" aria-label="Find an account">
+      </div>
+    </div>
+    <div class="tscroll">
+      <table class="acc">
+        <thead><tr>
+          <th data-k="name"><button>Account</button></th>
+          <th data-k="status"><button>Status</button></th>
+          <th data-k="l3"><button>Leads 3 d</button></th>
+          <th data-k="l7"><button>Leads 7 d</button></th>
+          <th data-k="chg"><button>vs week before <span class="info" data-info="change" role="button" tabindex="0" aria-label="What this means"></span></button></th>
+          <th data-k="spark"><button>Last 30 days</button></th>
+          <th data-k="won7"><button>Won 7 d</button></th>
+          <th data-k="nl"><button>Stuck in New Lead <span class="info" data-info="newlead" role="button" tabindex="0" aria-label="What this means"></span></button></th>
+          <th data-k="wait"><button>Texts waiting <span class="info" data-info="waiting" role="button" tabindex="0" aria-label="What this means"></span></button></th>
+          <th data-k="team"><button>Team replies 7 d <span class="info" data-info="team" role="button" tabindex="0" aria-label="What this means"></span></button></th>
+          <th data-k="sms"><button>Texts failed <span class="info" data-info="sms" role="button" tabindex="0" aria-label="What this means"></span></button></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="note" id="tnote"></p>
+  </section>
+
+  <details class="card" id="how">
+    <summary style="cursor:pointer;font-family:var(--fd);font-weight:600">How every number is counted</summary>
+    <div id="howlist" style="margin-top:12px;columns:2 320px;column-gap:28px"></div>
+  </details>
+</main>
+<footer class="wrap" id="foot"></footer>
+
+<div id="drawer-root"></div>
+<div id="pop-root"></div>
+
+<script>window.__DASH__=/*DASH_DATA*/null;</script>
+<script>
+{
+const D = window.__DASH__;
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'style') e.setAttribute('style', v); else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return e;
+};
+const svgNS = 'http://www.w3.org/2000/svg';
+const sv = (tag, attrs = {}) => { const e = document.createElementNS(svgNS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
+const fmt = (n) => (n == null ? '–' : Number(n).toLocaleString('en-US'));
+const safeUrl = (u) => (/^https:\/\//.test(u) ? u : '#');
+const dayName = (iso) => { if (!iso) return '–'; const d = new Date(iso.length === 10 ? iso + 'T12:00:00' : iso); return d.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}); };
+const ago = (iso) => { if (!iso) return ''; const hrs = (Date.now() - new Date(iso).getTime()) / 36e5; if (hrs < 1) return 'just now'; if (hrs < 24) return Math.round(hrs) + ' h ago'; return Math.round(hrs / 24) + ' d ago'; };
+const hours = (n) => (n < 48 ? n + ' h' : Math.round(n / 24) + ' days');
+
+const ICON = {
+  info: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01" stroke-linecap="round"/></svg>',
+  ext: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+  x: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  chat: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+};
+const icon = (name) => { const s = h('span', {'aria-hidden': 'true', style: 'display:inline-grid'}); s.innerHTML = ICON[name]; return s; };
+
+if (!D) { $('#finding').textContent = 'No data in this page yet'; throw new Error('no data'); }
+
+const SRC = D.sources;
+const SRC_LABEL = {'Calls (line not tagged)': 'Calls, line not tagged'};
+const SRC_COLOR = SRC.map((_, i) => `var(--s${i + 1})`);
+const LV = {urgent: 'Fix today', check: 'Look at', ok: 'OK', notlive: 'Not live'};
+
+const link = (a, path) => safeUrl(a.app) + '/v2/location/' + encodeURIComponent(a.id) + path;
+const L = {
+  home: (a) => link(a, '/dashboard'),
+  pipeline: (a) => link(a, '/opportunities/list'),
+  convs: (a) => link(a, '/conversations/conversations'),
+  contact: (a, id) => link(a, '/contacts/detail/' + encodeURIComponent(id)),
+  conv: (a, id) => link(a, '/conversations/conversations/' + encodeURIComponent(id)),
+  workflows: (a) => link(a, '/automation/workflows'),
+  phone: (a) => link(a, '/settings/phone_number'),
+};
+
+/* ---------- explanations (the "i" buttons) ---------- */
+const INFO = {
+  leads24: ['New leads, last 24 hours', 'Cards created in any pipeline in the last 24 hours, across the accounts shown. Bulk imports (QuickBooks syncs, 15+ cards with no source in the same hour) and contacts tagged spam or DND are left out.', 'The arrow compares with the average day of the 7 days before.'],
+  leads7: ['New leads, last 7 days', 'Cards created in the last 7 days, left out the same way as above. The comparison is with the 7 days before that.', 'A big drop on an account with ads is worth a look at the campaign or the tracking line.'],
+  won: ['Won', 'A card that reached a stage named "Won", or was marked won, in the period. Every win is listed so it can be celebrated with the client.', 'Few wins with many leads usually means cards are not being moved, not that nothing sold.'],
+  waiting: ['Texts waiting for a reply', 'Conversations from the last 7 days whose last message is a text, chat or email from the customer. Calls are left out (with the phone menu every call shows as completed), and short closers like "thanks" or "ok" are left out.', 'Open the conversation and reply, or nudge the client to.'],
+  urgent: ['Fix today', 'Things that lose leads right now: a phone line whose call flow rings nobody, or 3+ texts that failed to send in 7 days.', 'Open the account and fix it first thing.'],
+  check: ['Look at', 'Not broken, but worth a look: 2+ texts waiting, 3+ recent leads still in New Lead after 3 days, Google Ads quieter than usual, failed texts, no messages typed by the team in a week.', 'Most of these are a quick nudge to the client.'],
+  source: ['Lead source', 'Taken from the contact\'s tags first (adwords, lsa, website & gbp, facebook...), then from the card\'s own source. "Calls, line not tagged" is an inbound call on a number with no source tag: worth tagging that line.', ''],
+  pace: ['Google Ads pace', 'Usual = Google Ads leads in the last 30 days divided by 10. Accounts with fewer than 3 Google Ads leads in 30 days are not shown.', 'Red means 0 leads where 2 or more were expected: check the campaign is running and the forms/lines still work.'],
+  change: ['Against the week before', 'New leads in the last 7 days against the 7 days before them.', ''],
+  newlead: ['Stuck in New Lead', 'Leads from the last 2 weeks still sitting in the first pipeline stage after 3 or more days. Older cards still there are counted apart, as the backlog.', 'Ask the client to move the card once they call the lead back: it also teaches Google Ads which leads turned into jobs.'],
+  team: ['Team replies', 'Conversations in the last 7 days with at least one message typed by a person on the client\'s team (automations don\'t count).', 'Zero with many conversations means nobody is answering in the CRM.'],
+  sms: ['Texts failed', 'Outbound texts that failed in the last 7 days, checked in the 25 most recent conversations. Landlines and unreachable numbers (carrier codes 30003-30006) are left out. 30034 means the number is not A2P registered; 30007 is carrier filtering.', 'Several failures with 30034 or 30007 is an A2P problem: fix the registration.'],
+  calls: ['Phone lines', 'Checks every phone line\'s call flow: a published flow whose ring step has no user or number, a user from another account, or a line pointing to a missing or draft flow.', 'A line that rings nobody loses every call: fix it first.'],
+  stuck: ['Stuck cards', 'Open cards that have sat in the same stage for 3+ days (won, lost, customer and not-qualified stages are left out).', ''],
+};
+const HOW = ['leads7', 'source', 'won', 'newlead', 'waiting', 'team', 'sms', 'calls', 'pace', 'stuck'];
+for (const b of $$('[data-info]')) { b.innerHTML = ICON.info; }
+let popEl = null;
+function closePop() { if (popEl) { popEl.remove(); popEl = null; } }
+function openPop(btn) {
+  const k = btn.dataset.info, it = INFO[k];
+  if (!it) return;
+  closePop();
+  popEl = h('div', {class: 'pop', role: 'dialog', 'aria-label': it[0]}, h('h4', {text: it[0]}), h('p', {text: it[1]}), it[2] ? h('p', {class: 'do', text: it[2]}) : null);
+  $('#pop-root').append(popEl);
+  const r = btn.getBoundingClientRect(), pw = popEl.offsetWidth, ph = popEl.offsetHeight;
+  let x = Math.min(Math.max(12, r.left - 20), innerWidth - pw - 12), y = r.bottom + 8;
+  if (y + ph > innerHeight - 12) y = Math.max(12, r.top - ph - 8);
+  popEl.style.left = x + 'px'; popEl.style.top = y + 'px';
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-info]');
+  if (b) { e.preventDefault(); e.stopPropagation(); if (popEl && popEl.dataset.k === b.dataset.info) closePop(); else { openPop(b); popEl && (popEl.dataset.k = b.dataset.info); } return; }
+  if (popEl && !e.target.closest('.pop')) closePop();
+}, true);
+document.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('span[data-info]')) { e.preventDefault(); openPop(e.target); }
+  if (e.key === 'Escape') { if (popEl) closePop(); else closeDrawer(); }
+});
+addEventListener('scroll', closePop, {passive: true});
+$('#howlist').append(...HOW.map((k) => h('p', {style: 'break-inside:avoid;margin:0 0 12px'}, h('b', {text: INFO[k][0] + '. '}), INFO[k][1])));
+
+/* ---------- state ---------- */
+const S = {agency: 'all', status: '', q: '', sort: 'status', dir: 1, srcPer: '7', hidden: new Set()};
+try { const t = localStorage.getItem('tb-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+$('#theme').addEventListener('click', () => {
+  const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('tb-theme', document.documentElement.dataset.theme); } catch (e) {}
+  drawDaily();
+});
+const pressed = (group, v) => { for (const b of $$('button', group)) b.setAttribute('aria-pressed', String(b.dataset.v === v)); };
+$('#agency').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.agency = b.dataset.v; pressed($('#agency'), S.agency); render(); });
+$('#fstatus').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.status = b.dataset.v; pressed($('#fstatus'), S.status); drawTable(); });
+$('#srcper').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.srcPer = b.dataset.v; pressed($('#srcper'), S.srcPer); drawSources(); });
+$('#q').addEventListener('input', (e) => { S.q = e.target.value.trim().toLowerCase(); drawTable(); });
+for (const th of $$('table.acc th')) th.addEventListener('click', (e) => {
+  if (e.target.closest('[data-info]')) return;
+  const k = th.dataset.k; if (k === 'spark') return;
+  S.dir = S.sort === k ? -S.dir : (k === 'name' || k === 'status' ? 1 : -1); S.sort = k; drawTable();
+});
+
+const accs = () => D.accounts.filter((a) => S.agency === 'all' || a.agency === S.agency);
+const live = () => accs().filter((a) => a.status !== 'notlive');
+const sum = (arr, f) => arr.reduce((s, x) => s + (+f(x) || 0), 0);
+
+/* ---------- hero ---------- */
+function drawHero() {
+  const A = accs(), urgent = A.filter((a) => a.status === 'urgent'), check = A.filter((a) => a.status === 'check');
+  const l1 = sum(A, (a) => a.leads['1']), l7 = sum(A, (a) => a.leads['7']), prev = sum(A, (a) => a.prev7);
+  const w7 = sum(A, (a) => a.won['7']), tw = sum(A, (a) => a.waiting.length);
+  const fin = urgent.length
+    ? (urgent.length === 1 ? '1 account needs fixing today.' : urgent.length + ' accounts need fixing today.')
+    : check.length ? 'Nothing broken. ' + check.length + ' accounts to look at.' : 'Every account is running clean.';
+  $('#finding').textContent = fin;
+  const top = [...A].sort((a, b) => b.leads['7'] - a.leads['7'])[0];
+  $('#finding-sub').textContent = `${fmt(l7)} new leads came in across ${live().length} live accounts this week` +
+    (top && top.leads['7'] ? `, the most at ${top.name} (${fmt(top.leads['7'])}).` : '.') +
+    (w7 ? ` ${fmt(w7)} turned into won jobs.` : '');
+  $('#k-l1').textContent = fmt(l1);
+  const avg = prev / 7;
+  const d1 = $('#k-l1d'); d1.replaceChildren();
+  if (avg) { const p = Math.round((l1 / (l7 / 7 || 1) - 1) * 100); d1.append(h('b', {class: l1 >= l7 / 7 ? 'up' : 'down', text: (l1 >= l7 / 7 ? '▲ ' : '▼ ') + Math.abs(p) + '%'}), ' vs a usual day this week'); }
+  $('#k-l7').textContent = fmt(l7);
+  const d7 = $('#k-l7d'); d7.replaceChildren();
+  if (prev) { const p = Math.round((l7 / prev - 1) * 100); d7.append(h('b', {class: p >= 0 ? 'up' : 'down', text: (p >= 0 ? '▲ ' : '▼ ') + Math.abs(p) + '%'}), ` vs ${fmt(prev)} the week before`); }
+  $('#k-w7').textContent = fmt(w7);
+  $('#k-w7d').textContent = `${fmt(sum(A, (a) => a.won['30']))} in the last 30 days`;
+  $('#k-tw').textContent = fmt(tw);
+  $('#k-twd').textContent = `across ${A.filter((a) => a.waiting.length).length} accounts`;
+  $('#updated').textContent = 'Updated ' + new Date(D.generated).toLocaleString('en-US', {weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago'}) + ' CT';
+  // queue
+  const items = {urgent: [], check: [], win: []};
+  for (const a of A) {
+    for (const al of a.alerts) if (al.level === 'urgent' || al.level === 'check') items[al.level].push({a, text: al.text, tab: tabFor(al.kind)});
+    for (const w of a.wins) items.win.push({a, text: `${w.name}${w.value ? ' · $' + fmt(w.value) : ''} · ${SRC_LABEL[w.source] || w.source} · ${dayName(w.date)}`, tab: 'wins', date: w.date});
+  }
+  items.win.sort((x, y) => (y.date || '').localeCompare(x.date || ''));
+  for (const k of ['urgent', 'check', 'win']) {
+    $('#qc-' + k).textContent = items[k].length || '';
+    const box = $('#ql-' + k);
+    box.replaceChildren(...(items[k].length ? items[k].map((it) => h('button', {class: 'qitem', onclick: () => openDrawer(it.a.id, it.tab)},
+      h('span', {class: 'acc', text: it.a.name}), h('span', {class: 'go', text: 'Open'}), h('span', {class: 'txt', text: it.text}))) :
+      [h('div', {class: 'qempty', text: k === 'urgent' ? 'Nothing broken right now.' : k === 'check' ? 'Nothing to look at.' : 'No wins logged this week yet.'})]));
+  }
+}
+const tabFor = (kind) => ({texts: 'waiting', crm: 'stuck', ads: 'leads', won: 'wins', sms: 'health', calls: 'health', team: 'waiting', read: 'health', live: 'leads'}[kind] || 'overview');
+
+/* ---------- daily stacked chart ---------- */
+let tipEl = null;
+function drawDaily() {
+  const box = $('#daily');
+  const A = accs();
+  // per-account daily totals exist only as totals; per-source daily is fleet-wide, so with an agency filter use account sparks
+  let rows;
+  if (S.agency === 'all') rows = D.daily.map((r) => ({date: r.date, v: SRC.map((k) => (S.hidden.has(k) ? 0 : r[k] || 0))}));
+  else rows = D.days.map((d, i) => ({date: d, v: [sum(A, (a) => a.spark[i])]}));
+  const keys = S.agency === 'all' ? SRC : ['All sources'];
+  $('#legend').replaceChildren(...(S.agency === 'all' ? SRC.map((k, i) => h('button', {'aria-pressed': String(!S.hidden.has(k)), onclick: () => { S.hidden.has(k) ? S.hidden.delete(k) : S.hidden.add(k); drawDaily(); }},
+    h('span', {class: 'sw', style: `background:${SRC_COLOR[i]}`}), SRC_LABEL[k] || k)) : [h('span', {text: 'Split by source is shown for all clients together.'})]));
+  const W = box.clientWidth, H = box.clientHeight, m = {t: 8, r: 4, b: 24, l: 30};
+  const max = Math.max(1, ...rows.map((r) => r.v.reduce((s, x) => s + x, 0)));
+  const step = Math.pow(10, Math.floor(Math.log10(max))); const nice = Math.ceil(max / step) * step; const top = nice / max > 1.6 ? Math.ceil(max / (step / 2)) * (step / 2) : nice;
+  const y = (v) => H - m.b - (v / top) * (H - m.t - m.b);
+  const bw = (W - m.l - m.r) / rows.length, gap = Math.min(4, bw * 0.22);
+  const svg = sv('svg', {viewBox: `0 0 ${W} ${H}`});
+  for (let i = 0; i <= 4; i++) {
+    const v = (top / 4) * i, yy = y(v);
+    svg.append(sv('line', {x1: m.l, x2: W - m.r, y1: yy, y2: yy, stroke: 'var(--grid)'}));
+    const t = sv('text', {x: m.l - 6, y: yy + 4, 'text-anchor': 'end'}); t.textContent = Math.round(v); svg.append(t);
+  }
+  const every = W < 520 ? 7 : 5;
+  rows.forEach((r, i) => {
+    const x = m.l + i * bw + gap / 2, w = Math.max(1, bw - gap);
+    let acc = 0;
+    r.v.forEach((v, j) => {
+      if (!v) return;
+      const y0 = y(acc), y1 = y(acc + v); acc += v;
+      svg.append(sv('rect', {x, y: y1 + 1, width: w, height: Math.max(0.5, y0 - y1 - 1), rx: Math.min(3, w / 3), fill: keys.length > 1 ? SRC_COLOR[j] : 'var(--s1)'}));
+    });
+    if ((rows.length - 1 - i) % every === 0) { const t = sv('text', {x: x + w / 2, y: H - 6, 'text-anchor': 'middle'}); t.textContent = dayName(r.date); svg.append(t); }
+    const hit = sv('rect', {x: m.l + i * bw, y: m.t, width: bw, height: H - m.t - m.b, fill: 'transparent', tabindex: '0'});
+    const show = (px) => {
+      tipEl.hidden = false; tipEl.replaceChildren();
+      const tot = r.v.reduce((s, x) => s + x, 0);
+      tipEl.append(h('div', {class: 't', text: new Date(r.date + 'T12:00:00').toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'})}), h('div', {style: 'font-family:var(--fd);font-weight:700;font-size:18px;margin-bottom:4px', text: tot + ' leads'}));
+      r.v.forEach((v, j) => { if (v) tipEl.append(h('div', {class: 'r'}, h('i', {style: `background:${keys.length > 1 ? SRC_COLOR[j] : 'var(--s1)'}`}), h('span', {text: SRC_LABEL[keys[j]] || keys[j]}), h('b', {text: v}))); });
+      const tw = tipEl.offsetWidth; tipEl.style.left = Math.min(Math.max(0, px - tw / 2), W - tw) + 'px'; tipEl.style.top = '-6px';
+    };
+    hit.addEventListener('pointermove', () => show(x + w / 2));
+    hit.addEventListener('focus', () => show(x + w / 2));
+    hit.addEventListener('pointerleave', () => { tipEl.hidden = true; });
+    hit.addEventListener('blur', () => { tipEl.hidden = true; });
+    svg.append(hit);
+  });
+  svg.append(sv('line', {x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: 'var(--axis)'}));
+  tipEl = h('div', {class: 'tip', hidden: true});
+  box.replaceChildren(svg, tipEl);
+}
+
+/* ---------- sources ---------- */
+function drawSources() {
+  const A = accs(), key = S.srcPer === '7' ? 'src7' : 'src30';
+  const tot = {}; for (const k of SRC) tot[k] = sum(A, (a) => (a[key] || {})[k]);
+  const all = SRC.reduce((s, k) => s + tot[k], 0) || 1;
+  const order = [...SRC].sort((a, b) => tot[b] - tot[a]);
+  $('#srcs').replaceChildren(...order.map((k) => {
+    const i = SRC.indexOf(k);
+    return h('button', {class: 'srow', title: 'Show only this source in the chart', onclick: () => { const only = S.hidden.size === SRC.length - 1 && !S.hidden.has(k); S.hidden = new Set(only ? [] : SRC.filter((x) => x !== k)); if (S.agency !== 'all') { S.agency = 'all'; pressed($('#agency'), 'all'); render(); } else drawDaily(); }},
+      h('span', {class: 'stag'}, h('span', {class: 'sw', style: `background:${SRC_COLOR[i]}`}), SRC_LABEL[k] || k),
+      h('span', {class: 'bar'}, h('b', {style: `width:${(100 * tot[k]) / all}%;background:${SRC_COLOR[i]}`})),
+      h('span', {class: 'v', text: fmt(tot[k])}));
+  }));
+  const calls = tot['Calls (line not tagged)'];
+  $('#src-note').textContent = calls ? `${fmt(calls)} leads called a line with no source tag. Tagging those lines turns them into a real source.` : '';
+}
+
+/* ---------- google ads pace ---------- */
+function drawPace() {
+  const rows = accs().filter((a) => a.gads30 >= 3).map((a) => ({a, usual: Math.round((a.gads30 / 10) * 10) / 10, got: a.gads3}))
+    .sort((x, y) => (x.got === 0 && x.usual >= 2 ? -1 : 0) - (y.got === 0 && y.usual >= 2 ? -1 : 0) || y.usual - x.usual);
+  if (!rows.length) { $('#pacelist').replaceChildren(h('p', {class: 'empty', text: 'No account had 3 or more Google Ads leads in the last 30 days.'})); return; }
+  const max = Math.max(...rows.map((r) => Math.max(r.usual, r.got)), 1);
+  $('#pacelist').replaceChildren(...rows.map(({a, usual, got}) => {
+    const low = got === 0 && usual >= 2;
+    const pu = (100 * usual) / max, pg = (100 * got) / max;
+    return h('button', {class: 'prow', onclick: () => openDrawer(a.id, 'leads'), 'aria-label': `${a.name}: ${got} Google Ads leads in 3 days, usual ${usual}`},
+      h('span', {class: 'nm', text: a.name}),
+      h('span', {class: 'ptrack'}, h('span', {class: 'rail'}), h('span', {class: 'seg', style: `left:${Math.min(pu, pg)}%;width:${Math.abs(pu - pg)}%`}),
+        h('span', {class: 'u', style: `left:${pu}%`}), h('span', {class: 'a' + (low ? ' low' : ''), style: `left:${pg}%`})),
+      h('span', {class: 'v'}, h('b', {class: low ? 'low' : null, text: got}), ` in 3 days · usual ${usual}`));
+  }));
+}
+
+/* ---------- table ---------- */
+const ORDER = {urgent: 0, check: 1, ok: 2, notlive: 3};
+const chg = (a) => (a.prev7 ? (a.leads['7'] - a.prev7) / a.prev7 : a.leads['7'] ? 1 : 0);
+const val = (a, k) => ({name: a.name.toLowerCase(), status: ORDER[a.status], l3: a.leads['3'], l7: a.leads['7'], chg: chg(a), won7: a.won['7'], nl: a.nl_recent, wait: a.waiting.length, team: a.convs7 ? a.team7 / a.convs7 : -1, sms: a.sms_failed}[k]);
+function spark(arr) {
+  const W = 92, H = 26, max = Math.max(1, ...arr);
+  const s = sv('svg', {width: W, height: H, viewBox: `0 0 ${W} ${H}`, class: 'spark', 'aria-hidden': 'true'});
+  const bw = W / arr.length;
+  arr.forEach((v, i) => { if (v) s.append(sv('rect', {x: i * bw + 0.5, y: H - (v / max) * (H - 2), width: Math.max(1, bw - 1), height: (v / max) * (H - 2), rx: 1, fill: i >= arr.length - 7 ? 'var(--aqua)' : 'var(--axis)'})); });
+  return s;
+}
+function drawTable() {
+  for (const th of $$('table.acc th')) th.toggleAttribute('aria-sort', th.dataset.k === S.sort), th.dataset.k === S.sort && th.setAttribute('aria-sort', S.dir > 0 ? 'ascending' : 'descending');
+  const rows = accs().filter((a) => (!S.status || a.status === S.status) && (!S.q || a.name.toLowerCase().includes(S.q)))
+    .sort((a, b) => { const x = val(a, S.sort), y = val(b, S.sort); return x < y ? -S.dir : x > y ? S.dir : b.leads['7'] - a.leads['7'] || a.name.localeCompare(b.name); });
+  $('#tbody').replaceChildren(...rows.map((a) => {
+    const c = chg(a);
+    const tr = h('tr', {tabindex: '0', onclick: () => openDrawer(a.id), onkeydown: (e) => { if (e.key === 'Enter') openDrawer(a.id); }},
+      h('td', {}, h('div', {class: 'an'}, h('span', {}, a.name, S.agency === 'all' && a.agency === 'poolduck' ? h('div', {class: 'ag', text: 'Pool Duck'}) : null))),
+      h('td', {}, h('span', {class: 'chip ' + a.status, text: LV[a.status]})),
+      h('td', {class: 'num', text: fmt(a.leads['3'])}),
+      h('td', {class: 'num', text: fmt(a.leads['7'])}),
+      h('td', {class: !a.prev7 && !a.leads['7'] ? 'dim' : c >= 0 ? 'delta-up' : 'delta-down', text: !a.prev7 && !a.leads['7'] ? '–' : !a.prev7 ? 'new' : (c >= 0 ? '+' : '') + Math.round(c * 100) + '%'}),
+      h('td', {}, spark(a.spark)),
+      h('td', {class: 'num', text: fmt(a.won['7'])}),
+      h('td', {class: a.nl_recent >= 3 ? 'hot' : '', text: fmt(a.nl_recent)}),
+      h('td', {class: a.waiting.length >= 2 ? 'hot' : '', text: fmt(a.waiting.length)}),
+      h('td', {class: a.convs7 >= 5 && !a.team7 ? 'hot' : '', text: a.convs7 ? `${a.team7} of ${a.convs7}` : '–'}),
+      h('td', {class: a.sms_failed ? 'hot' : '', text: fmt(a.sms_failed)}));
+    return tr;
+  }));
+  $('#tnote').textContent = rows.length ? `${rows.length} of ${accs().length} accounts shown.` : 'No account matches these filters.';
+}
+
+/* ---------- drawer ---------- */
+let current = null;
+function closeDrawer() {
+  if (!current) return;
+  $('#drawer-root').replaceChildren(); current = null; document.body.style.overflow = '';
+  if (location.hash.startsWith('#acc=')) history.replaceState(null, '', location.pathname + location.search);
+}
+function openDrawer(id, tab) {
+  const a = D.accounts.find((x) => x.id === id); if (!a) return;
+  current = a; closePop();
+  history.replaceState(null, '', location.pathname + location.search + '#acc=' + encodeURIComponent(id) + (tab ? '&tab=' + tab : ''));
+  document.body.style.overflow = 'hidden';
+  const tabs = [
+    ['overview', 'Overview', a.alerts.filter((x) => x.level !== 'info').length],
+    ['leads', 'Leads', a.lead_list.length],
+    ['waiting', 'Waiting texts', a.waiting.length],
+    ['stuck', 'Stuck cards', a.stuck_list.length],
+    ['wins', 'Wins', a.wins.length],
+    ['health', 'Phone & texts', a.calls.length + a.sms_failed],
+  ];
+  const body = h('div', {class: 'dbody', id: 'dbody'});
+  const tabbar = h('div', {class: 'tabs', role: 'tablist'}, ...tabs.map(([k, label, n]) => h('button', {role: 'tab', 'data-t': k, 'aria-selected': 'false', onclick: () => showTab(k)}, label, n ? h('span', {class: 'n', text: n}) : null)));
+  const ext = (href, label, pri) => h('a', {class: 'btn' + (pri ? ' pri' : ''), href, target: '_blank', rel: 'noopener'}, label, icon('ext'));
+  const dk = (l, v) => h('div', {class: 'dk'}, h('div', {class: 'l', text: l}), h('div', {class: 'v', text: v}));
+  const panel = h('aside', {class: 'drawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': a.name},
+    h('div', {class: 'dhead'},
+      h('div', {class: 'dtop'},
+        h('div', {}, h('h3', {text: a.name}), h('div', {class: 'sub', text: `${a.agency === 'poolduck' ? 'Pool Duck' : 'Pool Profits'} client · ${LV[a.status]}`})),
+        h('button', {class: 'iconbtn x', 'aria-label': 'Close', onclick: closeDrawer}, icon('x'))),
+      h('div', {class: 'dacts'}, ext(L.home(a), 'Open account', true), ext(L.pipeline(a), 'Pipeline'), ext(L.convs(a), 'Conversations'), ext(L.workflows(a), 'Workflows')),
+      h('div', {class: 'dkpis'}, dk('Leads 7 days', fmt(a.leads['7'])), dk('Leads 30 days', fmt(a.leads['30'])), dk('Won 30 days', fmt(a.won['30'])), dk('Last won', a.last_won ? dayName(a.last_won) : '–'))),
+    tabbar, body);
+  $('#drawer-root').replaceChildren(h('div', {class: 'scrim', onclick: closeDrawer}), panel);
+  showTab(tab && tabs.some((t) => t[0] === tab) ? tab : 'overview');
+  $('.x', panel).focus();
+}
+function showTab(k) {
+  const a = current; if (!a) return;
+  for (const b of $$('.tabs button')) b.setAttribute('aria-selected', String(b.dataset.t === k));
+  const body = $('#dbody'); body.replaceChildren(); body.scrollTop = 0;
+  const ext = (href, label) => h('a', {class: 'btn', href, target: '_blank', rel: 'noopener', style: 'color:var(--ink);border-color:var(--line);background:var(--card)'}, label, icon('ext'));
+  const srcTag = (s) => { const i = SRC.indexOf(s); return h('span', {class: 'stag'}, h('span', {class: 'sw', style: `background:${i >= 0 ? SRC_COLOR[i] : 'var(--axis)'}`}), SRC_LABEL[s] || s); };
+  const empty = (t) => h('p', {class: 'empty', text: t});
+  if (k === 'overview') {
+    const al = a.alerts.filter((x) => x.level !== 'info' || x.kind === 'calls');
+    body.append(h('h4', {style: 'margin:0 0 10px;font-family:var(--fd)', text: al.length ? 'What needs attention' : 'Nothing needs attention here'}));
+    for (const x of al) body.append(h('div', {class: 'alertline'}, h('span', {class: 'chip ' + (x.level === 'win' ? 'ok' : x.level === 'info' ? 'notlive' : x.level), text: x.level === 'win' ? 'Won' : LV[x.level] || 'Note'}),
+      h('div', {style: 'flex:1'}, x.text, ' ', h('button', {class: 'info', style: 'vertical-align:-3px;color:var(--mut)', 'data-info': {texts: 'waiting', crm: 'newlead', ads: 'pace', sms: 'sms', calls: 'calls', team: 'team'}[x.kind] || 'check', 'aria-label': 'What this means'})),
+      h('button', {class: 'btn', style: 'color:var(--ink);border-color:var(--line);background:var(--soft)', onclick: () => showTab(tabFor(x.kind))}, 'See')));
+    for (const b of $$('[data-info]', body)) b.innerHTML = ICON.info;
+    const mix = SRC.filter((s) => (a.src30 || {})[s]).sort((x, y) => a.src30[y] - a.src30[x]);
+    body.append(h('h4', {style: 'margin:22px 0 10px;font-family:var(--fd)', text: 'Leads by source, last 30 days'}));
+    if (!mix.length) body.append(empty('No leads in the last 30 days.'));
+    const tot = mix.reduce((s, x) => s + a.src30[x], 0);
+    body.append(h('div', {class: 'srcs'}, ...mix.map((s) => { const i = SRC.indexOf(s); return h('div', {class: 'srow', style: 'cursor:default'}, srcTag(s), h('span', {class: 'bar'}, h('b', {style: `width:${(100 * a.src30[s]) / tot}%;background:${SRC_COLOR[i]}`})), h('span', {class: 'v', text: a.src30[s]})); })));
+    body.append(h('h4', {style: 'margin:22px 0 10px;font-family:var(--fd)', text: 'CRM use'}));
+    body.append(h('div', {class: 'minirow'},
+      h('span', {class: 'chip', text: `${a.moved7} cards moved in 7 days`}),
+      h('span', {class: 'chip', text: `${a.stuck} open cards stuck 3+ days`}),
+      h('span', {class: 'chip', text: `${a.nl_backlog} in New Lead (all ages)`}),
+      h('span', {class: 'chip', text: a.convs7 ? `Team typed in ${a.team7} of ${a.convs7} conversations` : 'No conversations this week'}),
+      h('span', {class: 'chip', text: a.last_team ? `Last team message ${dayName(a.last_team)}` : 'No team message on record'}),
+      a.imported30 ? h('span', {class: 'chip', text: `${a.imported30} imported cards left out`}) : null));
+    if (a.errors.length) body.append(h('p', {class: 'note', text: 'Part of this account could not be read today: ' + a.errors.join(' | ')}));
+  }
+  if (k === 'leads') {
+    body.append(h('p', {class: 'note', style: 'margin:0 0 12px', text: 'Leads from the last 14 days, newest first. Click one to open the contact in the CRM.'}));
+    if (!a.lead_list.length) body.append(empty('No new leads in the last 14 days.'));
+    body.append(h('div', {class: 'list'}, ...a.lead_list.map((l) => h('a', {class: 'row', href: l.contact ? L.contact(a, l.contact) : L.pipeline(a), target: '_blank', rel: 'noopener'},
+      h('span', {class: 'n1', text: l.name}), h('span', {class: 'r'}, ago(l.created), icon('ext')),
+      h('span', {class: 'm'}, srcTag(l.source), h('span', {text: `${l.stage}${l.status !== 'open' ? ' · ' + l.status : ''}`}),
+        l.status === 'open' && l.first_stage && l.stage_days >= 3 ? h('span', {class: 'hot', text: `in New Lead ${l.stage_days} days`}) : null,
+        l.value ? h('span', {text: '$' + fmt(l.value)}) : null)))));
+  }
+  if (k === 'waiting') {
+    body.append(h('p', {class: 'note', style: 'margin:0 0 12px', text: 'The customer wrote last and nobody has answered yet. Click to open the conversation and reply.'}));
+    if (!a.waiting.length) body.append(empty('No texts waiting. Nice.'));
+    body.append(h('div', {class: 'list'}, ...a.waiting.map((w) => h('a', {class: 'row', href: w.conv ? L.conv(a, w.conv) : L.convs(a), target: '_blank', rel: 'noopener'},
+      h('span', {class: 'n1', text: w.name}), h('span', {class: 'r' + (w.hours >= 24 ? ' hot' : '')}, icon('chat'), 'waiting ' + hours(w.hours)),
+      w.text ? h('span', {class: 'q', text: '“' + w.text + '”'}) : null))));
+    body.append(h('div', {style: 'margin-top:14px'}, ext(L.convs(a), 'All conversations')));
+  }
+  if (k === 'stuck') {
+    body.append(h('p', {class: 'note', style: 'margin:0 0 12px', text: 'Open cards that have not moved for 3+ days, longest first.'}));
+    const by = Object.entries(a.stuck_by_stage || {});
+    if (by.length) body.append(h('div', {class: 'minirow'}, ...by.map(([s, n]) => h('span', {class: 'chip', text: `${s}: ${n}`}))));
+    if (!a.stuck_list.length) body.append(empty('No stuck cards.'));
+    body.append(h('div', {class: 'list'}, ...a.stuck_list.map((s) => h('a', {class: 'row', href: s.contact ? L.contact(a, s.contact) : L.pipeline(a), target: '_blank', rel: 'noopener'},
+      h('span', {class: 'n1', text: s.name}), h('span', {class: 'r' + (s.days >= 7 ? ' hot' : '')}, s.days + ' days', icon('ext')),
+      h('span', {class: 'm', text: s.stage})))));
+    body.append(h('div', {style: 'margin-top:14px'}, ext(L.pipeline(a), 'Open the pipeline')));
+  }
+  if (k === 'wins') {
+    if (!a.wins.length) body.append(empty(a.last_won ? `No wins in the last 7 days. Last one: ${dayName(a.last_won)}.` : 'No won cards on record yet.'));
+    body.append(h('div', {class: 'list'}, ...a.wins.map((w) => h('a', {class: 'row', href: w.contact ? L.contact(a, w.contact) : L.pipeline(a), target: '_blank', rel: 'noopener'},
+      h('span', {class: 'n1', text: w.name}), h('span', {class: 'r'}, dayName(w.date), icon('ext')),
+      h('span', {class: 'm'}, srcTag(w.source), w.value ? h('span', {text: '$' + fmt(w.value)}) : null)))));
+  }
+  if (k === 'health') {
+    body.append(h('h4', {style: 'margin:0 0 10px;font-family:var(--fd)', text: 'Phone lines'}));
+    body.append(a.calls.length ? h('div', {class: 'list'}, ...a.calls.map((c) => h('div', {class: 'row'}, h('span', {class: 'n1', text: c}), h('span', {class: 'r hot', text: 'check'})))) : empty('Every line rings someone.'));
+    body.append(h('div', {style: 'margin:10px 0 22px'}, ext(L.phone(a), 'Phone numbers'), ' ', ext(L.workflows(a), 'Call flows')));
+    body.append(h('h4', {style: 'margin:0 0 10px;font-family:var(--fd)', text: 'Texts that failed, last 7 days'}));
+    body.append(h('p', {class: 'note', style: 'margin:0 0 10px', text: `${a.sms_checked} outbound texts checked in the latest conversations.`}));
+    body.append(a.sms_failed_list.length ? h('div', {class: 'list'}, ...a.sms_failed_list.map((f) => h('a', {class: 'row', href: f.conv ? L.conv(a, f.conv) : L.convs(a), target: '_blank', rel: 'noopener'},
+      h('span', {class: 'n1', text: f.name}), h('span', {class: 'r'}, dayName(f.date), icon('ext')), h('span', {class: 'm', text: f.error || ('code ' + f.code)})))) : empty('No failed texts.'));
+  }
+  const t = $(`.tabs button[data-t="${k}"]`); if (t) t.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  history.replaceState(null, '', location.pathname + location.search + '#acc=' + encodeURIComponent(a.id) + '&tab=' + k);
+}
+
+/* ---------- boot ---------- */
+function render() { drawHero(); drawDaily(); drawSources(); drawPace(); drawTable(); }
+render();
+let rw = 0; new ResizeObserver(() => { const w = $('#daily').clientWidth; if (w !== rw) { rw = w; drawDaily(); } }).observe($('#daily'));
+$('#foot').textContent = `Read once a day from every active client account (${D.accounts.length} accounts). Inactive accounts are left out. Built ${new Date(D.generated).toLocaleString('en-US')}.`;
+const m = location.hash.match(/^#acc=([^&]+)(?:&tab=(\w+))?/);
+if (m) openDrawer(decodeURIComponent(m[1]), m[2]);
+}
+</script>
+</body>
+</html>

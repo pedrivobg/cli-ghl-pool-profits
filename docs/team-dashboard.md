@@ -1,8 +1,18 @@
 # Dashboard do time (ClickUp 86bd0jxy6, Pedro 7/12: "faz 100% do dashboard pro time")
 
-Página: **https://claude.ai/artifact/WPAz3E6UvwuzECFZcYQAp2** ("Pool Profits Team Dashboard", tipo Data). Lê um arquivo só,
-`page.json`, anexado ao artifact; 4 fontes (accounts, alerts, daily, wins) apontam para o mesmo arquivo e o loader da página
-pega cada lista. Não tem consulta ao vivo (o GHL não tem conector): o arquivo é refeito 1x por dia útil.
+Página pública (Pedro 7/12: "HTML para colocar publicamente"): **https://n8n.valenteai.cloud/webhook/team-dash?k=<chave>**
+— a chave de leitura fica só no nó "Check viewer key" do workflow n8n "Team Dashboard (team board page)"
+(`c7AKOYjXblWMtsrW`); nunca no repo. Página: `site/team-dashboard/index.html` (HTML puro, gráficos em SVG, claro/escuro,
+celular). Dados embutidos no placeholder `/*DASH_DATA*/null`; o workflow guarda o HTML pronto na tabela n8n "Team Dashboard"
+(`gpxvtCyeQpR7bqRu`, linha `key=page`) e responde com `noindex`/`no-store`. Webhook com `ignoreBots`: curl/headless sem
+User-Agent de navegador recebe 403 "Authorization data is wrong!" (testar com UA de navegador). O artifact antigo
+(claude.ai/artifact/WPAz3E6UvwuzECFZcYQAp2) foi substituído.
+
+Na página: frase do dia + KPIs com variação, fila "Fix today / Look at / Wins", leads por dia por origem (clicar na legenda
+ou na origem filtra), Google Ads 3 dias × ritmo, tabela de todas as contas (ordenar, buscar, filtrar status) e gaveta por
+conta (`#acc=<id>&tab=<aba>`): leads (clique = contato no CRM), textos esperando (clique = conversa), cards parados, wins,
+linhas e SMS com falha; botões Open account / Pipeline / Conversations / Workflows. Botão "i" explica cada métrica.
+Links do CRM: app.poolprofits.com (Pool Profits) e portal.poolduck.com (Pool Duck).
 
 Coletor: `scripts/pp_team_dashboard.py` (só leitura; ~5 min, Pool Profits + as 6 franquias Pool Duck de
 `config/team_dashboard.json`; contas de `config/inactive_accounts.json` puladas). Saída em `reports/team-dashboard/`
@@ -17,12 +27,10 @@ IVR em draft de propósito fica em `config/team_dashboard.json` → `known` (vir
 ## Rodada diária (passo 9 da rodada diária de `docs/new-account-review.md`)
 
 1. `python3 scripts/pp_team_dashboard.py --summary` (guardar o resumo impresso).
-2. Subir o arquivo: Artifact publish `url` = o link acima, `asset: true`, `file_path` = `reports/team-dashboard/page.json`
-   → novo `/_blob/<id>`.
-3. ArtifactData `get` dos 4 `datasets/<id>` (accounts, alerts, daily, wins) para pegar `version`, depois UM `batch` de
-   `update` com `source.url` = o blob novo e `updated` = `{at: <agora ISO Z>, by: "Pedro"}` (if_version de cada um).
-4. Apagar o blob anterior (Artifact `delete` com `url` + `path` = id antigo) — nenhum dataset aponta mais para ele.
-5. ClickUp: o resumo (inglês, eu = Pedro) como comentário na tarefa 86bd0jxy6 só quando houver **urgente** ou Won novo;
+2. `CRM_GUIDE_ADMIN_KEY=… python3 scripts/pp_team_dashboard_publish.py` (embute o page.json no HTML e publica;
+   `--out x.html` só gera o arquivo local para conferir).
+3. Conferir no navegador (ou Playwright com UA de navegador) que a data "Updated" mudou.
+4. ClickUp: o resumo (inglês, eu = Pedro) como comentário na tarefa 86bd0jxy6 só quando houver **urgente** ou Won novo;
    urgente que é meu (ligação, A2P/SMS falhando) eu resolvo na hora pelo roteiro normal. Nada novo → sem mensagem.
-6. Resumo de 3 em 3 dias dos clientes de Google Ads (pedido da Val): segunda e quinta, a seção "Google Ads clients"
+5. Resumo de 3 em 3 dias dos clientes de Google Ads (pedido da Val): segunda e quinta, a seção "Google Ads clients"
    do resumo vai no mesmo comentário.
