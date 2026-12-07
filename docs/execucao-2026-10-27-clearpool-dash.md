@@ -1882,3 +1882,7 @@ Bonneville. Backups em `backup/west-coast-pool-care/` e `backup/capital-lawn-poo
   (`pp_review_own_text.py`), `config/sparkling_wording.json`, teste no e-mail do Pedro ok; enviado ao Frank para aprovar.
   `pp_call_check` sem erro novo. Auditoria de quinta: item 3a (Review Request) em docs/weekly-audit.md.
 - 07/12 17h UTC rodada inbox: e-mail do Christopher Keplinger (SEO, acesso aos GBP para ele/Vik) = assunto do time/Frank, sem resposta, lido; WP Pools: Frank postou o guia do CRM (wp-51620018) ao cliente, post visível e link 200, sem resposta — TODO atualizado.
+- 07/12 Pedro: "se não estiver rodando coloca; se estiver, compara e manda pro Ed". Envios de review em 120 d: BluVantage 12,
+  Orange Tree 4, Clear Conceptz 0 → Clear Conceptz com o filtro de nota (`pp_review_gate_insert --apply`, 2 publicados + 1 draft;
+  gate/noscore ok). BluVantage/Orange Tree: comparação por e-mail ao Ed (cc Frank). Brent AMYX (Sparkling) no fluxo novo via
+  fluxo avulso de 1 contato (o manual cai no ramo "None" do Review Request); RANKING GEEKS fica (Pedro).

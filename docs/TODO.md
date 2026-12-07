@@ -112,16 +112,12 @@ vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido
 
 ## Você faz
 (Limpeza 7/12: token do ClickUp renovado e conferido — nada pendente do Pedro.)
-- 7/12 **Review Request com fluxo próprio (BluVantage, Orange Tree, Clear Conceptz)**: OK para gravar? `pp_review_gate_insert.py`
-  encaixa o filtro de nota ANTES dos passos de review deles (gatilhos, esperas, textos e pipeline intactos; nota 4-5 = os passos
-  deles; 1-3 = SMS de feedback + aviso; sem nota = nada). Testado em cópia ZZ TEST na Test Snapshot (apagada). Escrita foi
-  bloqueada pela checagem de permissão → com o OK: `python3 scripts/pp_review_gate_insert.py --only "<conta>" --apply`
-  (BluVantage, Orange Tree, Clear Conceptz: 2 publicados + 1 draft).
-- 7/12 Sparkling: Brent AMYX (Won 4/12) estava na espera de 10 dias do fluxo antigo, que foi trocado → não recebe nada.
-  Deixo assim (nota pedida no próximo Won) ou ponho ele no fluxo novo? Card "RANKING GEEKS L" (tag spam likely) está em Won One Time.
-4. (opcional, desde 10/11) API do Claude no n8n para itens fáceis do inbox — só se quiser.
-
 ## Esperando outros
+- 7/12 Ed (e-mail "Review requests: BluVantage and Orange Tree, your call", cc Frank): pôr o filtro de nota na frente dos
+  passos deles (rodando: BluVantage 12 envios/120 d, Orange Tree 4)? Com o OK: `python3 scripts/pp_review_gate_insert.py
+  --only "<conta>" --apply` (testado em ZZ TEST). BluVantage: 5/11 SMS saíram "Hi ," (contato sem nome).
+- Sparkling Brent AMYX: fluxo avulso "Review Request - Brent AMYX (one-off, delete after Feb 2027)" (163fa9df, publicado,
+  espera 27 d → nota ~17/1). Apagar em fev/2027. RANKING GEEKS fica no Won (Pedro 7/12).
 - 7/12 Frank: aprovar os textos da Review Request da Sparkling no tom do Ed (DM ClickUp 80140072849541; já no ar,
   `config/sparkling_wording.json` + `pp_wording.py`; mudança = editar o config e `--apply`).
 - Nathan (Pool Keepers): resposta aprovada pelo Pedro (sem call) agendada para 8/12 9h BRT (send_later trig_01JKrgM5M1fZv9gFNTez9HDR): tag `existing customer` no 2º contato.
