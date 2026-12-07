@@ -8,7 +8,7 @@ const KEY = /contact|quote|estimate|free|get-started|request|schedule|book|servi
 const OTHER = [['wpcf7','Contact Form 7'],['wpforms','WPForms'],['gform_','Gravity Forms'],['elementor-form','Elementor'],
   ['nf-form','Ninja Forms'],['fluentform','Fluent Forms'],['frm_form','Formidable'],['jotform','JotForm'],['hsforms','HubSpot'],
   ['typeform','Typeform'],['wixstatic.com','Wix'],['wix-forms','Wix'],['squarespace','Squarespace'],['forminator','Forminator'],
-  ['housecallpro','Housecall Pro'],['jobber','Jobber'],['getskimmer','Skimmer'],['skimmer','Skimmer'],['servicetitan','ServiceTitan'],
+  ['housecallpro','Housecall Pro'],['jobber','Jobber'],['getskimmer','Skimmer'],['skimmer.app','Skimmer'],['servicetitan','ServiceTitan'],
   ['godaddy','GoDaddy'],['weebly','Weebly'],['duda','Duda'],['formspree','Formspree'],['webflow','Webflow']];
 async function scan(page, url) {
   const r = { url, ghl: [], other: [], htmlForms: 0, ghlSite: false, err: null };
@@ -18,7 +18,10 @@ async function scan(page, url) {
     const d = await page.evaluate(() => {
       const srcs = [...document.querySelectorAll('iframe,script')].map(e => e.src || e.getAttribute('data-src') || '').filter(Boolean);
       const forms = [...document.querySelectorAll('form')].filter(f => f.querySelector('input[type=email],input[type=tel],input[name*=phone i],input[name*=email i],textarea'));
-      return { srcs, nforms: forms.length, html: document.documentElement.outerHTML.slice(0, 600000),
+      const fdet = forms.map(f => [f.id, (f.className || '').toString().slice(0, 60), (f.getAttribute('action') || '').slice(0, 80),
+        f.querySelectorAll('input,textarea,select').length].join(' | '));
+      const frames = [...document.querySelectorAll('iframe')].map(e => e.src || e.getAttribute('data-src') || e.getAttribute('data-lazy-src') || '').filter(Boolean);
+      return { srcs, nforms: forms.length, fdet, frames, html: document.documentElement.outerHTML.slice(0, 600000),
         links: [...document.querySelectorAll('a[href]')].map(a => a.href), final: location.href };
     });
     r.final = d.final;
@@ -29,6 +32,8 @@ async function scan(page, url) {
     const low = d.html.toLowerCase();
     r.other = [...new Set(OTHER.filter(([k]) => low.includes(k)).map(([, n]) => n))];
     r.htmlForms = d.nforms;
+    r.forms = d.fdet;
+    r.frames = [...new Set(d.frames.map(x => x.replace(/\?.*$/, '')))].filter(x => !/youtube|google\.com\/maps|vimeo|facebook|recaptcha|googletagmanager/i.test(x)).slice(0, 6);
     r.links = d.links;
   } catch (e) { r.err = String(e).slice(0, 120); }
   return r;
