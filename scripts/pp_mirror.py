@@ -213,7 +213,9 @@ class Side:
 
 class Mirror:
     def __init__(self, agency: Agency | None, model: Side, target: Side, apply: bool, publish: bool,
-                 full: bool = False, template: bool = False, keep_status: bool = False, new_only: bool = False):
+                 full: bool = False, template: bool = False, keep_status: bool = False, new_only: bool = False,
+                 only_wf: list[str] | None = None):
+        self.only_wf = only_wf or []  # --only-wf: limit steps 3-5 to these model workflows (Sparkling 7/12)
         self.agency, self.m, self.t = agency, model, target
         self.apply, self.publish, self.full, self.template = apply, publish, full, template
         self.keep_status = keep_status or new_only
@@ -580,6 +582,11 @@ class Mirror:
     # ── 4/5. workflows ─────────────────────────────────────────────────────
 
     def names(self) -> list[str]:
+        if self.only_wf:
+            return [n for n in self._names() if n in self.only_wf]
+        return self._names()
+
+    def _names(self) -> list[str]:
         if self.keep_status:  # every model workflow, except per-client ads tracking and the model's call routing
             extra = [w["name"] for w in self.m.index if w["name"] not in CONTENT + STEPS_ONLY
                      and not (w.get("folder") or "").startswith(SKIP_STATUS_FOLDERS) and w["name"] not in FORCE_DRAFT
@@ -862,6 +869,8 @@ def main() -> int:
     parser.add_argument("--freeze-stock", action="store_true", help="write dump/_stock_baseline.json and exit")
     parser.add_argument("--client-wording-ok", action="store_true",
                         help="mirror even an account whose messages carry the client's own wording (config/*_wording.json)")
+    parser.add_argument("--only-wf", action="append",
+                        help="only this model workflow (repeatable), e.g. --keep-status --only-wf 'Review Request'")
     args = parser.parse_args()
     load_dotenv()
     model = Side((ROOT / args.model_dir) if args.model_dir else location_dirs([args.model])[0])
@@ -886,7 +895,7 @@ def main() -> int:
             print(f"== {d.name}: sem pipeline 'Pool Leads' — estrutura própria, não mexi")
             continue
         Mirror(agency, model, side, args.apply, not args.no_publish, args.full, args.template,
-               args.keep_status, args.new_only).run()
+               args.keep_status, args.new_only, args.only_wf).run()
     return 0
 
 
