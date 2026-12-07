@@ -103,10 +103,13 @@ combinar antes.
 - **Regra – Basecamp: post novo visível ao cliente** (Pedro 23-24/11, sem clique nunca): `create_message` SEM `visible_to_clients` → logo depois, pelo conector n8n (curl é bloqueado na rotina): `execute_workflow {workflowId: "PkZYrNmhEMVNvltr", executionMode: "production", triggerNodeName: "Make visible request", inputs: {webhookData: {method: "POST", body: {bucket_id, recording_id}}}}` → conferir com `get_by_url` (visible_to_clients true). O vigia n8n `60GANo1enQkUUXDP` reaplica a cada 15 min (tabela "Basecamp Visible Posts"). Detalhes no CLAUDE.md.
 
 ## Você faz
-(Limpeza 4/12 20h30 UTC: nada pendente do Pedro — testes Clear Pool/NorTex/postais e merge Andrews feitos e conferidos.)
+(Limpeza 7/12:)
+1. ClickUp: renovar o token de sessão (`cu_mark_read.py --sweep` dá 401 desde 4/12) — passos em docs/inbox-watch-routine.md.
+2. Nathan (Pool Keepers, 5/12): aprovar a resposta (rascunho no e-mail de 7/12) + escolher dia/hora do Zoom (seg/qua/qui/sex da semana que vem).
 4. (opcional, desde 10/11) API do Claude no n8n para itens fáceis do inbox — só se quiser.
 
 ## Esperando outros
+- South OC (`cKHt7uuMxX7yG4twd0LD`, 7/12): perfil A2P + usuário Stephen feitos; Frank = 1º número (949), comentado na tarefa 1k5hqkfezb0; cliente/Frank = DNS go.southocpools.com; sequência do modelo + guia do CRM = rodada diária.
 - Pool Keepers: tirar a chave antiga (Private Integration) da sub-conta velha hh6X9 na tela, quando der (a conexão certa é a KjLd, conferida).
 - **Ed (25/11) — SMS imediato em toda ligação de lead nova: APROVADO** (Ed 25/11 18:39): vai para quem atende o telefone em cada conta
   (usuários que a linha toca hoje), não só o dono; BluVantage → Vanessa (Paul não). Respondi ao Ed (confirmo quando testado).

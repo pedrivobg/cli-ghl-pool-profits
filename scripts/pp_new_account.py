@@ -69,10 +69,16 @@ def entity_type(answer: str, legal: str) -> str:
 
 def rep_from(text: str, fallback_name: str) -> dict:
     lines = [x.strip() for x in (text or "").splitlines() if x.strip()]
+    if len(lines) == 1 and "," in lines[0]:  # "stephen suhr, steve@x.com, ceo, 949-444-3197" (South OC, 7/12)
+        lines = [x.strip() for x in lines[0].split(",") if x.strip()]
+    titles = {"ceo", "owner", "president", "founder", "co-owner", "manager", "director", "cfo", "coo"}
     email = next((x for x in lines if "@" in x), "")
     phone = next((e164(x) for x in lines if len(re.sub(r"\D", "", x)) >= 10), "")
-    name = next((x for x in lines if "@" not in x and len(re.sub(r"\D", "", x)) < 7), fallback_name or "")
-    first, _, last = name.partition(" ")
+    name = next((x for x in lines if "@" not in x and len(re.sub(r"\D", "", x)) < 7 and x.lower() not in titles),
+                fallback_name or "")
+    m = re.search(r"[\w.+-]+@[\w-]+(\.[\w-]+)+", email)
+    email = m.group(0) if m else ""
+    first, _, last = name.title().partition(" ") if name.islower() else name.partition(" ")
     return {"firstName": first, "lastName": last.strip(), "email": email, "phoneNumber": phone}
 
 
@@ -197,7 +203,7 @@ def process(a: Agency, loc: dict, apply: bool, submit: bool) -> list[str]:
         picks: list[dict] = []
         kyc = a.get(BACKEND, "/phone-system/kyc-verification/status", {"entityId": lid, "entity": "LOCATION"})
         if not nums and kyc.get("status") != "completed":
-            say("   phone: no number; first purchase needs GHL identity check (Persona) — Pedro buys the FIRST one once "
+            say("   phone: no number; first purchase needs GHL identity check (Persona) — Frank buys the FIRST one once "
                 f"in Settings → Phone Numbers (area code {target[2:5] or '?'}); I buy the other two")
         elif len(nums) < LINE_CAP.get(lid, len(LINES)):
             avail = a.get(BACKEND, f"/phone-system/numbers/location/{lid}/available",
