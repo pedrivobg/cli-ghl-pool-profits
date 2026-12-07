@@ -1,0 +1,33 @@
+{
+ "location": "G9jACRTK8rh04j29ZTQf",
+ "source": "Sparkling Clear Pool Service: Ed (via Pedro 7/12) wants the review messages generic and personal: thanks for choosing us as your pool company, we're a growing family business, help us by sharing your experience in a Google review (only after a good score in the review gate). Sent to Frank for approval 7/12.",
+ "placeholders": {
+  "[First Name]": "{{contact.first_name}}",
+  "[NPS Link]": "{{custom_values.nps_survey_link}}?email={{contact.email}}&phone={{contact.phone_raw}}",
+  "[Google Review Link]": "{{custom_values.google_review_link}}"
+ },
+ "messages": [
+  {
+   "workflow": "Review Request",
+   "step": "SMS - Request NPS Feedback",
+   "code": "R1",
+   "by": "Ed (7/12)",
+   "text": "Hi [First Name], this is Bob from Sparkling Clear Pool Service. Thank you for choosing us to take care of your pool! We're a small family business that's still growing, so your opinion really matters to us. How are we doing? It only takes 10 seconds: [NPS Link]"
+  },
+  {
+   "workflow": "Review Request",
+   "step": "SMS - Send Review Request",
+   "code": "R2",
+   "by": "Ed (7/12)",
+   "text": "Thank you so much, [First Name]! As a growing family business, we count on word of mouth from customers like you. Would you help us out by sharing a little about your experience on Google? [Google Review Link]\nIt means the world to us. - Bob, Sparkling Clear Pool Service"
+  },
+  {
+   "workflow": "Review Request",
+   "step": "Email - Send Review Request",
+   "code": "R3",
+   "by": "Ed (7/12)",
+   "subject": "Thank you for choosing Sparkling Clear, [First Name]",
+   "text": "Hi [First Name],\n\nThank you for choosing us as your pool company. It truly means a lot to us.\n\nSparkling Clear is a small, family business that's growing one pool at a time, and most of our new customers find us through people like you.\n\nIf you have a minute, would you help us by sharing a little about your experience on Google? Just click here:\n[Google Review Link]\n\nThank you for trusting us with your pool!\n\nBob\nSparkling Clear Pool Service"
+  }
+ ]
+}

@@ -92,8 +92,19 @@ def plan(a: Agency, loc: dict, apply: bool) -> str:
         while cur:
             chain.append(cur)
             cur = by_id.get(cur.get("next")) if isinstance(cur.get("next"), str) else None
-        has_ask = any(s.get("type") == "sms" and s.get("name") == STEP_NAME for s in chain)
-        has_notify = any(s.get("type") == "internal_notification" for s in chain)
+        # whole low-branch subtree, not just the straight chain: an account's own version can branch inside it
+        # (NorTex 7/12: texting-hours if/else before the SMS → the chain stopped and a 2nd SMS was added)
+        def under(t: dict) -> bool:
+            p, seen = t.get("parent"), set()
+            while p and p not in seen:
+                if low_node and p == low_node["id"]:
+                    return True
+                seen.add(p)
+                p = (by_id.get(p) or {}).get("parent")
+            return False
+        subtree = chain + [t for t in tpl if under(t) and t not in chain]
+        has_ask = any(s.get("type") == "sms" and s.get("name") == STEP_NAME for s in subtree)
+        has_notify = any(s.get("type") == "internal_notification" for s in subtree)
         todo = []
         if extra:
             todo.append(f"drop NPS != {','.join(str(c.get('conditionValue')) for c in extra)}")

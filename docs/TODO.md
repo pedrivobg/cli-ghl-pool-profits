@@ -112,9 +112,18 @@ vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido
 
 ## Você faz
 (Limpeza 7/12: token do ClickUp renovado e conferido — nada pendente do Pedro.)
+- 7/12 **Review Request com fluxo próprio (BluVantage, Orange Tree, Clear Conceptz)**: OK para gravar? `pp_review_gate_insert.py`
+  encaixa o filtro de nota ANTES dos passos de review deles (gatilhos, esperas, textos e pipeline intactos; nota 4-5 = os passos
+  deles; 1-3 = SMS de feedback + aviso; sem nota = nada). Testado em cópia ZZ TEST na Test Snapshot (apagada). Escrita foi
+  bloqueada pela checagem de permissão → com o OK: `python3 scripts/pp_review_gate_insert.py --only "<conta>" --apply`
+  (BluVantage, Orange Tree, Clear Conceptz: 2 publicados + 1 draft).
+- 7/12 Sparkling: Brent AMYX (Won 4/12) estava na espera de 10 dias do fluxo antigo, que foi trocado → não recebe nada.
+  Deixo assim (nota pedida no próximo Won) ou ponho ele no fluxo novo? Card "RANKING GEEKS L" (tag spam likely) está em Won One Time.
 4. (opcional, desde 10/11) API do Claude no n8n para itens fáceis do inbox — só se quiser.
 
 ## Esperando outros
+- 7/12 Frank: aprovar os textos da Review Request da Sparkling no tom do Ed (DM ClickUp 80140072849541; já no ar,
+  `config/sparkling_wording.json` + `pp_wording.py`; mudança = editar o config e `--apply`).
 - Nathan (Pool Keepers): resposta aprovada pelo Pedro (sem call) agendada para 8/12 9h BRT (send_later trig_01JKrgM5M1fZv9gFNTez9HDR): tag `existing customer` no 2º contato.
 - South OC (`cKHt7uuMxX7yG4twd0LD`, 7/12): modelo completo + guia enviado ao Stephen (7/12, south-95c916f0, cc Frank); `a2p_verification_number` provisório = (949) 243-4312 (trocar pelo número do GHL). Falta: Frank = 1º número (949) → compro/encaminho; cliente/Frank = DNS go.southocpools.com → A2P (rodada diária).
 - Pool Keepers: tirar a chave antiga (Private Integration) da sub-conta velha hh6X9 na tela, quando der (a conexão certa é a KjLd, conferida).

@@ -1870,3 +1870,14 @@ Bonneville. Backups em `backup/west-coast-pool-care/` e `backup/capital-lawn-poo
 - 07/12: áudio da Val (3/12) baixado e transcrito com scripts/cu_voice.py (bate com o texto dela, já respondido). Regras: nunca dizer ao time que não abre áudio; inbox só com ação. Prompt novo da rotina em docs/routine-prompt-ghl-tasks.md (Pedro cola).
 - Inbox 7/12 ~15h50 UTC (1 item): John (Passion, Basecamp visivel ao cliente) pede a Val alinhar o visual do anuncio com os posts FB/IG ('Williamson County and beyond guys'). Assunto da Val, nao me marca nem e CRM: sem resposta; Gmail + Basecamp lidos (tambem Val→Bob D-U-N-S na Sparkling), ledger 1 linha.
 - Inbox 7/12 16h UTC (3 itens): Sparkling D-U-N-S (Val→Robert, Google Ads = Val) → sem resposta, lido. Frank DM: guia do CRM WP Pools (wp-51620018, sem respostas ainda) + A2P = só falta CNAME go → sites.ludicrous.cloud (go.wppools.com não resolve) → respondido (80140072837171). Ledger 3 linhas.
+- 07/12 Review Request fora do modelo (Pedro: "pq esse ficou pra trás?"): causa = migração 11/11 manteve o fluxo antigo em conta
+  sem Google place e ninguém voltou. `pp_fleet_check` (todas): 13 publicadas sem filtro de nota. `pp_mirror --only-wf` (novo) +
+  `pp_nps` + gate/noscore/tags: Sparkling, Reign, Simple Pool Care, Wrigley's (publicados), Big George's (draft). Sem place → perfil
+  achado no Maps (ChIJ a partir do id 0x…:0x…), `google_review_link` + `friendly_business_name` preenchidos: Precision, Leisure
+  (perfil 805/Moorpark), Premier 1 Patio e Spa (publicados), Net Positive ("Coming Soon", Alpharetta) e Ponchos (draft). NorTex:
+  `pp_review_gate --apply` duplicou o SMS (versão própria com horário de envio) → restaurado do backup na hora; trava no gate
+  (procura na subárvore toda). ABC Pool Service = conta demo (endereço fictício), fora. BluVantage/Orange Tree/Clear Conceptz
+  (fluxo/pipeline próprios): `pp_review_gate_insert.py` testado em ZZ TEST, gravação bloqueada → TODO "Você faz".
+  Sparkling (Ed): textos pessoais (família, crescendo, review no Google só com nota 4-5): passos nativos → SMS/e-mail próprios
+  (`pp_review_own_text.py`), `config/sparkling_wording.json`, teste no e-mail do Pedro ok; enviado ao Frank para aprovar.
+  `pp_call_check` sem erro novo. Auditoria de quinta: item 3a (Review Request) em docs/weekly-audit.md.
