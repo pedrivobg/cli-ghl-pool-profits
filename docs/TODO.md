@@ -7,6 +7,12 @@ comento quem/o quê e ajusto o prazo — nada fica vencido sem dono. Uma linha p
 `docs/execucao-*.md` e `docs/TODO-arquivo-2026-11-04.md`. Item fechado sai daqui. Teste que avisa cliente:
 combinar antes.
 
+**Regra de toda rodada — inbox limpo (Pedro 7/12)**: no fim de TODA rodada, `is:unread in:inbox` e marcar lido (unlabel_thread UNREAD)
+tudo que não pede resposta/ação minha, do Pedro, do time ou do cliente: notificações do ClickUp (assign/unassign, status,
+comentário entre outros, Daily Summary), threads Basecamp/e-mail time↔cliente sem pergunta para mim, o que já respondi,
+Skool/Skimmer/newsletters, avisos do GHL, e os meus [Passo seu]/[Aprovar] que o Pedro já resolveu. Antes, conferir o fio ao
+vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido se é do Pedro). Detalhe: docs/inbox-watch-routine.md 6b.
+
 ## Aberto hoje
 - 4/12 **Pool Duck LWR – Val pós-reunião Connie** (`1k5hqkff50n`): fluxos de ligação pulam QuickBooks, gravação de saída, merge Andrews (Pedro, conferido), número dos postais (941) 841-7860 no IVR + tag postcard + agora também nos gatilhos Missed/Answered Call To Pipeline (ligação de teste do Pedro 4/12). Falta: (c) conferir gravação na próxima ligação de saída real e card no 1º postal real; (d) **qua 9/12**: notas do "01. Pool Leads" → mover WON sem mensagens (ver antes se o Won Stage está draft). Aviso de ligação perdida diz "GHL app" (cp_missed_notify/pp_sms_alert/pd_lwr_google_leads) → trocar por "Pool Profits app" na frota.
 - 4/12 **LWR postal + QR** (Val/Atif, `1k5hqkff4z6`): form "Postcard - Free Quote" `DnXtXJJcDLbPjn2WcCNb` + fluxo "Postcard - Qualified Lead (Form Fill)" publicados e testados (`scripts/pd_lwr_postcard.py`); número + form passados ao Atif. Falta: Atif sobe a página + obrigado → trocar o form para redirecionar (`keep_redirect`) e envio real (Pedro; alerta vai ao Kenton → avisar antes).
