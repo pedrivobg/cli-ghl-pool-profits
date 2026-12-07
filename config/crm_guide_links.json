@@ -88,5 +88,10 @@
     "key": "acorb-720f961c",
     "name": "ACORB POOLS",
     "url": "https://n8n.valenteai.cloud/webhook/crm-guide?c=acorb-720f961c"
+  },
+  "south-oc-pools-service-and-repairs": {
+    "key": "south-95c916f0",
+    "name": "South OC Pools Service and Repairs",
+    "url": "https://n8n.valenteai.cloud/webhook/crm-guide?c=south-95c916f0"
   }
 }
