@@ -1881,3 +1881,4 @@ Bonneville. Backups em `backup/west-coast-pool-care/` e `backup/capital-lawn-poo
   Sparkling (Ed): textos pessoais (família, crescendo, review no Google só com nota 4-5): passos nativos → SMS/e-mail próprios
   (`pp_review_own_text.py`), `config/sparkling_wording.json`, teste no e-mail do Pedro ok; enviado ao Frank para aprovar.
   `pp_call_check` sem erro novo. Auditoria de quinta: item 3a (Review Request) em docs/weekly-audit.md.
+- 07/12 17h UTC rodada inbox: e-mail do Christopher Keplinger (SEO, acesso aos GBP para ele/Vik) = assunto do time/Frank, sem resposta, lido; WP Pools: Frank postou o guia do CRM (wp-51620018) ao cliente, post visível e link 200, sem resposta — TODO atualizado.
