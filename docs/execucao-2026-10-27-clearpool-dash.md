@@ -1858,3 +1858,4 @@ Bonneville. Backups em `backup/west-coast-pool-care/` e `backup/capital-lawn-poo
 - 07/12 limpeza: South OC — `rep_from` agora lê o representante numa linha só com vírgulas (o 1º --apply gravou a linha inteira no e-mail do perfil A2P; corrigido com backup) → usuário Stephen Suhr criado (Hq9S2SwRNWFhWXhs0pzr); texto do 1º número = Frank. Comentário na tarefa ClickUp 1k5hqkfezb0 (Frank marcado). Basecamp Reign "Looks good" lido; Gmail lido; ClickUp ainda 401.
 - 07/12: Pedro aprovou a resposta ao Nathan sem call → agendada 8/12 9h BRT (send_later). ClickUp ainda 401 logo após a troca do token (re-testando).
 - 07/12: token ClickUp renovado (sweep ok). Frank: e-mail Precision/Mariel enviado; varredura dos sites (pp_site_forms_scan.js) rodando para o ticket 1k5hqkfej0j.
+- 07/12: varredura dos sites (56): lista ao Frank (DM) + comentário no ticket 1k5hqkfej0j. Precision/Mariel: e-mail ao Frank.
