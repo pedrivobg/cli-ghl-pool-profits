@@ -2,8 +2,7 @@
 
 Página pública (Pedro 7/12: "HTML para colocar publicamente"): **https://n8n.valenteai.cloud/webhook/team-dash?k=<chave>**
 — a chave de leitura fica só no nó "Check viewer key" do workflow n8n "Team Dashboard (team board page)"
-(`c7AKOYjXblWMtsrW`); nunca no repo. Página: `site/team-dashboard/index.html` (HTML puro, gráficos em SVG, claro/escuro,
-celular). Dados embutidos no placeholder `/*DASH_DATA*/null`; o workflow guarda o HTML pronto na tabela n8n "Team Dashboard"
+(`c7AKOYjXblWMtsrW`); nunca no repo. Página: `site/team-dashboard/index.html` (HTML puro, gráficos em SVG, celular). Dados embutidos no placeholder `/*DASH_DATA*/null`; o workflow guarda o HTML pronto na tabela n8n "Team Dashboard"
 (`gpxvtCyeQpR7bqRu`, linha `key=page`) e responde com `noindex`/`no-store`. Webhook com `ignoreBots`: curl/headless sem
 User-Agent de navegador recebe 403 "Authorization data is wrong!" (testar com UA de navegador). O artifact antigo
 (claude.ai/artifact/WPAz3E6UvwuzECFZcYQAp2) foi substituído.
@@ -23,6 +22,22 @@ QuickBooks e spam fora), Google Ads 3 dias × ritmo dos 30 dias, Won 7/30 dias, 
 parados em New Lead 3+ dias, textos esperando resposta, mensagens digitadas pelo time (lastManualMessageDate), SMS com
 falha em 7 dias (25 conversas mais recentes; 30003-30006 fora), ERRO do `pp_call_check` (linha que não toca ninguém).
 IVR em draft de propósito fica em `config/team_dashboard.json` → `known` (vira nota, não urgente).
+
+Regras das métricas (conferidas 7/12 contra a API):
+- Só contam os pipelines com "lead" no nome ("Pool Leads", "1. Leads", "Leads --> Sales Pipeline"); sem nenhum, todos.
+  "Pricing Update" (Sunwave: 384 cards de clientes do QuickBooks em 1/12 viravam 65 "leads"), "Customer Service",
+  "Hiring", "Cold Call Outreach", "Franchise Development" não são leads.
+- Cards: os 300+ mais novos **mais** todos os cards das etapas Won, `status=won` e a 1ª etapa aberta (`opps_by`), para
+  Won e New Lead não dependerem do limite de páginas.
+- Conversas: pagina `/conversations/search` com `startAfterDate` até passar de 7 dias (Sunwave tem 500+ por semana; antes
+  parava em 100).
+- Textos esperando = última mensagem do cliente por SMS/chat/DM; e-mail fica fora (era newsletter, fatura, oferta de SEO:
+  Sunwave mostrava 105).
+
+Marca (do kit Elementor de poolprofits.com): Jost 600/500 (títulos, botões), Inter 400 16px (texto); #0F1A26 tinta,
+#1C1678 índigo, #1A56DB azul, #0776FB azul vivo, #DCE6F0 linha, #EEF4FA/#F6F9FC fundos; raio 7px (botões/campos),
+15px (painéis); espaços 4/8/12/16/24/32/48/64. Sem modo escuro (o site não tem). Status só com cores da marca + ícone +
+texto (Fix today índigo, Look at linha, On track azul claro, Not live contorno).
 
 ## Rodada diária (passo 9 da rodada diária de `docs/new-account-review.md`)
 

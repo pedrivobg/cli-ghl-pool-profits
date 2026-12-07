@@ -121,11 +121,33 @@ def opps(a: Agency, lid: str, since_ms: float) -> list[dict]:
     return out
 
 
+def opps_by(a: Agency, lid: str, extra: dict, pages: int = 5) -> list[dict]:
+    """Every card matching a filter (one stage, or status=won), not limited by the newest-cards cap."""
+    out = []
+    for page in range(1, pages + 1):
+        r = retry(a.call, "GET", SERVICES, "/opportunities/search",
+                  params={"location_id": lid, "limit": 100, "page": page, **extra})
+        rows = r.get("opportunities", [])
+        out += rows
+        if len(rows) < 100:
+            break
+    return out
+
+
 def crm(a: Agency, lid: str, now: float) -> dict:
     pipes = retry(a.pipelines, lid)
-    stage = {s["id"]: (p["name"], i, s["name"]) for p in pipes for i, s in enumerate(p.get("stages", []))}
-    ops = opps(a, lid, now - 31 * DAY * 1000)
+    # only lead pipelines count ("Pool Leads", "1. Leads"...): "Pricing Update", "Hiring", "Customer Service" are not leads
+    lead_pipes = [p for p in pipes if "lead" in p["name"].lower()] or pipes
+    stage = {s["id"]: (p["name"], i, s["name"]) for p in lead_pipes for i, s in enumerate(p.get("stages", []))}
     won_ids = {sid for sid, (_, _, sn) in stage.items() if "won" in sn.lower()}
+    by_id = {o["id"]: o for o in opps(a, lid, now - 31 * DAY * 1000)}
+    # won and first-stage cards fetched on their own so older cards past the newest-cards cap still count
+    extra = [o for sid in won_ids for o in opps_by(a, lid, {"pipeline_stage_id": sid})]
+    extra += opps_by(a, lid, {"status": "won"})
+    extra += [o for p in lead_pipes if p.get("stages") for o in opps_by(a, lid, {"pipeline_stage_id": p["stages"][0]["id"], "status": "open"})]
+    for o in extra:
+        by_id.setdefault(o["id"], o)
+    ops = [o for o in by_id.values() if o.get("pipelineStageId") in stage]
     leads = {k: collections.Counter() for k in (1, 3, 7, 30)}
     daily, skipped, prev7, lead_list = collections.Counter(), collections.Counter(), 0, []
     # cards with no source created in a burst (15+ in the same hour) = a list import or campaign, not leads
@@ -210,10 +232,18 @@ def crm(a: Agency, lid: str, now: float) -> dict:
 
 def team(a: Agency, lid: str, now: float, sms_convs: int) -> dict:
     since = now - 7 * DAY * 1000
-    r = retry(a.call, "GET", SERVICES, "/conversations/search",
-              params={"locationId": lid, "limit": 100, "sort": "desc", "sortBy": "last_message_date"})
+    rows, after = [], None
+    for _ in range(10):  # page back until past 7 days (busy accounts have 200+ conversations a week)
+        p = {"locationId": lid, "limit": 100, "sort": "desc", "sortBy": "last_message_date"}
+        if after:
+            p["startAfterDate"] = after
+        page = retry(a.call, "GET", SERVICES, "/conversations/search", params=p).get("conversations", [])
+        rows += page
+        if len(page) < 100 or (page[-1].get("lastMessageDate") or 0) < since:
+            break
+        after = page[-1].get("lastMessageDate")
     convs, human, waiting, last_manual, outbound = 0, 0, [], 0, []
-    for c in r.get("conversations", []):
+    for c in {c["id"]: c for c in rows}.values():
         last_manual = max(last_manual, c.get("lastManualMessageDate") or 0)
         if (c.get("lastMessageDate") or 0) < since:
             continue
@@ -224,7 +254,9 @@ def team(a: Agency, lid: str, now: float, sms_convs: int) -> dict:
             human += 1
         if c.get("lastMessageType") in ("TYPE_SMS",) or c.get("lastMessageDirection") == "outbound":
             outbound.append(c)
-        if c.get("lastMessageDirection") == "inbound" and c.get("contactId") and c.get("lastMessageType") not in CALLS:
+        # texts only (SMS, chat, social DMs): emails are mostly newsletters, invoices and sales pitches
+        if c.get("lastMessageDirection") == "inbound" and c.get("contactId") and c.get("lastMessageType") not in CALLS \
+                and "EMAIL" not in (c.get("lastMessageType") or ""):
             body = (c.get("lastMessageBody") or "").strip().lower()
             if not body or (body.startswith(DONE) and len(body) < 40):
                 continue
@@ -314,17 +346,18 @@ def alerts(rows: list[dict]) -> list[dict]:
             add("info", n, "live", "Not live yet: no cards and no conversations")
         if r.get("sms_failed"):
             add("urgent" if r["sms_failed"] >= 3 else "check", n, "sms",
-                f"{r['sms_failed']} text(s) failed to send in 7 days (codes {', '.join(r.get('sms_codes', {}))})")
+                f"{r['sms_failed']} {'text' if r['sms_failed'] == 1 else 'texts'} failed to send in 7 days"
+                + (lambda cs: f" (error {', '.join(cs)})" if cs else "")([c for c in r.get('sms_codes', {}) if c and c != '?']))
         g30 = (r.get("leads", {}).get("30") or {}).get("Google Ads", 0)
         if g30 >= 7 and r.get("ads_leads_3d", 0) == 0:  # ~2+ expected in 3 days at its own 30-day pace
-            add("check", n, "ads", f"0 Google Ads leads in 3 days (had {g30} in 30 days)")
+            add("check", n, "ads", f"No Google Ads leads in 3 days ({g30} in the last 30)")
         for w in r.get("won_recent", []):
             if w["date"] >= (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=1)).strftime("%Y-%m-%d"):
                 add("win", n, "won", f"Won: {w['name']}" + (f" (${w['value']:,.0f})" if w.get("value") else ""))
         if len(r.get("waiting", [])) >= 2:
-            add("check", n, "texts", f"{len(r['waiting'])} texts waiting for a reply (oldest {r['waiting'][0]['hours']} h)")
+            add("check", n, "texts", f"{len(r['waiting'])} texts waiting for a reply (oldest {r['waiting'][0]['hours'] // 24 if r['waiting'][0]['hours'] >= 48 else r['waiting'][0]['hours']} {'days' if r['waiting'][0]['hours'] >= 48 else 'h'})")
         if r.get("new_lead_recent", 0) >= 3:
-            add("check", n, "crm", f"{r['new_lead_recent']} leads from the last 2 weeks still in New Lead after 3+ days")
+            add("check", n, "crm", f"{r['new_lead_recent']} leads from the last 2 weeks still in New Lead after 3 days")
         if r.get("convs_7d", 0) >= 5 and r.get("human_7d", 0) == 0:
             add("check", n, "team", f"No message typed by the team in 7 days ({r['convs_7d']} conversations)")
     order = {"urgent": 0, "check": 1, "win": 2, "info": 3}
@@ -405,6 +438,7 @@ def main() -> int:
     args = ap.parse_args()
     if args.page_only:
         data = json.load(open(os.path.join(OUT, "latest.json")))
+        data["alerts"] = alerts(data["accounts"])
         with open(os.path.join(OUT, "page.json"), "w") as fh:
             json.dump(page_data(data), fh, ensure_ascii=False)
         print(summary(data) if args.summary else "page.json ok")
