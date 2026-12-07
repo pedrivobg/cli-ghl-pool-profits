@@ -39,6 +39,10 @@ PORTAL = "https://poolduck.poolbrain.com"
 LINK = f'<a href="{PORTAL}" target="_blank" rel="noopener noreferrer">{PORTAL}</a>'
 OPT = " Reply STOP to opt out."
 WINDOW = {"condition": "when", "days": [1, 2, 3, 4, 5], "start": "08:00", "end": "17:00"}
+def WNAME() -> str:
+    return f"Weekdays {int(WINDOW['start'][:2]) % 12 or 12}-{int(WINDOW['end'][:2]) % 12 or 12}"
+
+
 WCOND = {"field": "", "operator": "", "value": ""}
 
 
@@ -71,10 +75,10 @@ def weekday_waits(tpl: list) -> list[str]:
         if not tr or tr["type"] != "transition" or tr["attributes"].get("type") != "wait_timeout":
             continue
         wid = str(uuid.uuid4())
-        w = {"id": wid, "type": "wait", "name": "Weekdays 8-5", "order": sms.get("order", 0), "cat": "",
+        w = {"id": wid, "type": "wait", "name": WNAME(), "order": sms.get("order", 0), "cat": "",
              "parent": tr["id"], "parentKey": tr["id"], "next": sms["id"],
              "attributes": {"type": "time", "startAfter": {"type": "minutes", "value": 1, "when": "after"},
-                            "name": "Weekdays 8-5", "cat": "", "window": dict(WINDOW), "windowCondition": dict(WCOND),
+                            "name": WNAME(), "cat": "", "window": dict(WINDOW), "windowCondition": dict(WCOND),
                             "timePeriodInputMode": "standard", "unitInputMode": "standard", "isHybridAction": True,
                             "hybridActionType": "wait", "convertToMultipath": False, "transitions": []}}
         for t in tpl:
@@ -92,10 +96,14 @@ def main() -> int:
     ap.add_argument("--tos", type=Path)
     ap.add_argument("--loc", default=LOC)
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--start", default="08:00", help="weekday window start (WP Pools 7/12: 09:00)")
+    ap.add_argument("--end", default="17:00")
+    ap.add_argument("--slug", help="backup folder name for another account")
     args = ap.parse_args()
+    WINDOW.update(start=args.start, end=args.end)
     if args.loc != LOC:
         LOC = args.loc
-        BDIR = ROOT / "backup" / f"pool-duck-{LOC}"
+        BDIR = ROOT / "backup" / (args.slug or f"pool-duck-{LOC}")
     a = Agency()
     stamp = time.strftime("%Y%m%d-%H%M%S")
     BDIR.mkdir(parents=True, exist_ok=True)
