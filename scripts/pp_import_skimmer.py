@@ -131,7 +131,8 @@ def main() -> int:
         for e in {r.get(f"Email{i}", "").lower() for i in range(1, 5)}:
             if "@" in e:
                 counts[e.split("@")[-1]] += 1
-    shared_domains = {d for d, c in counts.items() if c >= 3 and d not in FREEMAIL}
+    shared_domains = {d for d, c in counts.items() if c >= 3 and d not in FREEMAIL
+                      and not re.search(r"\.(edu|gov|mil|us)$", d)}  # employer/school mail is the customer's (WP Pools umich.edu 7/12)
     shared_domains |= {d for d in doms if re.match(r"blu\w*wave", d)}  # typos of the partner's domain
     if src and src[0].get("_source") == "poolbrain import":
         shared_domains = set()  # property managers / realtors (Pool Duck WC) are the billing contact

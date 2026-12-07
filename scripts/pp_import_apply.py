@@ -68,6 +68,7 @@ def main() -> int:
             print("  ", json.dumps(body_of(r, loc["id"])), "|", r["Tags"], "|", note_of(r)[:80])
         return 0
     index = {}
+    imported: set = set()
     if args.keep_existing:
         page = 1
         while True:
@@ -76,6 +77,8 @@ def main() -> int:
                 for v in (c.get("email"), c.get("phone")):
                     if v:
                         index.setdefault(v.lower(), c["id"])
+                if any(t in (c.get("tags") or []) for t in ("skimmer import", "quickbooks import", "customer import")):
+                    imported.add(c["id"])  # a re-run after a timeout must not add the note twice (WP Pools 7/12)
             if not res.get("contacts") or page * 100 >= res.get("total", 0):
                 break
             page += 1
@@ -84,6 +87,10 @@ def main() -> int:
     for i, r in enumerate(rows, 1):
         try:
             cid = index.get(r["Email"].lower()) or index.get(r["Phone"].lower()) if index else None
+            if cid in imported:
+                done.append({"row": i, "id": cid, "new": False, "kept": True, "skipped": "already imported",
+                             "name": f"{r['First Name']} {r['Last Name']}"})
+                continue
             res = {"contact": {"id": cid}, "new": False, "kept": True} if cid else \
                 a.call("POST", SERVICES, "/contacts/upsert", body=body_of(r, loc["id"]))
             cid = (res.get("contact") or {}).get("id")
@@ -100,7 +107,7 @@ def main() -> int:
         time.sleep(0.2)
     d = os.path.join(ROOT, "backup", slugify(loc["name"]))
     os.makedirs(d, exist_ok=True)
-    p = os.path.join(d, f"skimmer-import-{dt.datetime.now():%Y%m%d-%H%M}.json")
+    p = os.path.join(d, f"skimmer-import-{dt.datetime.now():%Y%m%d-%H%M%S}.json")
     json.dump(done, open(p, "w"), indent=1)
     err = [x for x in done if x.get("error")]
     print(f"   {sum(1 for x in done if x.get('new'))} new, {sum(1 for x in done if x.get('id') and not x.get('new'))} "
