@@ -44,6 +44,9 @@ from pp_call_check import SKIP as CALL_SKIP, check as call_check  # noqa: E402
 from pp_response_check import CALLS, DONE, NOT_CLIENT, SKIP as SPAM_TAGS  # noqa: E402
 
 OUT = os.path.join(ROOT, "reports", "team-dashboard")
+# cards I created after the fact (config/retro_cards.json, Pool Palooza callers 8/12) are not new leads that day
+RETRO = set(json.load(open(os.path.join(ROOT, "config", "retro_cards.json")))["ids"]) \
+    if os.path.exists(os.path.join(ROOT, "config", "retro_cards.json")) else set()
 CONF = json.load(open(os.path.join(ROOT, "config", "team_dashboard.json")))
 INACTIVE = set(json.load(open(os.path.join(ROOT, "config", "inactive_accounts.json")))["accounts"])
 BENIGN = {"30003", "30004", "30005", "30006"}
@@ -154,6 +157,8 @@ def crm(a: Agency, lid: str, now: float) -> dict:
     burst = collections.Counter((o.get("createdAt") or "")[:13] for o in ops if not o.get("source"))
 
     def kind(o: dict) -> str:
+        if o.get("id") in RETRO:
+            return "Import"
         src = source_of(o)
         if src == "Unknown" and not o.get("source") and burst[(o.get("createdAt") or "")[:13]] >= 15:
             return "Import"

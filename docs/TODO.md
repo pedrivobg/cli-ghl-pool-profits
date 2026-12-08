@@ -109,7 +109,6 @@ vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido
 - **Regra – Basecamp: post novo visível ao cliente** (Pedro 23-24/11, sem clique nunca): `create_message` SEM `visible_to_clients` → logo depois, pelo conector n8n (curl é bloqueado na rotina): `execute_workflow {workflowId: "PkZYrNmhEMVNvltr", executionMode: "production", triggerNodeName: "Make visible request", inputs: {webhookData: {method: "POST", body: {bucket_id, recording_id}}}}` → conferir com `get_by_url` (visible_to_clients true). O vigia n8n `60GANo1enQkUUXDP` reaplica a cada 15 min (tabela "Basecamp Visible Posts"). Detalhes no CLAUDE.md.
 
 ## Você faz
-- 8/12 **Pool Palooza ligações sem card** (86bcz86jw): V9 inteiro não cabe (estrutura própria do Todd). Proposta: fluxo novo em draft "Incoming Call → 1. Leads > New Lead" nas linhas GBP/Ads/FB (pula quem já tem card, spam, cliente) → testar → publicar. Esperando o OK do Pedro.
 (Limpeza 7/12: token do ClickUp renovado e conferido — nada pendente do Pedro.)
 ## Esperando outros
 - 7/12 **Dashboard do time** (`86bd0jxy6`): página nova no ar (marca do site, métricas conferidas) e link mandado à Val e ao

@@ -31,6 +31,8 @@ Regras das métricas (conferidas 7/12 contra a API):
   Won e New Lead não dependerem do limite de páginas.
 - Conversas: pagina `/conversations/search` com `startAfterDate` até passar de 7 dias (Sunwave tem 500+ por semana; antes
   parava em 100).
+- Cards criados por mim depois do fato (retroativo) ficam em `config/retro_cards.json` e contam como Import, não lead novo
+  (Pool Palooza 8/12: 305 cards de quem ligou e ficou sem card).
 - Textos esperando = última mensagem do cliente por SMS/chat/DM; e-mail fica fora (era newsletter, fatura, oferta de SEO:
   Sunwave mostrava 105).
 
