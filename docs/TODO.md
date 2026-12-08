@@ -177,7 +177,7 @@ vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido
 - Derek (Clear Pool): publicar Review Request?, chave do Pool Brain. Erik (Ekahi) e Jeremy (SwimReady): ajustes por código.
 
 ## Em breve (combinado)
-- Loom do CRM para clientes (Val 7/12, tarefa 1k5hqkffcqz, prazo 11/12): Val quer que EU grave (respondi 7/12: link até sex 11/12 + add-on Skimmer). Eu: conta demo com leads de teste em todas as etapas + roteiro (capítulos 1-7 da DM 80140072911669) até qua 9/12 → [Passo seu] ao Pedro gravar o Loom (voz dele) → link à Val.
+- Loom do CRM para clientes (Val 7/12; tarefas 1k5hqkffcqz minha + 1k5hqkffam8 da Val "LOOM for GHL", prazo 11/12): roteiro pronto 8/12 (`docs/loom-crm-script.md`, resumo comentado na tarefa da Val). Falta: conta demo com leads de teste em todas as etapas até qua 9/12 → [Passo seu] ao Pedro gravar (voz dele) → link à Val na 1k5hqkffam8.
 - **Ligações e SMS de todo cliente** (Ed 13/11, `86bd349d8`): depois do teste, `pp_sms_alert.py apply --all` (+ `pp_tags_missing`); dono das contas sem usuário com telefone (Stay Fresh, Blue Lagoon, Ponchos…) → Frank; linhas com IVR em draft (Dream Pools, Ponchos, Precision) → proposta ao Pedro antes de mudar encaminhamento. Linhas que só tocam no app (Aqua Clear, Clean Co, GID, Pool Palooza, Pool Keepers, Wrigley's) ficam assim (Pedro 17/11: decisão dos clientes).
 - **Monitor de leads + dashboard interno** (Val 06/11, Ed 13/11, `86bd349dt` → `86bd0jxy6`): feito como o dashboard do
   time (`docs/team-dashboard.md`), roda todo dia no passo 9 da rodada diária; resumo de Google Ads seg/qui no comentário.
