@@ -13,6 +13,7 @@ caller who already has a card keeps it where it is (no duplicate, never moved ba
   python3 scripts/pal_call_cards.py plan     # what would change in Pool Palooza
   python3 scripts/pal_call_cards.py apply    # GET + backup + PUT the Orchestrator
   python3 scripts/pal_call_cards.py retro [--days 60] [--apply]   # cards for callers left without one
+  python3 scripts/pal_call_cards.py pause    # take the card steps back out (Todd 8/12), backup first
 """
 from __future__ import annotations
 
@@ -65,12 +66,27 @@ def with_cards(tpl: list[dict], pipe: str = PIPE, stage: str = NEW_LEAD) -> tupl
     return tpl, done
 
 
-def put(a: Agency, loc: str, wid: str, live: dict, tpl: list[dict], status: str | None = None) -> dict:
+def put(a: Agency, loc: str, wid: str, live: dict, tpl: list[dict], status: str | None = None,
+        amo: bool = False) -> dict:
     a.call("PUT", BACKEND, f"/workflow/{loc}/{wid}", body={
         "name": live["name"], "version": live.get("version", 1), "status": status or live["status"],
-        "parentId": live.get("parentId"), "allowMultipleOpportunity": False, "workflowData": {"templates": tpl}})
+        "parentId": live.get("parentId"), "allowMultipleOpportunity": amo, "workflowData": {"templates": tpl}})
     time.sleep(2)
     return a.workflow(loc, wid)
+
+
+def without_cards(tpl: list[dict]) -> tuple[list[dict], int]:
+    """Undo with_cards: drop the "Create Lead Card" steps, the tag step points to what came after (nothing)."""
+    tpl = json.loads(json.dumps(tpl))
+    cards = {s["id"]: s for s in tpl if s.get("type") == "create_opportunity" and s.get("name") == "Create Lead Card"}
+    for s in tpl:
+        if isinstance(s.get("next"), str) and s["next"] in cards:
+            nxt = cards[s["next"]].get("next")
+            if nxt:
+                s["next"] = nxt
+            else:
+                s.pop("next")
+    return [s for s in tpl if s["id"] not in cards], len(cards)
 
 
 def test(a: Agency) -> int:
@@ -174,7 +190,7 @@ def retro(a: Agency, days: int, apply: bool) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=["test", "plan", "apply", "retro"])
+    ap.add_argument("mode", choices=["test", "plan", "apply", "retro", "pause"])
     ap.add_argument("--days", type=int, default=60)
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()
@@ -187,6 +203,19 @@ def main() -> int:
         sys.exit("wrong sub-account")
     wid = {w["name"]: w["id"] for w in a.workflows(LOC)}[FLOW]
     live = a.workflow(LOC, wid)
+    if args.mode == "pause":  # Todd 8/12: card step off until he decides (allowMultipleOpportunity back to True)
+        tpl, n = without_cards(live["workflowData"]["templates"])
+        if not n:
+            print("   no card steps, nothing to do")
+            return 0
+        BDIR.mkdir(parents=True, exist_ok=True)
+        (BDIR / f"workflow-{wid}-{time.strftime('%Y%m%d-%H%M%S')}.json").write_text(json.dumps(live))
+        got = put(a, LOC, wid, live, tpl, amo=True)
+        left = sum(1 for s in got["workflowData"]["templates"] if s["type"] == "create_opportunity")
+        print(f"   {'✓' if not left and got['status'] == live['status'] else '✗ CHECK'} removed {n} card steps, "
+              f"{got['status']}, {len(got['workflowData']['templates'])} steps, "
+              f"allowMultipleOpportunity={got.get('allowMultipleOpportunity')}")
+        return 0
     tpl, done = with_cards(live["workflowData"]["templates"])
     print(f"   {FLOW} ({live['status']}): card step added to {done or 'nothing (already there)'}; "
           f"allowMultipleOpportunity {live.get('allowMultipleOpportunity')} → False")
