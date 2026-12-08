@@ -115,9 +115,6 @@ vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido
 - 7/12 **Dashboard do time** (`86bd0jxy6`): página nova no ar (marca do site, métricas conferidas) e link mandado à Val e ao
   Frank no comentário da tarefa pedindo feedback (falta algo? algo é ruído? regras do "Look at"?). Resposta → ajustar
   `pp_team_dashboard.py`/`index.html`, republicar e fechar a tarefa. Ponto aberto: textos esperando da Pool Palooza têm spam.
-- 7/12 Ed (e-mail "Review requests: BluVantage and Orange Tree, your call", cc Frank): pôr o filtro de nota na frente dos
-  passos deles (rodando: BluVantage 12 envios/120 d, Orange Tree 4)? Com o OK: `python3 scripts/pp_review_gate_insert.py
-  --only "<conta>" --apply` (testado em ZZ TEST). BluVantage: 5/11 SMS saíram "Hi ," (contato sem nome).
 - Sparkling Brent AMYX: fluxo avulso "Review Request - Brent AMYX (one-off, delete after Feb 2027)" (163fa9df, publicado,
   espera 27 d → nota ~17/1). Apagar em fev/2027. RANKING GEEKS fica no Won (Pedro 7/12).
 - 7/12 **Sparkling ligações** (Frank, DM 80140072849541): Bob 10→25 s no IVR SPAM Detection (`e3e9ed5f` v4, `scripts/sc_ivr_ring.py`, call_check 0 ERRO). Varredura `scripts/pp_ivr_dropscan.py`: Reign (`96950f43`) igual à Sparkling (10 s, sem voicemail); Bahama Blue, Clear Pool, Pool Time, Sunwave, SwimReady tocam 10 s mas têm voicemail. Perguntei ao Frank: voicemail + aviso na Sparkling e Reign, 25 s nas 5 → OK dele → GET+backup, mudar, call_check, ligação de teste (Pedro).

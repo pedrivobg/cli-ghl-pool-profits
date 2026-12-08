@@ -141,6 +141,10 @@ def insert(tpl: list[dict], ref: dict, ids: dict[str, str]) -> list[str]:
     return done
 
 
+# Ed 8/12: BluVantage e Orange Tree mantem o processo de review proprio, sem gate. Nunca aplicar nelas.
+KEEP_OWN = ("bluvantage", "orange tree")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", required=True)
@@ -151,6 +155,9 @@ def main() -> int:
     a = Agency()
     loc = match_location(a.locations(), args.only)
     print(f"== {loc['name']}")
+    if any(k in loc["name"].lower() for k in KEEP_OWN):
+        print("RECUSADO: Ed 8/12 = manter o Review Request proprio desta conta como esta (nao mudar).")
+        return 1
     ref = reference(a)
     ids = account_ids(a, loc["id"], ref, args.apply)
     for w in [w for w in a.workflows(loc["id"]) if w["name"] == args.workflow]:
