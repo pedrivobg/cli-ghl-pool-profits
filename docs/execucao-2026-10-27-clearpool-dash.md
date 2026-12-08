@@ -1912,3 +1912,4 @@ Bonneville. Backups em `backup/west-coast-pool-care/` e `backup/capital-lawn-poo
 - Inbox 8/12 ~19h UTC (2 pedro_reply): **Palooza 3 GBPs** resposta aprovada postada ao Todd (Basecamp 10586939835). **Sparkling/Reign** `pp_ivr_voicemail.py --apply` (voicemail + aviso) e 25 s nas 5 (`sc_ivr_ring.py` agora com --loc/--wf/--slug/--only-below; Sunwave só o de 10 s), call_check sem erro novo; teste de ligação pedido ao Pedro antes de avisar o Frank. Ledger 2 linhas.
 - 8/12 20h UTC rodada: item pedro_reply 1a25713bcb6e3796 = minha resposta das 19:14 (Sparkling/Reign aplicado), nada novo do Pedro; ledger needs_pedro (falta a ligação de teste dele).
 - 8/12 ~21h UTC rodada: Puddle Jumper (1a2574c2800dfbdc) Frank perguntou ao Ed se libera o (480) 470-4715 → esperando o Ed, sem resposta minha; thread lido, ledger done.
+- 8/12 ~21h UTC sweep Basecamp: Todd (Palooza, 10587587054) 'new card?' sem resposta → [Aprovar] ao Pedro com rascunho; Basecamp deixado não lido.
