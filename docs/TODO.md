@@ -111,7 +111,7 @@ vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido
 ## Você faz
 (Limpeza 7/12: token do ClickUp renovado e conferido — nada pendente do Pedro.)
 ## Esperando outros
-- 8/12 **Pool Palooza cards de ligação** (86bcz86jw): Todd reclamou (Basecamp 15:08 UTC) dos 305 retroativos → APAGADOS 15:22 (backup backup/pool-palooza/retro-cards-before-delete-20261208-152229.json; 0 mensagens enviadas). Aguardando Pedro no [Aprovar] (msg 1a25646ca07a0480): resposta ao Todd + passo do Orchestrator ("filtro" customer/won, "desliga" ou "deixa"). NÃO rodar `pal_call_cards.py retro --apply` de novo. Item Basecamp fica não lido até postar.
+- 8/12 **Pool Palooza cards de ligação** (86bcz86jw): Todd reclamou dos 305 retroativos → APAGADOS 15:22 (0 mensagens enviadas); resposta ao Todd postada 16:00 UTC (Basecamp comentário 10586611274, Pedro aprovou). Análise dos 305 (scratchpad pal_305.json): 270 contato criado pela própria ligação, ~10 existiam antes, só 1 com tag customer → cliente antigo do Todd não está marcado no GHL. Aguardando Pedro: passo ao vivo "Create Lead Card" (filtro por tags de cliente / desligar / perguntar ao Todd). NÃO rodar `pal_call_cards.py retro --apply` de novo.
 - 7/12 **Dashboard do time** (`86bd0jxy6`): página nova no ar (marca do site, métricas conferidas) e link mandado à Val e ao
   Frank no comentário da tarefa pedindo feedback (falta algo? algo é ruído? regras do "Look at"?). Resposta → ajustar
   `pp_team_dashboard.py`/`index.html`, republicar e fechar a tarefa. Ponto aberto: textos esperando da Pool Palooza têm spam.
