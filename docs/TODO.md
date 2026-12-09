@@ -79,8 +79,12 @@ vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido
   lugar. Antes, tentar todos os caminhos: (1) **e-mail de notificação do Basecamp** → `get_message` (html) → link
   `https://storage.app.basecamp.com/.../email/download/.../<arquivo>` = assinado, `curl -sSL` baixa sem login (testado
   17/11); (2) anexo do Gmail → `download_gmail_attachment`; (3) anexo de tarefa ClickUp → `clickup_download_task_attachment`;
-  (4) `Basecamp download_file` (texto/imagem só). Se nada der: **perguntar ao Pedro** (e-mail [Passo seu]), nunca ao time
-  nem ao cliente — para eles o Pedro e eu somos um só.
+  (4) `Basecamp download_file` (texto/imagem só); (5) **qualquer link `clickup-attachments.com`** (chat, link preview,
+  vídeo, áudio, anexo de comentário) → `python3 scripts/cu_file.py <url>` (link assinado + arquivo; testado 9/12 com o MP4
+  de 50 MB do Frank; áudio/vídeo para transcrever → `cu_voice.py`, que já pega link preview). Se nada der: **perguntar ao
+  Pedro** (e-mail [Passo seu]), nunca ao time nem ao cliente — para eles o Pedro e eu somos um só. **Esse e-mail sempre traz
+  o link direto clicável do arquivo** (o da plataforma, abre logado no navegador dele) + onde está (canal/tarefa/post e
+  autor); nunca "baixe o vídeo do post do Frank" sem link (Pedro 9/12).
 - **Aprovação do time vale** (Pedro 13/11): mensagem com contexto claro e sem dúvida, que alguém do time (Frank, Val, Ed)
   já pediu ou aprovou, vai direto — inclusive para cliente — sem "[Aprovar]" para o Pedro (senão espera ~2 h). Só vai ao
   Pedro o que for ambíguo, novo, sensível (reclamação, preço, culpa) ou sem aprovação de ninguém do time.

@@ -47,6 +47,12 @@ def main() -> int:
     a = ap.parse_args()
     c = find(a.message_id, a.root, a.date)
     atts = [p["attachment"] for p in c.get("comment", []) if p.get("type") == "attachment"]
+    from cu_file import signed  # video/file pasted as a link preview (Frank 9/12): sign it like an attachment
+    for p in c.get("comment", []):
+        u = (p.get("link_preview") or {}).get("url", "")
+        if p.get("type") == "link_preview" and "clickup-attachments.com" in u:
+            name = urllib.request.unquote(u.split("?")[0].rsplit("/", 1)[-1])
+            atts.append({"title": name, "url": signed(u), "mime_type": "video/mp4" if name.endswith(".mp4") else ""})
     if not atts:
         print("no attachment; text:", c.get("text_content"))
         return 1

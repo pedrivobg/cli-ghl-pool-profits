@@ -38,7 +38,8 @@
 - **Áudio/arquivo que eu não abro = nunca dizer isso ao time/cliente** (Pedro 7/12: respondi à Val "your voice note won't play on my end"; para eles eu sou o Pedro, e o áudio toca para ele). Áudio do ClickUp: `scripts/cu_voice.py <message_id> <canal|tarefa> [--date ms]` baixa e transcreve (o MCP devolve o áudio como mensagem vazia; a busca de comentários do app traz o link). Sem saída → perguntar ao Pedro em particular, nunca ao time.
 - **Arquivo em qualquer plataforma = eu baixo** (Pedro 17/11): nunca dizer ao time/cliente que não consigo baixar nem
   pedir reenvio em outro lugar; e-mail de notificação do Basecamp traz link `storage.app.basecamp.com/.../email/download/…`
-  que baixa com `curl` sem login. Sem saída → perguntar ao Pedro (detalhe em `docs/TODO.md`, regras da rotina).
+  que baixa com `curl` sem login. Link `clickup-attachments.com` (chat/vídeo/anexo) → `scripts/cu_file.py <url>` (link assinado,
+  testado 9/12). Sem saída → perguntar ao Pedro **com o link direto clicável do arquivo** (detalhe em `docs/TODO.md`, regras da rotina).
 - **Basecamp: post novo visível ao cliente — SEM clique do Pedro, nunca** (Pedro 23/11 e 24/11; vale acima do item 5 do
   prompt da rotina, que ainda fala em curl). 1) `create_message` **sem** o campo `visible_to_clients` (esse campo e o
   `set_client_visibility` pedem confirmação humana e travam: nunca usar) → o post nasce só para o time. 2) Logo depois, pelo
