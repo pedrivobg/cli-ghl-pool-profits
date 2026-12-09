@@ -81,7 +81,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("mode", choices=["plan", "apply"])
     parser.add_argument("--only")
+    parser.add_argument("--conv", help="conversion name in this account (default \"Converted Lead - WON\"; Poolheads: \"CONVERTED LEAD - GHL\")")
     args = parser.parse_args()
+    global CONV
+    CONV = args.conv or CONV
     load_dotenv()
     a = Agency()
     locs = [args.only] if args.only else ACCOUNTS.get(os.environ.get("GHL_AGENCY") or "default", [])
