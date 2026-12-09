@@ -17,7 +17,6 @@ vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido
 
 ## Aberto hoje
 - 4/12 **Pool Duck LWR – Val pós-reunião Connie** (`1k5hqkff50n`): fluxos de ligação pulam QuickBooks, gravação de saída, merge Andrews (Pedro, conferido), número dos postais (941) 841-7860 no IVR + tag postcard + agora também nos gatilhos Missed/Answered Call To Pipeline (ligação de teste do Pedro 4/12). Falta: (c) conferir gravação na próxima ligação de saída real e card no 1º postal real; (d) **qua 9/12**: notas do "01. Pool Leads" → mover WON sem mensagens (ver antes se o Won Stage está draft). Aviso de ligação perdida diz "GHL app" (cp_missed_notify/pp_sms_alert/pd_lwr_google_leads) → trocar por "Pool Profits app" na frota.
-- 7/12 **South OC**: Frank postou o Business Info (Basecamp 10584097475, interno) com o link de review do Google (placeid ChIJqe7FT3Dp3IAR3beLMPrBeXU), horário 7–19 todo dia e endereço 103 Skypoint, Lake Forest → conferir `google_review_link`, endereço do perfil A2P e horário na rodada diária.
 - 3/12 **Cleverblu calculadora Dec 3 + Terms/Privacy** (Nomar, post 10573415151): site já no ar (Atif, 20:40-20:44 UTC; Effective date "December 4"), 2 testes da página com 3 cliques = 1 lead cada, apagados → resposta ao Nomar em [Aprovar] 3/12 ~21:10 UTC → "aprovado" = comentar no post. Atif trocou Effective date para December 3 nas 2 páginas (conferido 4/12, respondido).
 - 4/12 **Cleverblu guia do CRM**: postado ao Nomar 4/12 22:01 UTC (Basecamp 10577838229, visível; OK do Frank) → aplicar as respostas quando chegarem (tabela "CRM Guide Answers").
 - 3/12 **Precision – Mariel (VA Filipinas)**: SMS falham (21612) → `1k5hqkff099`; Frank pediu e-mail → enviado 7/12 (opções e-mail/app, recomendo os dois) → Frank mandou ao cliente 7/12 19:28 UTC, esperando a resposta dele; depois GET+backup, 4 fluxos, teste ZZ.
@@ -164,7 +163,7 @@ vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido
 - West Coast: Frank decide se apago os 2 "Pool Service Agreement" do Ed (17/11, texto ainda diz "Clean Co"); o Example está lá.
 - Felipe (Poolheads, via Frank): histórico como nota?, webhook "LVB - Meta Service" (único que falta antes de cancelar a conta antiga; 5 e-mails + 9 SMS conferidos na nova 17/11 com o token do ambiente), George como 2º toque 25 s/20 s (Frank pediu no Basecamp 16/11)
   (nome/e-mail/celular), página de privacidade, lista de clientes; Skimmer add-on → aí crio o token (Private Integrations,
-  tela) e mando ao Felipe com o Location ID. Review Request da Poolheads fica draft (reviews no Skimmer). Calendário Leak
+  tela) e mando ao Felipe com o Location ID. Review Request da Poolheads fica draft (reviews no Skimmer). No Response Follow-up (`8c7c4275`, draft, task 86bcn455k): perguntei direto ao Felipe no Basecamp 10589868536 (9/12) se liga já ou depois do Skimmer → sim = publicar + conferir. Calendário Leak
   Detection pronto e inativo: ligar na virada.
 - Frank (16/11): Pool Smart OC ainda é cliente? (fora da lista de inativos até ele confirmar; Ads precisa reconectar, `86bd1zk8p`) — Frank liga ao cliente (20/11).
 - Bonneville (ativa 19/11; campanha rodando desde 3/12, 1º clique — Val 4/12): Val avisa no 1º lead; conversão de form fill (se quiser) e URL nova da Weekly
