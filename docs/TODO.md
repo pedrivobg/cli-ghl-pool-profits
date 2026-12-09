@@ -16,6 +16,12 @@ Skool/Skimmer/newsletters, avisos do GHL, e os meus [Passo seu]/[Aprovar] que o 
 vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido se é do Pedro). Detalhe: docs/inbox-watch-routine.md 6b.
 
 ## Aberto hoje
+
+- **Demo marketing UTG na sub-conta Pool Profits — apagar até 17/12** (Pedro 9/12): tudo com prefixo "ZZ DEMO - UTG"
+  (form + campo "What are you interested in?", 2 pipelines, 2 workflows em draft, template "ZZ DEMO - UTG Newsletter").
+  Limpeza: `python3 scripts/demo_utg_mkt.py cleanup` (ids em `backup/pool-profits/demo-utg-made.json`; o DELETE do template
+  de e-mail não foi testado: conferir na tela). A campanha A/B o Pedro cria na tela → apagar à mão. Contatos não criados
+  (o "4.01 List Clean Up" publicado dispara em contato criado).
 - 4/12 **Pool Duck LWR – Val pós-reunião Connie** (`1k5hqkff50n`): fluxos de ligação pulam QuickBooks, gravação de saída, merge Andrews (Pedro, conferido), número dos postais (941) 841-7860 no IVR + tag postcard + agora também nos gatilhos Missed/Answered Call To Pipeline (ligação de teste do Pedro 4/12). Falta: (c) conferir gravação na próxima ligação de saída real e card no 1º postal real; (d) **qua 9/12**: notas do "01. Pool Leads" → mover WON sem mensagens (ver antes se o Won Stage está draft). Aviso de ligação perdida diz "GHL app" (cp_missed_notify/pp_sms_alert/pd_lwr_google_leads) → trocar por "Pool Profits app" na frota.
 - 3/12 **Cleverblu calculadora Dec 3 + Terms/Privacy** (Nomar, post 10573415151): site já no ar (Atif, 20:40-20:44 UTC; Effective date "December 4"), 2 testes da página com 3 cliques = 1 lead cada, apagados → resposta ao Nomar em [Aprovar] 3/12 ~21:10 UTC → "aprovado" = comentar no post. Atif trocou Effective date para December 3 nas 2 páginas (conferido 4/12, respondido).
 - 4/12 **Cleverblu guia do CRM**: postado ao Nomar 4/12 22:01 UTC (Basecamp 10577838229, visível; OK do Frank) → aplicar as respostas quando chegarem (tabela "CRM Guide Answers").
