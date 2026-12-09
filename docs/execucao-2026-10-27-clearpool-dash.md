@@ -1922,3 +1922,4 @@ Bonneville. Backups em `backup/west-coast-pool-care/` e `backup/capital-lawn-poo
 - 9/12 ~14h UTC check-in proativo: ninguém qualifica (Frank/Val com troca hoje 9/12; Ed só a partir de 11/12 por outro canal). Nada enviado; ledger done.
 - 9/12 ~14:20 UTC: Puddle Jumper (1a25b240ba7be77c) Frank cobrou de novo o Ed sobre o (480) 470-4715 → esperando o Ed, sem resposta minha; estoque 480/602/623 rechecado: 0; thread lido, ledger done.
 - 9/12 ~15h UTC rodada (1 item): Passion META ADS (86bc6vqr9) — Val pediu ao Atif criativos com fotos do John + vídeos editados com IA para Meta → conversa entre outros, sem resposta minha. Ledger done.
+- 9/12 ~15:20 UTC rodada (1 item, repetido): Passion META ADS Val→Atif — Atif já respondeu (vídeos) e Val agradeceu; nada para mim. Ledger done.
