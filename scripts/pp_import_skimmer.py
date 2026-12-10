@@ -51,6 +51,19 @@ FREEMAIL = {"gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "icloud.com"
             "frontier.com", "frontiernet.net", "protonmail.com", "proton.me", "yahoo.co", "googlemail.com"}
 
 
+MAIL_TYPOS = {"gamil.com": "gmail.com", "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmail.co": "gmail.com",
+              "gnail.com": "gmail.com", "yahooo.com": "yahoo.com", "yaho.com": "yahoo.com", "hotmial.com": "hotmail.com",
+              "iclod.com": "icloud.com", "icoud.com": "icloud.com"}
+
+
+def fix_mail(e: str) -> str:
+    e = e.strip().lower()
+    if "@" in e:
+        u, d = e.rsplit("@", 1)
+        e = f"{u}@{MAIL_TYPOS.get(d, d)}"
+    return e
+
+
 def rows_of(path: Path) -> list[dict]:
     if path.suffix.lower() in (".xlsx", ".xlsm"):
         import openpyxl
@@ -101,6 +114,14 @@ def phone(v: str) -> str:
     return f"+1{d}" if len(d) == 10 else ""
 
 
+MARKER = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]+")  # 🟢/🔴/🔒 in Skimmer names (Capital 10/12)
+
+
+def cap_words(v: str) -> str:
+    """'4051 Cambery drive' → '4051 Cambery Drive' (only all-lowercase words; 'McDonald', 'NE' kept)."""
+    return " ".join(w[:1].upper() + w[1:] if w.isalpha() and w.islower() else w for w in (v or "").split())
+
+
 def title(v: str) -> str:
     v = re.sub(r"\s+", " ", v or "").strip()
     return v.title() if (v.isupper() and len(v) > 3) or (v.islower() and not re.search(r"\d", v)) else v
@@ -112,6 +133,8 @@ def main() -> int:
     p.add_argument("--only", required=True, help="sub-account to check the list against")
     p.add_argument("--out", required=True)
     p.add_argument("--extra-tags", default="", help="comma-separated tags added to every row")
+    p.add_argument("--no-partner", action="store_true",
+                   help="no partner/dealer detection (Capital 10/12: apartment managers on westcal.net are the customer)")
     args = p.parse_args()
     load_dotenv()
     src = rows_of(Path(args.file))
@@ -123,18 +146,18 @@ def main() -> int:
     doms = defaultdict(set)
     for r in src:
         for i in range(1, 5):
-            e = r.get(f"Email{i}", "").lower()
+            e = fix_mail(r.get(f"Email{i}", ""))
             if "@" in e:
                 doms[e.split("@")[-1]].add(e)
     counts = defaultdict(int)
     for r in src:
-        for e in {r.get(f"Email{i}", "").lower() for i in range(1, 5)}:
+        for e in {fix_mail(r.get(f"Email{i}", "")) for i in range(1, 5)}:
             if "@" in e:
                 counts[e.split("@")[-1]] += 1
     shared_domains = {d for d, c in counts.items() if c >= 3 and d not in FREEMAIL
                       and not re.search(r"\.(edu|gov|mil|us)$", d)}  # employer/school mail is the customer's (WP Pools umich.edu 7/12)
     shared_domains |= {d for d in doms if re.match(r"blu\w*wave", d)}  # typos of the partner's domain
-    if src and src[0].get("_source") == "poolbrain import":
+    if args.no_partner or (src and src[0].get("_source") == "poolbrain import"):
         shared_domains = set()  # property managers / realtors (Pool Duck WC) are the billing contact
     if shared_domains:
         print(f"   partner e-mail domains (moved to Notes): {', '.join(sorted(shared_domains))}")
@@ -143,7 +166,7 @@ def main() -> int:
     for n, r in enumerate(src, start=2):
         phones = [x for x in dict.fromkeys(phone(r.get(k, "")) for k in
                                            ("MobilePhone1", "MobilePhone2", "HomePhone", "WorkPhone")) if x]
-        emails = [x for x in dict.fromkeys(r.get(f"Email{i}", "").lower() for i in range(1, 5)) if "@" in x]
+        emails = [x for x in dict.fromkeys(fix_mail(r.get(f"Email{i}", "")) for i in range(1, 5)) if "@" in x]
         loc = "Location" if r.get("LocationAddress") else "Billing"
         company = r.get("CompanyName", "") if r.get("DisplayAsCompany", "").lower() == "true" else ""
         first, last = r.get("FirstName", "").strip(), r.get("LastName", "").strip()
@@ -151,6 +174,8 @@ def main() -> int:
         if acct:
             first, last = (ACCOUNT_IN_NAME.sub("", x).strip(" -") for x in (first, last))
         # names: 3-letter caps too ("JOE", "TSE"); title() keeps them for addresses ("NE", "APT")
+        marks = "".join(dict.fromkeys(MARKER.findall(f"{first}{last}")))
+        first, last = (re.sub(r"\s+", " ", MARKER.sub("", x)).strip() for x in (first, last))
         first, last = (x.title() if x.isupper() and len(x) >= 3 else title(x) for x in (first, last))
         if not first and not last:
             first = title(r.get("FullName", ""))
@@ -173,6 +198,8 @@ def main() -> int:
         tags += [r.get("_source", "skimmer import")] + extra
         tags += [t.strip().lower() for t in r.get("TagList", "").split(",") if t.strip()]
         notes = [f"Skimmer account #{acct.group(1)}"] if acct else []
+        if marks:
+            notes.append(f"Skimmer name marker: {marks}")
         if r.get("LeadSource"):
             notes.append(f"Lead source: {r['LeadSource']}")
         if r.get("Rate") not in ("", "0", "0.0") and r.get("RateType", "None") != "None":
@@ -185,7 +212,7 @@ def main() -> int:
         row = {"First Name": first, "Last Name": last, "Company Name": company,
                "Phone": phones[0] if phones else "", "Additional Phones": ", ".join(phones[1:]),
                "Email": emails[0] if emails else "", "Additional Emails": ", ".join(emails[1:]),
-               "Address": title(r.get(f"{loc}Address", "")), "City": title(r.get(f"{loc}City", "")),
+               "Address": cap_words(title(r.get(f"{loc}Address", ""))), "City": cap_words(title(r.get(f"{loc}City", ""))),
                "State": r.get(f"{loc}State", "").upper(), "Postal Code": r.get(f"{loc}Zip", ""),
                "Tags": ", ".join(dict.fromkeys(tags)), "Notes": " | ".join(notes), "_line": n,
                "_status": status or "?"}
