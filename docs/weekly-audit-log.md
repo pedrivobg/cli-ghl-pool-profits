@@ -82,3 +82,18 @@
   Cleverblu, NorTex, Orange Tree, Southern, Stay Fresh, Pool Shack, YardSpring); regra no CLAUDE.md, limpeza no `cb_instant_quote.py`.
 - **Bloqueio**: conector n8n sem login desde 3/12 (rotina não marca visível no Basecamp nem grava ledger/check-ins) → Pedro.
 - **Check-in (rodízio)**: Corolla (Josh), Damon's Pool Care (Damon), Wrigley's Pool Co (Shane) — rascunhos no e-mail.
+
+## 10/12/2026 (qui)
+
+- **Contas**: dump `--all` (6379 chamadas, 690 s) + `pp_audit` + `pp_fleet_check`: ALTA igual à semana passada (contas internas/demo, Pool
+  Palooza sistema próprio, Pool Smart OC gatilhos antigos 86bd5n0h3). `pp_call_check`: Pool Profits só IVRs em draft de propósito; Pool Duck 0; BurchTech 0.
+- **Achado novo**: YardSpring — 36 fluxos em draft desde 5/12 23:35 UTC (`paused: workflow-scheduled-pause`, usuário de agência) com
+  cliente ativo → tarefa 1k5hqkffwz5, topo do e-mail (não religado sem OK).
+- **Leads 3–10/12**: 244 Pool Profits (30 sem card: Pool Palooza 23 orquestrador pausado, Poolheads 3 card apagado pelo time, Sunwave 4
+  trabalhados à mão) / 37 Pool Duck (0 sem card).
+- **SMS**: 30034 WP Pools 9 (DNS/A2P 86bd772rb), Precision 30006/21612 (1k5hqkff099), isolados.
+- **Semana entregue/testada**: Passion linha Meta + LP de Natal (envio real), Sparkling/Reign voicemail, West Coast brand reenviada,
+  migração V9 nas 5 contas (Clear Conceptz com merge das 2 pipelines). Páginas Passion/LWR 200; go.wppools.com sem DNS (conhecido).
+- **Pendentes conhecidos**: South OC (Won→Ads, link de review), ACORB (Won→Ads, Val), Smart Chem em montagem. Não feito: dump/audit completo de Pool Duck/BurchTech (só ligações + leads).
+- **Check-in (rodízio)**: Signature Pool Care (Nicholas), Blue Lagoon (Caila/Destiny), Reign (Stephen) — rascunhos no e-mail
+  "[Pool Profits] Auditoria semanal – 10/12" (thread 1a2623f9f126b857, que virou o e-mail único; o "Tudo que é seu" foi arquivado).

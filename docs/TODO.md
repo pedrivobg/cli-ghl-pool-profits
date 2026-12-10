@@ -19,9 +19,11 @@ vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido
 UM e-mail meu aberto, "[Pool Profits] Tudo que é seu – <data>" (itens numerados; ele responde "<n> …"). Item novo para ele =
 resposta NESSE thread (lista inteira atualizada, numeração nova), marcada como não lida — nunca um [Passo seu]/[Aprovar] novo.
 Ao mandar a versão nova, arquivar (unlabel INBOX+UNREAD) os e-mails meus para mim que ficaram na caixa. Respostas do Pedro: procurar
-também `subject:"Tudo que é seu" newer_than:3d`. Atual: thread 1a26137b0fe5dad9 (10/12).
+também `subject:"Tudo que é seu" newer_than:3d`. Atual: thread 1a2623f9f126b857 ("Auditoria semanal – 10/12", que absorveu o "Tudo que é seu – 10/12"; responder nela).
 
 ## Aberto hoje
+
+- **YardSpring** (auditoria 10/12, tarefa 1k5hqkffwz5): 36 fluxos em draft desde 5/12 23:35 UTC por pausa agendada do GHL (usuário de agência 6b149fbe509a2d41f154d8d5). Pedro responde "1 deixa" ou "1 religa" → religar = republicar só o que o modelo publica + `pp_call_check` + ZZ TEST. Check-ins (Signature, Blue Lagoon, Reign) esperando "4 sim".
 
 - **Demo marketing UTG na sub-conta Pool Profits — apagar até 17/12** (Pedro 9/12): tudo com prefixo "ZZ DEMO - UTG"
   (form + campo "What are you interested in?", 2 pipelines, 2 workflows em draft, template "ZZ DEMO - UTG Newsletter").
