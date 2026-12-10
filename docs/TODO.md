@@ -15,6 +15,12 @@ comentário entre outros, Daily Summary), threads Basecamp/e-mail time↔cliente
 Skool/Skimmer/newsletters, avisos do GHL, e os meus [Passo seu]/[Aprovar] que o Pedro já resolveu. Antes, conferir o fio ao
 vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido se é do Pedro). Detalhe: docs/inbox-watch-routine.md 6b.
 
+**Regra — um e-mail só para o Pedro (Pedro 10/12: "tem vários e-mails para mim mesmo, reúne em um só")**: na caixa do Pedro fica
+UM e-mail meu aberto, "[Pool Profits] Tudo que é seu – <data>" (itens numerados; ele responde "<n> …"). Item novo para ele =
+resposta NESSE thread (lista inteira atualizada, numeração nova), marcada como não lida — nunca um [Passo seu]/[Aprovar] novo.
+Ao mandar a versão nova, arquivar (unlabel INBOX+UNREAD) os e-mails meus para mim que ficaram na caixa. Respostas do Pedro: procurar
+também `subject:"Tudo que é seu" newer_than:3d`. Atual: thread 1a26137b0fe5dad9 (10/12).
+
 ## Aberto hoje
 
 - **Demo marketing UTG na sub-conta Pool Profits — apagar até 17/12** (Pedro 9/12): tudo com prefixo "ZZ DEMO - UTG"
