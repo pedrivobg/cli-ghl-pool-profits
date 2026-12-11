@@ -19,11 +19,11 @@ vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido
 UM e-mail meu aberto, "[Pool Profits] Tudo que é seu – <data>" (itens numerados; ele responde "<n> …"). Item novo para ele =
 resposta NESSE thread (lista inteira atualizada, numeração nova), marcada como não lida — nunca um [Passo seu]/[Aprovar] novo.
 Ao mandar a versão nova, arquivar (unlabel INBOX+UNREAD) os e-mails meus para mim que ficaram na caixa. Respostas do Pedro: procurar
-também `subject:"Tudo que é seu" newer_than:3d`. Atual: thread 1a2623f9f126b857 ("Auditoria semanal – 10/12", que absorveu o "Tudo que é seu – 10/12"; responder nela).
+também `subject:"Tudo que é seu" newer_than:3d`. Atual: thread 1a2623f9f126b857 ("Auditoria semanal – 10/12", que absorveu o "Tudo que é seu – 10/12"; responder nela). Versão de 11/12 00:10 UTC (revisão da noite): 1 Loom, 2 South OC horário, 3 YardSpring deixa/religa, 4 check-ins "4 sim".
 
 ## Aberto hoje
 
-- **YardSpring** (auditoria 10/12, tarefa 1k5hqkffwz5): 36 fluxos em draft desde 5/12 23:35 UTC por pausa agendada do GHL (usuário de agência 6b149fbe509a2d41f154d8d5). Pedro responde "1 deixa" ou "1 religa" → religar = republicar só o que o modelo publica + `pp_call_check` + ZZ TEST. Check-ins (Signature, Blue Lagoon, Reign) esperando "4 sim".
+- **YardSpring** (auditoria 10/12, tarefa 1k5hqkffwz5): 36 fluxos em draft desde 5/12 23:35 UTC por pausa agendada do GHL (usuário de agência 6b149fbe509a2d41f154d8d5). Pedro responde "3 deixa" ou "3 religa" (numeração de 11/12) → religar = republicar só o que o modelo publica + `pp_call_check` + ZZ TEST. Check-ins (Signature, Blue Lagoon, Reign) esperando "4 sim".
 
 - **Demo marketing UTG na sub-conta Pool Profits — apagar até 17/12** (Pedro 9/12): tudo com prefixo "ZZ DEMO - UTG"
   (form + campo "What are you interested in?", 2 pipelines, 2 workflows em draft, template "ZZ DEMO - UTG Newsletter").
@@ -35,7 +35,7 @@ também `subject:"Tudo que é seu" newer_than:3d`. Atual: thread 1a2623f9f126b85
 - 10/12 **Capital guia do CRM**: Frank cobrou o Zuriel 10/12 19:05 UTC (e-mail, link capital-f233818b) → aplicar as respostas quando chegarem (tabela "CRM Guide Answers", sem linha ainda).
 - 4/12 **Cleverblu guia do CRM**: postado ao Nomar 4/12 22:01 UTC (Basecamp 10577838229, visível; OK do Frank) → aplicar as respostas quando chegarem (tabela "CRM Guide Answers").
 - 3/12 **Precision – Mariel (VA Filipinas)**: SMS falham (21612) → `1k5hqkff099`; Frank pediu e-mail → enviado 7/12 (opções e-mail/app, recomendo os dois) → Frank mandou ao cliente 7/12 19:28 UTC, esperando a resposta dele; depois GET+backup, 4 fluxos, teste ZZ.
-- 4/12 Frank: lista única reenviada (DM 2kyd9h1f-1154, itens 1-8, inclui ticket "Replace All Client Sites" `1k5hqkfej0j`: outros sites?). Prazos das tarefas dele → 8-11/12.
+- 10/12 noite: lista única nova ao Frank (DM 2kyd9h1f-1154: Stay Fresh 1/2/3, BluVantage Paul+Vanessa, George, Precision/Mariel, Pool Smart OC/ABC ativos?, sites) e lembrete à Val (KPI do Todd, números Townsquare). 4/12 Frank: lista única reenviada (DM 2kyd9h1f-1154, itens 1-8, inclui ticket "Replace All Client Sites" `1k5hqkfej0j`: outros sites?). Prazos das tarefas dele → 8-11/12.
 - 7/12 Frank: ticket `1k5hqkfej0j` sites → varredura feita (`pp_site_forms_scan.js`, `reports/sites/`): 16 já no form do CRM, 5 com form velho junto, 19 WordPress/WPForms + 11 outros sem form do CRM, 4 sem form, Pooly fora do ar. Lista na DM do Frank; esperando por onde começar (sugeri os 19 WordPress com o Atif).
 - 4/12 **Townsquare/agências ligando para clientes** (Val, DM 2kyd9h1f-1134): (301) 329-4335 já marcado spam/DND na Sparkling + NorTex e card Sparkling Lost (4/12 13:32). Respondi o que dá: números que chegarem → spam nas contas onde aparecem; aviso preventivo a todos os clientes (ofereci rascunho para Val/Frank). Esperando a Val: números da Corolla/outros ou OK para o rascunho.
 - 1/12 **Corolla + Clear Pool Google Ads** (Val, `86bcp75bk` / `86bc6vvha`): tudo no ar e provado (Clear Pool: envios do Pedro com foto 4/12 conferidos, apagados, Val avisada). Falta só: lead form = 1º lead real.
@@ -196,7 +196,7 @@ também `subject:"Tudo que é seu" newer_than:3d`. Atual: thread 1a2623f9f126b85
 - Derek (Clear Pool): publicar Review Request?, chave do Pool Brain. Erik (Ekahi) e Jeremy (SwimReady): ajustes por código.
 
 ## Em breve (combinado)
-- Loom do CRM para clientes (Val 7/12; tarefas 1k5hqkffcqz minha + 1k5hqkffam8 da Val "LOOM for GHL", prazo 11/12): roteiro pronto 8/12 (`docs/loom-crm-script.md`, resumo comentado na tarefa da Val). Falta: conta demo com leads de teste em todas as etapas no turno de 10/12 → [Passo seu] ao Pedro gravar (voz dele) → link à Val na 1k5hqkffam8.
+- Loom do CRM para clientes (Val 7/12; tarefas 1k5hqkffcqz minha + 1k5hqkffam8 da Val "LOOM for GHL", prazo 11/12): roteiro `docs/loom-crm-script.md`; conta demo pronta 10/12 na Test Snapshot (11 leads ZZ demo, 1 por etapa, telefones 555 fictícios; `scripts/loom_demo.py`). Falta: Pedro grava (item 1 do e-mail único) → link à Val na 1k5hqkffam8 → `python3 scripts/loom_demo.py cleanup`.
 - **Ligações e SMS de todo cliente** (Ed 13/11, `86bd349d8`): depois do teste, `pp_sms_alert.py apply --all` (+ `pp_tags_missing`); dono das contas sem usuário com telefone (Stay Fresh, Blue Lagoon, Ponchos…) → Frank; linhas com IVR em draft (Dream Pools, Ponchos, Precision) → proposta ao Pedro antes de mudar encaminhamento. Linhas que só tocam no app (Aqua Clear, Clean Co, GID, Pool Palooza, Pool Keepers, Wrigley's) ficam assim (Pedro 17/11: decisão dos clientes).
 - **Monitor de leads + dashboard interno** (Val 06/11, Ed 13/11, `86bd349dt` → `86bd0jxy6`): feito como o dashboard do
   time (`docs/team-dashboard.md`), roda todo dia no passo 9 da rodada diária; resumo de Google Ads seg/qui no comentário.
