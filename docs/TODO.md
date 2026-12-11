@@ -15,11 +15,15 @@ comentário entre outros, Daily Summary), threads Basecamp/e-mail time↔cliente
 Skool/Skimmer/newsletters, avisos do GHL, e os meus [Passo seu]/[Aprovar] que o Pedro já resolveu. Antes, conferir o fio ao
 vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido se é do Pedro). Detalhe: docs/inbox-watch-routine.md 6b.
 
-**Regra — um e-mail só para o Pedro (Pedro 10/12: "tem vários e-mails para mim mesmo, reúne em um só")**: na caixa do Pedro fica
-UM e-mail meu aberto, "[Pool Profits] Tudo que é seu – <data>" (itens numerados; ele responde "<n> …"). Item novo para ele =
-resposta NESSE thread (lista inteira atualizada, numeração nova), marcada como não lida — nunca um [Passo seu]/[Aprovar] novo.
-Ao mandar a versão nova, arquivar (unlabel INBOX+UNREAD) os e-mails meus para mim que ficaram na caixa. Respostas do Pedro: procurar
-também `subject:"Tudo que é seu" newer_than:3d`. Atual: thread 1a2623f9f126b857 ("Auditoria semanal – 10/12", que absorveu o "Tudo que é seu – 10/12"; responder nela). Versão da limpeza 11/12 ~16h UTC: 1 Loom (gravar), 2 YardSpring (esperando o time), 3 South OC (call hoje 10:30 PT/15:30 BRT). Token do ClickUp ok de novo (sweep 11/12).
+**Regra — um e-mail por assunto (Pedro 11/12, substitui a regra "um e-mail só" de 10/12)**: "para de ficar usando a thread de
+auditoria semanal para tudo; faz igual antes: precisou de alguma coisa, cria um e-mail novo". Cada coisa que precisa do Pedro =
+e-mail NOVO com assunto próprio ("[Passo seu] <cliente> – <o quê>" / "[Aprovar] <cliente> – <o quê>"). Andamento do MESMO assunto
+= resposta no thread daquele assunto (marcada não lida). **Nunca** responder no thread da auditoria semanal com assunto que não
+é da auditoria: o e-mail "[Pool Profits] Auditoria semanal – <data>" é só o relatório da auditoria (e as respostas do Pedro a
+ele). Não juntar vários assuntos numa lista corrida; também não repetir o mesmo pedido em e-mails novos (checar antes se o assunto
+já tem thread aberto: `subject:"<cliente>" newer_than:7d`). O resumo da revisão da noite (inbox-watch-routine, passo 5) segue
+como e-mail próprio do dia, sem absorver os outros. Respostas do Pedro: buscar em todos os [Passo seu]/[Aprovar]/[Pool Profits]
+dos últimos 3 dias. Thread antigo da auditoria 10/12 (1a2623f9f126b857): só leitura das respostas dele; nada novo lá.
 
 ## Aberto hoje
 

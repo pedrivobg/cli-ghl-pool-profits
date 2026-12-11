@@ -3,6 +3,8 @@
 Roda sozinha, nesta sessão do Claude (tarefa agendada). Resultado: e-mail para pedro@poolprofits.com com o que fazer na
 sexta, tarefas no ClickUp (lista "Pedro – GHL & Automations", `901422915733`) para cada problema, registro em
 `docs/execucao-*.md`, `docs/TODO.md` atualizado, commit + push.
+O e-mail da auditoria é só da auditoria (Pedro 11/12): depois de mandado, nada de outro assunto vira resposta nele —
+cada assunto novo que precisa do Pedro = e-mail novo próprio (regra no topo do `docs/TODO.md`).
 
 ## Regras (iguais às do dia a dia)
 

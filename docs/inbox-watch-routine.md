@@ -101,7 +101,7 @@ O n8n manda esse item uma vez por noite para a mesma rotina "GHL Tasks" (sem rot
    Pedro → fica aberta com prazo realista e vai no e-mail. Nada vencido sem dono; duplicada → fechar a mais nova com link.
 3. Reação só de vez em quando (ver 5b), nunca em todas.
 4. `docs/TODO.md` só com o aberto; log em `docs/execucao-*.md`; commit/push.
-5. UM e-mail "[Passo seu] O que é seu – <data> (revisão da noite)": (a) passos do Pedro, numerados; (b) decisões dele;
+5. UM e-mail NOVO "[Passo seu] O que é seu – <data> (revisão da noite)" (nunca no thread da auditoria semanal; cada assunto que pede o Pedro também tem o seu próprio e-mail — regra no topo do docs/TODO.md, Pedro 11/12): (a) passos do Pedro, numerados; (b) decisões dele;
    (c) o que foi fechado/adiantado, uma linha cada. Marcar como lidos os [Passo seu] anteriores que ele substitui.
 6. **Antes de pôr QUALQUER item no (a) ou (b) — checagem de memória** (Pedro 18/11: a revisão de 17/11 pediu o número da
    Bonneville, que existia desde 16/11, o SMS da Sparkling, já feito, e o "[Aprovar] Justin", enviado 3 h antes):
