@@ -97,3 +97,5 @@
 - **Pendentes conhecidos**: South OC (Won→Ads, link de review), ACORB (Won→Ads, Val), Smart Chem em montagem. Não feito: dump/audit completo de Pool Duck/BurchTech (só ligações + leads).
 - **Check-in (rodízio)**: Signature Pool Care (Nicholas), Blue Lagoon (Caila/Destiny), Reign (Stephen) — rascunhos no e-mail
   "[Pool Profits] Auditoria semanal – 10/12" (thread 1a2623f9f126b857, que virou o e-mail único; o "Tudo que é seu" foi arquivado).
+- **11/12 14:00 UTC (aprovado pelo Pedro)**: check-ins postados e visíveis ao cliente — Blue Lagoon (Basecamp 10598566429) e Reign
+  (10598566495). Signature segurado (projeto PAUSED) até o Pedro confirmar.
