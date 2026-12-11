@@ -27,7 +27,7 @@ dos últimos 3 dias. Thread antigo da auditoria 10/12 (1a2623f9f126b857): só le
 
 ## Aberto hoje
 
-- 11/12 **Blue Lagoon**: Caila pediu as ligações no número dela → 5 linhas agora encaminham para +14806190953 (antes 4 iam para a Destiny +16024007289; backup `backup/blue-lagoon-pool-management/twilio-account-20261211.json`). Resposta à Caila (Basecamp 10598566429, cliente vê) em rascunho com o Pedro → postar quando ele aprovar.
+- 11/12 **Blue Lagoon**: Caila pediu as ligações no número dela → 5 linhas agora encaminham para +14806190953 (antes 4 iam para a Destiny +16024007289; backup `backup/blue-lagoon-pool-management/twilio-account-20261211.json`). Caila avisada 11/12 18:14 UTC (comentário 10599661023, aprovado pelo Pedro). Item fechado quando a 1ª ligação real tocar nela.
 - 11/12 **Wrigley's LP Leak Detection** (Val, `86bc6vqr6`): form "Leak Detection LP" `iSEQ557n9gNVsyyBuqYy` no gatilho do "Adwords Form Fill To Pipeline" + workflow "Leak Detection LP - Service" (Service Needed + tag `leak detection`; `scripts/wr_leak_lp.py`). Comentado na tarefa. Falta: Atif embutir na página → conferir a 1ª submissão real (card, avisos ao Shane, serviço, gclid); Val decide se e-mail fica obrigatório.
 - 11/12 **South OC**: Pedro não pôde às 10:30 PT; Frank avisado (DM), ofereci walkthrough do CRM com o Steve início da semana 9/10 CT.
 
