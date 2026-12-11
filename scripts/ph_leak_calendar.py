@@ -25,7 +25,7 @@ import time
 
 from _common import ROOT, load_dotenv
 
-from cli_anything.gohighlevel.utils.agency import SERVICES, Agency
+from cli_anything.gohighlevel.utils.agency import SERVICES, Agency, GHLError
 
 LOC, CAL = "PeUynYCMm8e6PJMy785O", "txO3WUqGPfheh6dvB3mi"
 TEMPLATE = "6ae90bce606e5ecb91cdd669"  # Leak Detection Email Scheduled OG (Felipe's copy)
@@ -123,6 +123,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["plan", "test", "apply"])
     ap.add_argument("--email", default="pedro+zztest@poolprofits.com")
+    ap.add_argument("--phone", default="+19365550199", help="test: phone that gets the SMS (default fictional)")
     ap.add_argument("--keep", action="store_true", help="test: do not delete the test calendar/contact")
     args = ap.parse_args()
     load_dotenv()
@@ -167,7 +168,7 @@ def test(a: Agency, ns, from_addr, args) -> int:
                 body.pop(k, None)
     cal = (res.get("calendar") or res)["id"]
     print(f"  calendário ZZ TEST {cal}")
-    contact = None
+    contact = existing = None
     try:
         for n in notifs(a, cal):  # whatever the API created by default → off
             a.call("PUT", SERVICES, f"/calendars/{cal}/notifications/{n['_id']}", body={"isActive": False})
@@ -180,9 +181,14 @@ def test(a: Agency, ns, from_addr, args) -> int:
         time.sleep(3)
         errs = check(notifs(a, cal))
         print(f"  notificações: {'✓' if not errs else errs}")
-        c = a.call("POST", SERVICES, "/contacts/", body={"locationId": LOC, "firstName": "Pedro", "lastName": "ZZ TEST",
-                                                        "email": args.email, "phone": "+19365550199"})
-        contact = (c.get("contact") or c)["id"]
+        try:
+            c = a.call("POST", SERVICES, "/contacts/", body={"locationId": LOC, "firstName": "Pedro", "lastName": "ZZ TEST",
+                                                            "email": args.email, "phone": args.phone})
+            contact = (c.get("contact") or c)["id"]
+        except GHLError as e:  # telefone já é de um contato da conta: usa ele e não apaga no fim
+            contact = json.loads(e.body)["meta"]["contactId"]
+            existing = contact
+            print(f"  contato já existia ({contact}): uso ele e não apago")
         start = dt.datetime.now(dt.timezone.utc).replace(second=0, microsecond=0) + dt.timedelta(days=1, minutes=4)
         ap = a.call("POST", SERVICES, "/calendars/events/appointments", body={
             "calendarId": cal, "locationId": LOC, "contactId": contact, "startTime": start.isoformat(),
@@ -213,7 +219,7 @@ def test(a: Agency, ns, from_addr, args) -> int:
                     print(f"   [{m.get('messageType')}] {m.get('status')} {m.get('dateAdded')} | "
                           f"{(m.get('body') or (m.get('meta') or {}).get('email', {}).get('subject') or '')[:160]!r}")
         if not args.keep:
-            if contact:
+            if contact and contact != existing:
                 a.call("DELETE", SERVICES, f"/contacts/{contact}")
             a.call("DELETE", SERVICES, f"/calendars/{cal}")
             print("  ZZ TEST apagados (calendário, contato e agendamento)")
