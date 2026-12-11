@@ -45,7 +45,8 @@ sexta, tarefas no ClickUp (lista "Pedro – GHL & Automations", `901422915733`) 
    aviso certos.
 5. **Outras agências**: Pool Duck (LWR, Wesley Chapel — inclusive o token colado no `pixel_id` de 2 workflows) e
    BurchTech, só leitura + `pp_audit` quando o token existir.
-6. **Proatividade**: escolher 2–3 clientes (rodízio; registrar quais em `docs/weekly-audit-log.md`) e escrever o
+6. **Proatividade**: escolher 2–3 clientes ATIVOS (rodízio; nunca conta de `config/inactive_accounts.json` nem projeto Basecamp
+   PAUSED — Signature fora do rodízio, Pedro 11/12; registrar quais em `docs/weekly-audit-log.md`) e escrever o
    check-in "como está funcionando X? algo para ajustar?" — vai como rascunho no e-mail (cliente = aprovação).
 7. **Saída**:
    - Problema que eu consigo corrigir sem mudar lógica (correção básica) → corrijo, testo, apago o teste, registro.

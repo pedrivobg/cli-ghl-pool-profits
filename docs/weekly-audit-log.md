@@ -98,4 +98,4 @@
 - **Check-in (rodízio)**: Signature Pool Care (Nicholas), Blue Lagoon (Caila/Destiny), Reign (Stephen) — rascunhos no e-mail
   "[Pool Profits] Auditoria semanal – 10/12" (thread 1a2623f9f126b857, que virou o e-mail único; o "Tudo que é seu" foi arquivado).
 - **11/12 14:00 UTC (aprovado pelo Pedro)**: check-ins postados e visíveis ao cliente — Blue Lagoon (Basecamp 10598566429) e Reign
-  (10598566495). Signature segurado (projeto PAUSED) até o Pedro confirmar.
+  (10598566495). Signature NÃO postado e tirado do rodízio (Pedro 11/12: cliente pausado/inativo).
