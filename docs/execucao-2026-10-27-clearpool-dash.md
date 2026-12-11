@@ -1965,3 +1965,4 @@ Bonneville. Backups em `backup/west-coast-pool-care/` e `backup/capital-lawn-poo
   Mariel, BluVantage auto-move, Smart Chem GBP/site, Pool Smart OC ativo?, Streamline real?, Puddle Jumper número/Ed).
   Varredura ZZ/pedro@ em todas as contas: 0 testes sobrando. Pool Palooza filtro "contato novo": agente testando na Test
   Snapshot (sem apply).
+- 11/12 ~16h UTC: Puddle Jumper (1a265ca3ed3ead2f) Frank cobrou o Ed pela 3ª vez sobre o (480) 470-4715 → esperando o Ed, sem resposta minha; estoque 480/602/623 rechecado: 0 (conta sem número); thread lido, ledger done, Basecamp 0 não lidas.
