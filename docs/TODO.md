@@ -19,7 +19,7 @@ vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido
 UM e-mail meu aberto, "[Pool Profits] Tudo que é seu – <data>" (itens numerados; ele responde "<n> …"). Item novo para ele =
 resposta NESSE thread (lista inteira atualizada, numeração nova), marcada como não lida — nunca um [Passo seu]/[Aprovar] novo.
 Ao mandar a versão nova, arquivar (unlabel INBOX+UNREAD) os e-mails meus para mim que ficaram na caixa. Respostas do Pedro: procurar
-também `subject:"Tudo que é seu" newer_than:3d`. Atual: thread 1a2623f9f126b857 ("Auditoria semanal – 10/12", que absorveu o "Tudo que é seu – 10/12"; responder nela). Versão de 11/12 00:10 UTC (revisão da noite): 1 Loom, 2 South OC horário, 3 YardSpring deixa/religa, 4 check-ins "4 sim".
+também `subject:"Tudo que é seu" newer_than:3d`. Atual: thread 1a2623f9f126b857 ("Auditoria semanal – 10/12", que absorveu o "Tudo que é seu – 10/12"; responder nela). Versão de 11/12 13h UTC: 1 YardSpring, 2 South OC, 3 Loom, 4 Signature, 5 Skimmer PK, 6 token ClickUp expirado.
 
 ## Aberto hoje
 
