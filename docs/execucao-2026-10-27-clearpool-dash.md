@@ -1954,3 +1954,14 @@ Bonneville. Backups em `backup/west-coast-pool-care/` e `backup/capital-lawn-poo
 - 11/12 ~14h UTC check-in proativo: ninguém qualifica (Frank/Val com troca 10/12; Ed com troca no Basecamp South OC 10/12). Nada enviado; ledger done.
 - 11/12 ~14h50 UTC (1 item): Todd (Pool Palooza, Basecamp visível) contestou o KPI (3 opps no filtro dele) e pediu pausar o Google Ads até jan/fev. Prints baixados: tela em "Open opportunities" (esconde won/lost) + ligação leva tag "adwords". Sensível → [Aprovar] ao Pedro (1a265927e428d92a), nada postado nem avisado ao time. Ledger needs_pedro.
 - Inbox 11/12 ~15:40 UTC (3 itens): **Wrigley's adwords 30 dias** (Val, antes da reunião): 11 contatos `adwords` (6 leads reais), 9 gravações baixadas (`/conversations/messages/{id}/locations/{loc}/recording`, wav; a transcrição do GHL dá 400) e transcritas com whisper; nenhum ganho confirmado fora do Won (o Shane responde do celular, não fica no CRM). Para perguntar: San Ramon leak (Scheduled), Cassaro, Krishnadass, Michelle Tagle, Clyde; 1 ligação = vendedor de agência de rádio (Townsquare?) pela linha do Ads. GBP: sem won em 30 dias. Resposta na DM. **Pool Palooza "aprovado"**: NÃO postado, a Val já tinha respondido o Todd (3 won, pausa até o fim de dez.) → explicado ao Pedro. Kickoff South OC (Frank) lido. Basecamp 2 lidas. Ledger 3 linhas.
+- 11/12 ~16:30 UTC **limpeza** (Pedro "limpeza" + "o sistema está funcionando? adianta as tarefas, follow-up em quem deve"):
+  sistema conferido (n8n: vigia de inbox a cada 15 min, vigia Basecamp, webhooks, todas as execuções success; itens de hoje
+  respondidos e fechados em 1-10 min no ledger). Basecamp 2 não lidas (Todd/Val pausa do Ads) → lidas; [Aprovar] do Todd
+  arquivado (Val já respondeu). Ledger: 153 itens needs_pedro/waiting_pedro de 3/11-11/12 fechados (linhas `limpeza` done).
+  Tarefas: ~200 "complete" das listas de onboarding são status done (sem ação); 19 abertas revisadas. Testes ao vivo
+  (86bd1b3b5) enxugados: Clear Pool LPs, NorTex Starwood, Poolheads LPs e Stay Fresh form provados (envio do Pedro 4/12 +
+  leads reais com card). A2P (86bd772rb): West Coast e Cleverblu VERIFIED; resta WP Pools (go.wppools.com NXDOMAIN) e East
+  Orlando (sem site). Auditoria 86bd5n0h3 → só Pool Smart OC. Follow-up único ao Frank (DM msg 80140073961870: WP DNS,
+  Mariel, BluVantage auto-move, Smart Chem GBP/site, Pool Smart OC ativo?, Streamline real?, Puddle Jumper número/Ed).
+  Varredura ZZ/pedro@ em todas as contas: 0 testes sobrando. Pool Palooza filtro "contato novo": agente testando na Test
+  Snapshot (sem apply).
