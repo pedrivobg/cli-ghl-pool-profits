@@ -33,6 +33,8 @@ dos últimos 3 dias. Thread antigo da auditoria 10/12 (1a2623f9f126b857): só le
 
 - 11/12 **Wrigley's relatório 90 dias do Frank**: respondi na DM (80140074073637). Meu: conferir se a linha do Ads (925) 489-0658 recebe o SMS "thanks for calling" (relatório diz que só a GBP recebe) e corrigir; propor lost reason obrigatório no Lost; se o Frank quiser, transcrever as ~45 ligações Unverified/Potential.
 
+- 11/12 21:00 UTC **Blue Lagoon (Caila, Basecamp 10598566429, cliente vê)**: chamada chegou no número dela (ok); pede SMS automático de "fechado na semana do Natal + e-mail p/ emergência" → deixado NÃO LIDO para a próxima rodada (rascunho [Aprovar] ao Pedro: datas exatas + e-mail de emergência).
+
 - 11/12 **Tech talk (Ed/Vikkar, Group DM 2kyd9h1f-1834)**: Pedro faltou; Vikkar disse que o Ed manda a gravação da tela → quando chegar (ClickUp/e-mail): baixar (`scripts/cu_file.py`), assistir/transcrever e fazer o que for meu.
 
 - **YardSpring** (auditoria 10/12, tarefa 1k5hqkffwz5): 36 fluxos em draft desde 5/12 23:35 UTC por pausa agendada do GHL (usuário de agência 6b149fbe509a2d41f154d8d5). Pedro responde "3 deixa" ou "3 religa" (numeração de 11/12) → religar = republicar só o que o modelo publica + `pp_call_check` + ZZ TEST. Check-ins (Signature, Blue Lagoon, Reign) esperando "4 sim".
