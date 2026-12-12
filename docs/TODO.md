@@ -32,11 +32,12 @@ dos últimos 3 dias. Thread antigo da auditoria 10/12 (1a2623f9f126b857): só le
 
 - 11/12 **Wrigley's relatório 90 dias do Frank**: respondi na DM (80140074073637). Meu: conferir se a linha do Ads (925) 489-0658 recebe o SMS "thanks for calling" (relatório diz que só a GBP recebe) e corrigir; propor lost reason obrigatório no Lost; se o Frank quiser, transcrever as ~45 ligações Unverified/Potential.
 
-- 11/12 **Blue Lagoon — Natal (Caila, Basecamp 10598566429, cliente vê)**: SMS automático de "fechado na semana do Natal + e-mail p/ emergência". [Aprovar] ao Pedro 11/12 ~22h UTC com rascunho (pede datas + e-mail). Aprovado → comentar no post; com as datas: workflow "Holiday Closed - Christmas" (SMS recebido + ligação perdida, if/else day_month/month, re-entry off, fuso US/Arizona) + desvio no "Missed Incoming Call To Pipeline" nesses dias; teste ZZ TEST; desligar depois do recesso.
+- 11/12 **Blue Lagoon — Natal (Caila, Basecamp 10598566429, cliente vê)**: rascunho aprovado postado 12/12 00:01 UTC (comentário 10600645975) pedindo datas + e-mail de emergência. Quando a Caila responder: workflow "Holiday Closed - Christmas" (SMS recebido + ligação perdida, if/else day_month/month, re-entry off, fuso US/Arizona) + desvio no "Missed Incoming Call To Pipeline" nesses dias; teste ZZ TEST; desligar depois do recesso.
 
 - 11/12 **Tech talk (Ed/Vikkar, Group DM 2kyd9h1f-1834)**: Pedro faltou; Vikkar disse que o Ed manda a gravação da tela → quando chegar (ClickUp/e-mail): baixar (`scripts/cu_file.py`), assistir/transcrever e fazer o que for meu.
 
-- **YardSpring** (auditoria 10/12, tarefa 1k5hqkffwz5): 36 fluxos em draft desde 5/12 23:35 UTC por pausa agendada do GHL (usuário de agência 6b149fbe509a2d41f154d8d5). Pedro responde "3 deixa" ou "3 religa" (numeração de 11/12) → religar = republicar só o que o modelo publica + `pp_call_check` + ZZ TEST. Check-ins (Signature, Blue Lagoon, Reign) esperando "4 sim".
+- **YardSpring** (auditoria 10/12, tarefa 1k5hqkffwz5, prazo 14/12): 36 fluxos em draft desde 5/12 23:35 UTC por pausa agendada do GHL. Perguntado no canal Team (msg 80140073878447) 11/12; sem resposta até 12/12 00h UTC → segunda 14/12 cobrar o time; religar = republicar só o que o modelo publica + `pp_call_check` + ZZ TEST. Check-in Signature segurado (projeto PAUSED) até o Pedro dizer "Signature".
+- **Loom do CRM** (1k5hqkffcqz, prazo 14/12): gravação do Pedro não aconteceu 11/12; Val avisada (link segunda). Com o link: postar em 1k5hqkffam8 e apagar os leads de demo da ABC.
 
 - **Demo marketing UTG na sub-conta Pool Profits — apagar até 17/12** (Pedro 9/12): tudo com prefixo "ZZ DEMO - UTG"
   (form + campo "What are you interested in?", 2 pipelines, 2 workflows em draft, template "ZZ DEMO - UTG Newsletter").
