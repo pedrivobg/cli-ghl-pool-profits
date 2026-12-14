@@ -14,7 +14,7 @@ realmente precisa dele (depois de tentar de verdade, várias vezes, por outros c
 5. **docs/TODO.md**: tirar tudo que está feito (conferido ao vivo), juntar duplicados, atualizar o passo que sobra, datas.
 6. **Backups / testes**: contatos/cards/workflows "ZZ TEST" e contatos de teste (ex.: pedro@poolprofits.com sem tag) nas
    contas → apagar com backup. `backup/` e `reports/` ficam (dados de cliente, gitignored).
-7. **Recap** ao Pedro (em português, curto): o que fiz, o que ficou com outras pessoas, e por último a lista numerada do que
+7. **Recap** ao Pedro — **num e-mail só** (Pedro 14/12: "reúne em um email só"): um e-mail novo "[Passo seu] Limpeza <data> – tudo que é seu num e-mail só" com o que fiz, o que está com outros e a lista numerada do que é dele; os [Passo seu] do dia que entraram na lista são marcados lidos; ele responde "N feito" no mesmo thread. Mais um resumo curto no chat. Recap original: (em português, curto): o que fiz, o que ficou com outras pessoas, e por último a lista numerada do que
    é só dele (com a prova de que tentei antes).
 8. Log + commit + push.
 
