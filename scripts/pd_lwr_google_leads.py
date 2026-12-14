@@ -51,7 +51,7 @@ FLOWS = [
      "tags": ["new lead", "google adwords", "google ads - sms", "lakewood ranch"], "recent": "google ads sms 24h",
      "title": "New Lead from Google Ads TEXT for Pool Duck Lakewood Ranch",
      "body": "\n\nName: {{contact.name}}\nPhone: {{contact.phone}}\nMessage: {{message.body}}\n\nReply to them from the "
-             "Google Ads line (941) 541-5942 in the GHL app."},
+             "Google Ads line (941) 541-5942 in the Pool Profits app."},
 ]
 
 
