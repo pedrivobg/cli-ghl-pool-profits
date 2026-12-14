@@ -1987,3 +1987,4 @@ Bonneville. Backups em `backup/west-coast-pool-care/` e `backup/capital-lawn-poo
 - Ledger: Blue Lagoon Caila → done; Natal → waiting_other (Caila). ClickUp: YardSpring cobrado no thread do Team (80140074294754, prazo 16/12); Smart Chem/Puddle Jumpers sem GBP (ao vivo) → comentários + prazo 21/12; Loom → 16/12.
 - ZZ: 3 contatos zz e2e da Test Snapshot apagados (backup/test-snapshot); clientes limpos (Pool Shack "zz teste pedro" fica até a Mapping Reference).
 - E-mail único ao Pedro "[Passo seu] Limpeza 14/12" (1a274e63275704c9): 1 token ClickUp, 2 Firefly Passion, 3 Loom, 4 START Stay Fresh (opcional). Threads antigos do token e do Firefly marcados lidos.
+- 14/12 14:20 UTC [pedro_reply] Token do ClickUp renovado pelo Pedro ("feito"): `cu_mark_read.py --sweep` exit 0 (4 limpos, 1 LEFT view 2kyd9h1f-4834 "Client List sent via email"); confirmado na thread 1a25ab5ca842d4f0 (resposta não lida), ledger done, item tirado do TODO.
