@@ -1981,3 +1981,9 @@ Bonneville. Backups em `backup/west-coast-pool-care/` e `backup/capital-lawn-poo
 - 14/12 Relatorio de Won de segunda (30/11-14/12) enviado na DM da Val (msg 80140074276021): 13 contas PP + 2 Pool Duck com Won; 1os wins Wrigley's/Ekahi/Southern; BluVantage 0/32 e Precision 0/47 (caíram).
 - 14/12 ~14h UTC check-in proativo: ninguém qualifica (Frank/Val com troca hoje 14/12; Ed com troca por e-mail 11/12 = 1 dia útil). Nada enviado; ledger done.
 - 14/12 ~14:05 UTC: Val no thread do daily check (86bd0jxy6: 'Pool Duck só LWR e Wesley Chapel') → respondi que a conta citada é a de vendas de franquia (funil do Jonathan) e perguntei se tiro do check. Gmail 2 lidos (Skool, ClickUp), Basecamp NorTex lido (Aqua Clear fica com o Frank). Sweep ClickUp segue 401 (token, já pedido ao Pedro).
+
+### 14/12 – limpeza (Pedro: "limpeza" + "reune em um email só")
+- Gmail zerado (revisão 11/12 e [Aprovar] Natal Blue Lagoon lidos); Basecamp: só "Status" do Alex/Aqua Clear (Frank já avisado) → lido.
+- Ledger: Blue Lagoon Caila → done; Natal → waiting_other (Caila). ClickUp: YardSpring cobrado no thread do Team (80140074294754, prazo 16/12); Smart Chem/Puddle Jumpers sem GBP (ao vivo) → comentários + prazo 21/12; Loom → 16/12.
+- ZZ: 3 contatos zz e2e da Test Snapshot apagados (backup/test-snapshot); clientes limpos (Pool Shack "zz teste pedro" fica até a Mapping Reference).
+- E-mail único ao Pedro "[Passo seu] Limpeza 14/12" (1a274e63275704c9): 1 token ClickUp, 2 Firefly Passion, 3 Loom, 4 START Stay Fresh (opcional). Threads antigos do token e do Firefly marcados lidos.
