@@ -1979,3 +1979,4 @@ Bonneville. Backups em `backup/west-coast-pool-care/` e `backup/capital-lawn-poo
 - 14/12: cu_mark_read --sweep 401 (token ClickUp expirou) → resposta no thread "[Passo seu] ClickUp: renovar o token" (não lida).
 - 14/12 12:16 UTC: item pedro_reply 1a2747474592298e era o meu lembrete do token do ClickUp (não o 'feito' do Pedro); sweep ainda 401 → esperando o Pedro (TODO, ledger needs_pedro).
 - 14/12 Relatorio de Won de segunda (30/11-14/12) enviado na DM da Val (msg 80140074276021): 13 contas PP + 2 Pool Duck com Won; 1os wins Wrigley's/Ekahi/Southern; BluVantage 0/32 e Precision 0/47 (caíram).
+- 14/12 ~14h UTC check-in proativo: ninguém qualifica (Frank/Val com troca hoje 14/12; Ed com troca por e-mail 11/12 = 1 dia útil). Nada enviado; ledger done.
