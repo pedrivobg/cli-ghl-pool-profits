@@ -1978,3 +1978,4 @@ Bonneville. Backups em `backup/west-coast-pool-care/` e `backup/capital-lawn-poo
 - 14/12: dashboard do time publicado; comentário 86bd0jxy6 (win Ekahi, Google Ads de segunda, Pool Duck franquia sem número → SMS do intro call falhando + lembrete depois do call, no TODO).
 - 14/12: cu_mark_read --sweep 401 (token ClickUp expirou) → resposta no thread "[Passo seu] ClickUp: renovar o token" (não lida).
 - 14/12 12:16 UTC: item pedro_reply 1a2747474592298e era o meu lembrete do token do ClickUp (não o 'feito' do Pedro); sweep ainda 401 → esperando o Pedro (TODO, ledger needs_pedro).
+- 14/12 Relatorio de Won de segunda (30/11-14/12) enviado na DM da Val (msg 80140074276021): 13 contas PP + 2 Pool Duck com Won; 1os wins Wrigley's/Ekahi/Southern; BluVantage 0/32 e Precision 0/47 (caíram).
