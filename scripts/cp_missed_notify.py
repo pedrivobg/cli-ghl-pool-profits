@@ -41,10 +41,10 @@ BDIR = ROOT / "backup" / "clear-pool-solutions-tucson"
 def notices(line: str, customer: bool, test_to: str | None) -> list[dict]:
     who = " (CURRENT CUSTOMER)" if customer else ""
     text = (f"📞 MISSED CALL{who}\n\n{{{{contact.name}}}}\n{{{{contact.phone}}}}\n{line}\n\n"
-            "If they left a voicemail, it's in Conversations in the GHL app.")
+            "If they left a voicemail, it's in Conversations in the Pool Profits app.")
     html = (P.format(f"<b>Missed call{who.title()}</b> on the {line}.") +
             P.format("<b>Name:</b> {{contact.name}}<br><b>Phone:</b> {{contact.phone}}") +
-            P.format("If they left a voicemail, you can listen to it in Conversations in the GHL app."))
+            P.format("If they left a voicemail, you can listen to it in Conversations in the Pool Profits app."))
     email = {"id": str(uuid.uuid4()), "name": "Email Derek: missed call", "type": "internal_notification",
              "attributes": {"type": "email", "email": {"userType": "custom_email", "to": test_to or DEREK_EMAIL,
                                                        "subject": f"📞 Missed call{who.title()}: {{{{contact.name}}}} {{{{contact.phone}}}}",
