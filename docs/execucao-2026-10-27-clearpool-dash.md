@@ -1997,3 +1997,4 @@ Bonneville. Backups em `backup/west-coast-pool-care/` e `backup/capital-lawn-poo
 - 14/12 "GHL app" → "Pool Profits app" aplicado (Pedro liberou): Clear Pool 3 fluxos, South OC, Pool Duck LWR/Wesley Chapel/Winter Garden; todos relidos, publicados, re-entry igual.
 - 14/12 Passion Firefly: não era pedido ao Pedro (Val 'Hi guys') → passado ao Atif no thread com o texto (80140074406763); item 2 do e-mail da limpeza sai do Pedro.
 - 14/12 19:02 UTC: Blue Lagoon "aprovado" → comentário à Caila postado no Basecamp 10598566429 (lista 309 + texto de Natal; espera OK dela para a campanha 17/12). Passion Firefly: Atif publicou; página de Spring Hill conferida ao vivo (lista + linha US-431) e confirmado à Val no thread.
+- 14/12 20:0x UTC rotina: item pedro_reply 1a275ef24eaf57b6 (Blue Lagoon Natal) = minha própria confirmação; comentário 10605517405 conferido visível à Caila; sem resposta dela ainda (campanha 17/12 segue no TODO). Ledger done.
