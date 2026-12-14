@@ -17,7 +17,8 @@ Steps (each one only when its input exists; safe to re-run, nothing filled by ha
     needs GHL's identity check (Persona ID + selfie, kyc-verification status "completed") — a person does it once
     in Settings → Phone Numbers; after that numbers can be bought here (local area code of the business phone).
  4. A2P site: the "New A2P Verification" website with its domain (Frank connects the domain; the client points the
-    DNS: CNAME go → sites.ludicrous.cloud). When /privacy-policy and /terms-of-use load → custom values
+    DNS: CNAME go → sites.ludicrous.cloud). The /contact-us form → the account's "Landing Page - Optin Form"
+    (pp_a2p_contact_form.py; the snapshot leaves formId "none"). When /privacy-policy and /terms-of-use load → custom values
     privacy_policy / terms_of_use + campaign details (pp_a2p.py campaign).
  5. --submit: A2P standard registration when profile, campaign, number and live site are all there.
 The rest of the onboarding sequence (pp_mirror → pp_forms → pp_nps → pp_fix …) stays in docs/new-account-review.md.
@@ -39,6 +40,7 @@ from _common import ROOT, load_dotenv, slugify
 load_dotenv()
 from cli_anything.gohighlevel.utils.agency import SERVICES, Agency, match_location  # noqa: E402
 import pp_a2p  # noqa: E402
+import pp_a2p_contact_form  # noqa: E402
 import pp_dashboard  # noqa: E402
 
 ONBOARDING_LOC = "wohRifObKPEykgu17LJu"
@@ -285,6 +287,14 @@ def process(a: Agency, loc: dict, apply: bool, submit: bool) -> list[str]:
     if cv_missing:
         say(f"   custom values missing (SOP): {', '.join(cv_missing)}")
     site, dom = a2p_site(a, lid)
+    # /contact-us form: the snapshot leaves formId "none" ("Unable to find form" → A2P opt-in check fails, Cleverblu
+    # 24/11) → the account's "Landing Page - Optin Form"; skipped when it is already a form of this account
+    try:
+        for line in pp_a2p_contact_form.fix(a, lid, full["name"], apply):
+            if "form ok" not in line:
+                say(f"   {line}")
+    except Exception as e:  # noqa: BLE001
+        say(f"   A2P /contact-us form: ERROR {str(e)[:200]}")
     site_live = bool(site) and all(live(f"{site}/{p}") for p in ("privacy-policy", "terms-of-use", "contact-us"))
     review: dict = {}
     if not site:
