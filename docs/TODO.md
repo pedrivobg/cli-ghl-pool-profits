@@ -27,6 +27,7 @@ dos últimos 3 dias. Thread antigo da auditoria 10/12 (1a2623f9f126b857): só le
 
 ## Aberto hoje
 
+- 14/12 **Pool Duck (franquia, `VpRdADKTSUn7nIYzxGGn`, agência Pool Profits)**: conta sem número → SMS de confirmação/lembrete do intro call falham ("Trial mode not enabled"; Will Soto, conversa GvYVR2Il0pXdxJiF3KiZ) e os lembretes "tomorrow" saíram em 12/12, DEPOIS do call de 11/12 12:30 (e confirmação em dobro 16:09/17:29). Prometido no 86bd0jxy6: olhar o tempo dos lembretes (GET+backup; não mudar lógica sem OK de quem é dono do funil: Streamline/Jonathan) e propor número ao Pedro (compra = confirmar antes).
 - 14/12 **Passion — Firefly na página de Spring Hill** (Val, chat Passion `80140074215124`): bairro novo (3071 US-431, 37174) não está na página; sem login WP → [Passo seu] ao Pedro (1a2746f08351326d) com o texto. Val respondida ("vou incluir hoje"). Depois do "feito": conferir ao vivo e confirmar no thread da Val.
 - 14/12 **Aqua Clear — "Status" do Alex** (Basecamp 10601294164, 12/12, sem resposta): avisei o Frank por DM; se ele pedir, preparo o update do CRM.
 - 11/12 **Wrigley's LP Leak Detection** (Val, `86bc6vqr6`): form "Leak Detection LP" `iSEQ557n9gNVsyyBuqYy` no gatilho do "Adwords Form Fill To Pipeline" + workflow "Leak Detection LP - Service" (Service Needed + tag `leak detection`; `scripts/wr_leak_lp.py`). Comentado na tarefa. Falta: Atif embutir na página → conferir a 1ª submissão real (card, avisos ao Shane, serviço, gclid); Val decide se e-mail fica obrigatório.
