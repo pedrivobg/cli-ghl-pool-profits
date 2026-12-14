@@ -78,6 +78,7 @@ dos últimos 3 dias. Thread antigo da auditoria 10/12 (1a2623f9f126b857): só le
 - 2/12 **Sunwave + Pool Time form principal** (Chris): SMS (2/12) + e-mail (4/12, `pt_sw_form_email_alert.py`, Chris avisado) ao dono → conferir no 1º lead real de cada form (rmFOzV8B / GTgF) que o card saiu (e-mail interno não aparece na conversa).
 - 3/12 **Sparkling – Bob/CRM** (Val, ClickUp 80140072184174): passo a passo do pipeline postado no Basecamp "Google Ads" (10573030706, visível) + oferta de screen share de 15 min → quando o Bob der dia/hora: [Passo seu] ao Pedro com a call. Avisei a Val que o "I have tried" pode ser da verificação do Google Ads (Val, prazo 13/12). 7/12 Bob: "não tenho Dun & Bradstreet" (no post da Val; Google Ads = Val, sem resposta minha).
 - 14/12 Smart Chem/Puddle Jumpers: sem GBP/review link (conferido ao vivo); comentado nas tarefas 86bd26434/86bd069my/86bcywax9, prazo 21/12.
+- 14/12 **Puddle Jumper – guia do CRM** (Frank DM 80140074344486): guia enviado ao Eric 16/11 e 18/11, 0 respostas na tabela (keys puddle*). Respondi "ainda não" e ofereci lembrete → se o Frank disser sim, mandar um lembrete curto ao Eric (billing@puddlejumperaz.com, cc Frank) com o link atual (`config/crm_guide_links.json`).
 - 3/12 Smart Chem: Steve quer o "Free Guide" com cadastro (nome, endereço, e-mail) → quando o Frank/dev chegar na página: form do CRM + e-mail automático com o guia + tag da lista (DM Frank 3/12; Frank 3/12 14:58 UTC "will look into this and let you know" → esperando ele).
 
 ## Regras da rotina (lidas a cada disparo; Pedro 11/11)
