@@ -67,7 +67,7 @@
 - **15/12 (limpeza)**: Ed decidiu tags padrão (existing customer = **Current weekly service**; Won - One Time fica; tags internas e não
   usadas ficam; checar toda automação antes de renomear — plano em docs/TODO.md), Puddle Jumper só com 480 novo (Ed autorizou a compra
   quando aparecer; checar todo dia). Scripts novos: `ph_lp_leak.py` + `ph_a2p_leak.py` (Poolheads: CRM só leak detection, inclui seções
-  globais e schema), `pdf_reminder_timing.py` (Pool Duck franquia: lembretes antes do call), `bl_derwin_to_caila.py` (Blue Lagoon).
+  globais e schema), `pdf_reminder_timing.py` (Pool Duck franquia: lembretes antes do call; conta SEM número por decisão do Pedro 15/12: SMS falham "Trial mode", só e-mail; ninguém pediu número, não sugerir de novo até Ed/Jonathan pedirem SMS), `bl_derwin_to_caila.py` (Blue Lagoon).
 - **Escrever como gente** (Pedro 15/12: o Ed percebeu "o bot" no e-mail da Westchase): ao time só no turno (seg–sex 9h–13h BRT),
   nunca <30 min depois, curto e simples; ler o histórico do assunto antes e nunca contradizer resposta anterior sem
   "correction"; regra externa (A2P, IRS, Google, prazos) nunca de memória (doc/fonte oficial; dúvida → [Aprovar] ao Pedro);
