@@ -245,6 +245,10 @@
   `message.chatWidgetId`; Orange Tree 26/11: o achado "widget inexistente" era falso).
 - Funis/sites: `GET services /funnels/funnel/list?locationId` (passos com `pages[]`); print de qualquer página sem login
   pelo preview `https://app.gohighlevel.com/v2/preview/<pageId>` (Chromium headless `--screenshot`).
+- **Seções globais do funil** (nav, depoimentos, FAQ, rodapé com `isGlobal: true`; Poolheads 15/12): o site no ar monta essas seções do arquivo
+  `globalSectionsUrl` do funil (`GET backend /funnels/funnel/fetch/{funnelId}`), NÃO da cópia dentro da página → mudar só a página
+  não muda o que aparece. Gravar: `POST backend /funnels/builder/global-sections/{funnelId} {version: próxima (1→4, volta a 1), sectionData}`
+  e regravar a cópia nas páginas (senão o próximo save no construtor volta o antigo). JSON-LD com `autoGenerateSchema`. `scripts/ph_a2p_leak.py`.
 - Review Request de 13 contas (V9 carregado da conta de origem) lia a nota pelo id `ZIN3A1XVj7dvVTyCL3qX`, campo que a
   conta não tem: a espera nunca via a nota (todo mundo recebia o link do Google, a equipe nunca era avisada). Corrigido
   22/10 com `pp_review_fix.py` (id → NPS Score da conta; também link de review de outro lugar → place da conta).
