@@ -68,6 +68,10 @@
   usadas ficam; checar toda automação antes de renomear — plano em docs/TODO.md), Puddle Jumper só com 480 novo (Ed autorizou a compra
   quando aparecer; checar todo dia). Scripts novos: `ph_lp_leak.py` + `ph_a2p_leak.py` (Poolheads: CRM só leak detection, inclui seções
   globais e schema), `pdf_reminder_timing.py` (Pool Duck franquia: lembretes antes do call), `bl_derwin_to_caila.py` (Blue Lagoon).
+- **Escrever como gente** (Pedro 15/12: o Ed percebeu "o bot" no e-mail da Westchase): ao time só no turno (seg–sex 9h–13h BRT),
+  nunca <30 min depois, curto e simples; ler o histórico do assunto antes e nunca contradizer resposta anterior sem
+  "correction"; regra externa (A2P, IRS, Google, prazos) nunca de memória (doc/fonte oficial; dúvida → [Aprovar] ao Pedro);
+  WhatsApp do time repassado pelo Pedro → responder no e-mail do assunto. Detalhe: `docs/inbox-watch-routine.md` "Escrever como gente".
 - **"limpeza"** (Pedro 4/12): quando ele escrever "limpeza", revisar TUDO (Gmail, Basecamp, ClickUp, ledger, TODO, testes/backups), fazer o que dá, marcar lido, limpar o TODO e só no fim mandar o que é dele — roteiro em `docs/limpeza.md`.
 - **Nunca ficar parado esperando aprovação** (Pedro 4/12): ele já deixou tudo em aprovação automática; se aparecer pedido de aprovação/negação, anoto o passo no TODO como pendente, sigo com o resto e tento de novo depois (3/12: ~15 h parado).
 - **Merge de contato e compra de número** (Pedro 4/12): merge de duplicado passa direto (sem pedir); compra de número: só confirmo com o Pedro antes, exceto o 1º número da sub-conta (verificação de identidade) = Frank. Merge pela API: `/contacts/merge` existe mas nenhum corpo testado funciona ("Contact ids not given", 20+ formatos em 4/12) → merge só pela tela (extensão ou Pedro). Compra: `POST backend /phone-system/numbers/location/{loc}/purchase` (`pp_new_account.py`); linha nova no IVR existente: `pd_lwr_ads_ivr.py apply <número>`; tag por linha: `pp_line_tag.py --line <nome> --tag <tag>`.
@@ -174,7 +178,7 @@
   locationIds, permissions}` (sem `scopes`: 422; senha não obrigatória → primeiro acesso por "Forgot password" em
   app.poolprofits.com). Copiar `permissions` de um usuário existente com o mesmo papel. O `phone` vai na criação (o PUT depois recusa o token
   Firebase); `lastName` obrigatório. Apagar sub-conta: `DELETE services /locations/{id}?deleteTwilioAccount=true` (27/10).
-- **A2P exige endereço igual ao IRS** (Pedro 15/12, doc do GHL): nome legal, EIN e endereço caractere por caractere como na CP 575/147C; GBP/site podem ter outro endereço. E-mail ao time: só no turno, curto, nunca <30 min depois (Ed percebeu bot 15/12; regra no topo do TODO).
+- **A2P exige endereço igual ao IRS** (Pedro 15/12, doc do GHL): nome legal, EIN e endereço caractere por caractere como na CP 575/147C; GBP/site podem ter outro endereço. Westchase (Ed pediu 22/09) nunca foi enviado: espera a carta do IRS da Christine desde 29/10; endereço público = 3903 Northdale Blvd #115W. Regras completas: `docs/a2p-automation.md` "Regra do IRS".
 - **A2P / Business Profile / campanha por API interna** (10/11, `docs/a2p-automation.md`, `scripts/pp_a2p.py`): perfil A2P =
   `PUT services /locations/{id}` (`legalBusinessName`, `businessInformation`, `authorizedRepresentative`; padrão CONSUMER /
   CEO); campanha + encaminhamento = `backend /phone-system/twilio-accounts` (`campaignDetails`, `forwardingNumbers`);

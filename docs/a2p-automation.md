@@ -13,6 +13,15 @@ Marketplace / API?
   módulo `LocationTrustCenterV2`; host ISV em `static.leadconnectorhq.com/<ver>/js/*.js`: `ISV: …/isv_service`).
   Não é documentado: pode mudar sem aviso → `pp_a2p.py status` acusa quando quebrar.
 
+## Regra do IRS (Pedro 15/12)
+
+- Brand standard: **nome legal, EIN e endereço idênticos à carta do IRS** (CP 575 ou 147C), caractere por caractere
+  ("Street" ≠ "St"; DBA só se estiver na carta). Fonte: help.gohighlevel.com 48001225526 e 155000000508; Twilio 4405758341659.
+- Endereço público (GBP, site, custom value Business Address) pode ser outro: não entra no brand.
+- Cliente mudou de endereço: (1) registrar com o endereço da carta (recomendado) ou (2) Form 8822-B no IRS (4–6 semanas) e
+  depois a 147C nova. Sem a carta: IRS Business 800-829-4933 → pedir 147C (costuma vir por fax na hora).
+- Antes de dizer "enviado"/"recusado": `pp_a2p.py status -n <conta>` (com `GHL_AGENCY=` certo).
+
 ## Endpoints (verificados ao vivo 10/11)
 | Passo | Endpoint | Testado |
 |---|---|---|

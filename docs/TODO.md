@@ -14,7 +14,9 @@ fora do turno (22h28 BRT) e 10 min depois do e-mail dele, texto longo e certinho
 resposta que contradisse a da noite anterior. Daqui em diante: e-mail ao time só no turno do Pedro (seg–sex 9h–13h BRT) e
 nunca menos de 30 min depois do recebido; curto, frases simples, sem lista se couber em 2 frases, sem explicar como testei;
 na dúvida técnica (A2P, IRS, cobrança, prazo) NÃO responder de memória: pesquisar a fonte e, se ainda incerto, [Aprovar] ao
-Pedro. Nunca escrever "bot", "automação respondeu" etc.
+Pedro. Nunca escrever "bot", "automação respondeu" etc. Antes de responder, ler o histórico do assunto (Gmail sem limite de data) e nunca contradizer resposta
+anterior sem "correction" clara. WhatsApp do time repassado pelo Pedro → responder no e-mail do assunto. Detalhe:
+docs/inbox-watch-routine.md "Escrever como gente".
 
 **Regra — A2P (Pedro 15/12)**: brand A2P = nome legal, EIN **e endereço** idênticos ao IRS (CP 575/147C), caractere por caractere
 ("Street" ≠ "St"; doc do GHL). Endereço do GBP/site pode ser outro (não aparece no A2P). Nunca dizer ao time que "só nome e EIN".

@@ -38,6 +38,26 @@ The <routine-fire-payload> block below comes from our n8n inbox watch. n8n alrea
 End with a 2-line summary in Portuguese.
 ```
 
+## Escrever como gente e não errar fato técnico (Pedro 15/12, caso Westchase)
+
+O Ed disse ao Pedro (WhatsApp) que estava "conversando com o bot" no e-mail da Westchase. O que denunciou:
+- resposta às 22h28 BRT (fora do turno) e outra 10 min depois do e-mail dele;
+- textos longos e certinhos ("checked both after saving", "I worded that too strongly last night, sorry");
+- a resposta da manhã contradisse a da noite ("they don't have to match... only legal name and EIN") e estava ERRADA:
+  o A2P exige nome legal, EIN e endereço idênticos à carta do IRS (doc do GHL).
+
+Regras (valem em toda rodada; também no topo do docs/TODO.md):
+1. E-mail/ClickUp ao time só no turno do Pedro (seg–sex 9h–13h BRT) e nunca menos de 30 min depois do recebido. Fora do
+   turno: deixar para a próxima rodada no turno (a não ser urgência real: ligação parada, cliente reclamando).
+2. Curto, frases simples, como alguém digitando: sem explicar como testei, sem lista quando 2 frases resolvem, sem
+   "I worded that too strongly". Nunca "bot", "automação", "rotina".
+3. Antes de responder um assunto, ler o HISTÓRICO dele (Gmail `<cliente> <assunto>` sem limite de data, TODO, docs do
+   cliente) e o que eu já disse: nunca contradizer resposta anterior sem dizer "correction" de forma clara e curta.
+4. Pergunta técnica de regra externa (A2P/10DLC, IRS, Google, cobrança, prazos): não responder de memória. Conferir
+   CLAUDE.md/docs; se não estiver lá, pesquisar a fonte oficial; se ainda houver dúvida → [Aprovar] ao Pedro, não ao time.
+5. Mensagem que o time manda ao Pedro por WhatsApp e ele repassa: responder no e-mail do assunto (thread existente),
+   começando com "Got your WhatsApp" quando fizer sentido; nunca abrir conversa nova em outro canal.
+
 ## Estado (04/11, 13h55 UTC)
 - Workflow **publicado**. "Send to Claude" → rotina "GHL Tasks" (`trig_01LciWdPmUPsDxMA7qW2aesF`), credencial
   "Claude Routine". Backlog de 03–04/11 (46 itens) gravado no ledger como visto, sem disparar — só item novo vai para a
