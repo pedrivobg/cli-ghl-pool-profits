@@ -174,6 +174,7 @@
   locationIds, permissions}` (sem `scopes`: 422; senha não obrigatória → primeiro acesso por "Forgot password" em
   app.poolprofits.com). Copiar `permissions` de um usuário existente com o mesmo papel. O `phone` vai na criação (o PUT depois recusa o token
   Firebase); `lastName` obrigatório. Apagar sub-conta: `DELETE services /locations/{id}?deleteTwilioAccount=true` (27/10).
+- **A2P exige endereço igual ao IRS** (Pedro 15/12, doc do GHL): nome legal, EIN e endereço caractere por caractere como na CP 575/147C; GBP/site podem ter outro endereço. E-mail ao time: só no turno, curto, nunca <30 min depois (Ed percebeu bot 15/12; regra no topo do TODO).
 - **A2P / Business Profile / campanha por API interna** (10/11, `docs/a2p-automation.md`, `scripts/pp_a2p.py`): perfil A2P =
   `PUT services /locations/{id}` (`legalBusinessName`, `businessInformation`, `authorizedRepresentative`; padrão CONSUMER /
   CEO); campanha + encaminhamento = `backend /phone-system/twilio-accounts` (`campaignDetails`, `forwardingNumbers`);
