@@ -64,6 +64,10 @@
   (Wrigley's: SMS "Thanks for calling" também nas linhas Ads/LSA), `pp_a2p_contact_form.py` (form "none" na /contact-us do
   site do A2P → "Landing Page - Optin Form" da conta; Snapshot + 6 contas corrigidas, roda no passo 4 do `pp_new_account`).
   Avisos internos dizem "Pool Profits app" (nunca "GHL app") em toda a frota das 2 agências, scripts-fonte incluídos.
+- **15/12 (limpeza)**: Ed decidiu tags padrão (existing customer = **Current weekly service**; Won - One Time fica; tags internas e não
+  usadas ficam; checar toda automação antes de renomear — plano em docs/TODO.md), Puddle Jumper só com 480 novo (Ed autorizou a compra
+  quando aparecer; checar todo dia). Scripts novos: `ph_lp_leak.py` + `ph_a2p_leak.py` (Poolheads: CRM só leak detection, inclui seções
+  globais e schema), `pdf_reminder_timing.py` (Pool Duck franquia: lembretes antes do call), `bl_derwin_to_caila.py` (Blue Lagoon).
 - **"limpeza"** (Pedro 4/12): quando ele escrever "limpeza", revisar TUDO (Gmail, Basecamp, ClickUp, ledger, TODO, testes/backups), fazer o que dá, marcar lido, limpar o TODO e só no fim mandar o que é dele — roteiro em `docs/limpeza.md`.
 - **Nunca ficar parado esperando aprovação** (Pedro 4/12): ele já deixou tudo em aprovação automática; se aparecer pedido de aprovação/negação, anoto o passo no TODO como pendente, sigo com o resto e tento de novo depois (3/12: ~15 h parado).
 - **Merge de contato e compra de número** (Pedro 4/12): merge de duplicado passa direto (sem pedir); compra de número: só confirmo com o Pedro antes, exceto o 1º número da sub-conta (verificação de identidade) = Frank. Merge pela API: `/contacts/merge` existe mas nenhum corpo testado funciona ("Contact ids not given", 20+ formatos em 4/12) → merge só pela tela (extensão ou Pedro). Compra: `POST backend /phone-system/numbers/location/{loc}/purchase` (`pp_new_account.py`); linha nova no IVR existente: `pd_lwr_ads_ivr.py apply <número>`; tag por linha: `pp_line_tag.py --line <nome> --tag <tag>`.
@@ -194,6 +198,17 @@
   `scripts/pp_review_noscore.py`: o Go To do ramo 5 apontava para os passos de link do timeout — os passos vão para o ramo 5,
   o timeout termina; testado com `--test`). **BluVantage e Orange Tree ficam com o Review Request próprio, sem gate** (Ed 8/12; trava no `pp_review_gate_insert.py`). Conta fora do modelo: `scripts/pp_fleet_check.py` (etapas, CONTENT do pp_mirror,
   gate, dashboard).
+- **Espera relativa ao agendamento** (franquia Pool Duck 15/12; formato do "Appointment Confirmation/Reminders" da Snapshot): passo `wait`
+  com `attributes {type: "appointment", appointmentStartAfter: {when: "before", type: "minutes", value: 1440, distributed: {days: 1…}},
+  appointmentCondition: "skip"}` (sem `startAfter`); "skip" = se o momento já passou, pula as mensagens até a próxima espera (docs do GHL).
+  Só funciona em fluxo com gatilho de agendamento. "Wait N days" comum conta da ENTRADA (lembrete "tomorrow" saiu depois do call).
+- PUT de workflow recusa `parentKey` inconsistente ("next contains X but that node's parentKey is Y"): cada nó apontado por `next` precisa
+  de `parentKey` = id de quem aponta (fluxo antigo editado na tela pode vir quebrado; `pdf_reminder_timing.py` acerta antes do PUT).
+- Busca de contatos por usuário: filtro `{"field": "assigned_to", "operator": "eq", "value": <userId>}` (`assignedTo` → 422); mudar
+  `PUT services /contacts/{id} {assignedTo}`; a busca defasa (2ª passada pega o resto).
+- Schema JSON-LD de página de funil (`autoGenerateSchema`): fica no serviço `backend /schema-markup/schemas` (GET `/{id}?locationId`, POST
+  `/save {locationId, ownerType: "funnel_page", ownerId, jsonLd, schemaMetadata}`), id em `versionHistory[0].schemaMarkupId`; gerado do
+  texto antigo continua no HTML depois de reescrever a página (`ph_a2p_leak.py`).
 - If/else por data (testado 24/11 na Test Snapshot): `conditionType date_time`, `conditionSubType "day_month"` ("24") e `"month"` **começa em 0** (novembro = "10"); feriado por data sem trocar nada depois (`scripts/ph_thanksgiving.py`).
 - Google Lead Form na tela do CRM (Play + mapear) o Pedro já faz; nunca pedir de novo (24/11). Teste = Val (Google Ads) ou 1º lead real.
 - Labs (`/labs/features`) não aceita o token Firebase ("Auth channel not supported"): ligar no painel.
