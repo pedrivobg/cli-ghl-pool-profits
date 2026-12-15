@@ -182,10 +182,13 @@ def sweep(dry: bool) -> int:
         kind, oid = root[1], root[-1]
         if b["bundleType"] == "activity" and not b.get("hasMention"):
             ok, why = True, "activity (status/assignee), no mention"
-        elif kind == "task":
-            ok, why = handled(latest("task", oid))
-        elif kind == "chat-view":
-            ok, why = handled(latest("view", oid))
+        elif kind in ("task", "chat-view"):
+            try:
+                ok, why = handled(latest("task" if kind == "task" else "view", oid))
+            except RuntimeError as e:  # unassigned/removed task (15/12: Wrigley's LP) → 404, nothing to answer
+                if " 404 " not in f" {e} ".replace("404 on", " 404 "):
+                    raise
+                ok, why = True, "no access any more (404)"
         else:
             ok, why = False, f"unknown bundle {kind}"
         print(f"{'clear' if ok else 'LEFT '} Inbox {b['bundleType']:8} {oid}: {why}")
