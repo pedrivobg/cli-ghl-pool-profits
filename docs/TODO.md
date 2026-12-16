@@ -27,22 +27,22 @@ comentário entre outros, Daily Summary), threads Basecamp/e-mail time↔cliente
 Skool/Skimmer/newsletters, avisos do GHL, **e-mails automáticos da Anthropic** (a busca esconde: usar `search_threads is:unread` com `THREAD_VIEW_IDS_ONLY` e marcar lido por id; Pedro 16/12: "limpar literalmente tudo", só o recap fica não lido), e os meus [Passo seu]/[Aprovar] que o Pedro já resolveu. Antes, conferir o fio ao
 vivo: pergunta para mim sem resposta → resolver na rodada (ou deixar não lido se é do Pedro). Detalhe: docs/inbox-watch-routine.md 6b.
 
-**Regra — um e-mail por assunto (Pedro 11/12, substitui a regra "um e-mail só" de 10/12)**: "para de ficar usando a thread de
-auditoria semanal para tudo; faz igual antes: precisou de alguma coisa, cria um e-mail novo". Cada coisa que precisa do Pedro =
-e-mail NOVO com assunto próprio ("[Passo seu] <cliente> – <o quê>" / "[Aprovar] <cliente> – <o quê>"). Andamento do MESMO assunto
-= resposta no thread daquele assunto (marcada não lida). **Nunca** responder no thread da auditoria semanal com assunto que não
-é da auditoria: o e-mail "[Pool Profits] Auditoria semanal – <data>" é só o relatório da auditoria (e as respostas do Pedro a
-ele). Não juntar vários assuntos numa lista corrida; também não repetir o mesmo pedido em e-mails novos (checar antes se o assunto
-já tem thread aberto: `subject:"<cliente>" newer_than:7d`). O resumo da revisão da noite (inbox-watch-routine, passo 5) segue
-como e-mail próprio do dia, sem absorver os outros. Respostas do Pedro: buscar em todos os [Passo seu]/[Aprovar]/[Pool Profits]
-dos últimos 3 dias. Thread antigo da auditoria 10/12 (1a2623f9f126b857): só leitura das respostas dele; nada novo lá.
+**Regra — fim de TODA rodada = limpeza + UM e-mail (Pedro 16/12, substitui "um e-mail por assunto" de 11/12)**: "toda vez que uma
+rotina rodar, ela tem que fazer a limpeza no final". Depois dos itens: (1) Gmail `is:unread` (IDS_ONLY, todas as páginas) → ler tudo,
+resolver/adiantar o que pede algo (resposta ao time fora do turno = agendar para o turno) e marcar TUDO lido, inclusive [Passo seu]/
+[Aprovar]/recaps antigos; (2) Basecamp e ClickUp idem; (3) rever os [Passo seu]/[Aprovar] de 7 dias e este TODO: o que eu consigo
+fazer, faço; (4) o que é mesmo do Pedro vai num e-mail NOVO só "[Passo seu] O que falta de você – <dd/mm>" (passos numerados + "Feito
+nesta rodada"), não lido, e o recap anterior marcado lido. Nada de e-mail separado por assunto; exceção = urgente de verdade (ligação
+não toca, site/form fora, cliente travado hoje, prazo hoje) → e-mail próprio "[URGENTE] …". Resposta do Pedro num thread meu: fazer,
+marcar o thread lido e contar no recap. (5) Fim: `is:unread` = só o recap (+ [URGENTE]). O texto do n8n (nó "One batch for Claude")
+repete isso em toda rodada. Auditoria semanal segue no thread próprio.
 
 ## Aberto hoje
 
 - **16/12 PANE (resolvida)**: token da rotina GHL Tasks revogado de 12:01 a 16:52 UTC; Pedro gerou token novo, teste n8n 75627 ok (routine_fire, sessão cse_01CFrgTSbgNwqePukiuGpwM4). Token do ClickUp renovado (sweep ok). Sessão antiga session_01WXDmgNSwyn9MqfPyCLKD2p morta; trabalho segue na session_01CFrgTUEYSHHYBFezdT5wE1. Itens da fila de 16/12 já no ledger.
 - **YardSpring** (tarefas 1k5hqkfge7j e 1k5hqkffwz5 FECHADAS 16/12): 10 follow-ups em draft (`scripts/ys_pause_followups.py`, `--undo` republica); Joe e Val respondidos. Aberto: Val perguntar ao Joe se o 2º SMS de "Missed New Lead" (30 min) fica. Joe mandar o texto novo → atualizar mensagens e republicar.
 - **Westchase A2P** ENVIADO 16/12 16:27 UTC (Pedro aprovou): endereço da location = carta do IRS (27207 EVERGREEN CHASE DR, WESLEY CHAPEL, FL 33544; nenhum fluxo/template usa o endereço da conta; backup location-before-irs-address-*.json), campanha SOP gravada, brand PENDING. Tarefa 1k5hqkfgdfk fechada. Lembrete 17/12 12:20 UTC: avisar o Ed no thread 1a27f806dc044503. Aprovou → avisar Ed/Frank; recusou → ler failureReason.
-- **Pool Keepers – walkthrough MARCADO qua 6/1/2027 9:00 PT (17:00 UTC, 14:00 BRT)**, Nathan + Jonna, Zoom ~45 min (resposta 16/12 com cc Frank). Pedro: criar o Zoom e mandar o convite (nathan@ + hello@thepoolkeepers.company). Eu, antes do call: login da Jonna (hello@thepoolkeepers.company, (805) 457-8212; conta BurchTech, copiar permissions de usuário com o mesmo papel) e terminar os follow-ups aprovados em 1/12 (desligados, testados).
+- **Pool Keepers – walkthrough MARCADO qua 6/1/2027 9:00 PT (17:00 UTC, 14:00 BRT)**, Nathan + Jonna, Zoom ~45 min (resposta 16/12 com cc Frank). Pedro: criar o Zoom e mandar o convite (nathan@ + hello@thepoolkeepers.company). Login da Jonna JÁ EXISTE (hello@thepoolkeepers.company admin ativo + musngi.jonnam@gmail.com, conferido 16/12; conta BurchTech: testar antes do call se o app Pool Profits abre essa conta). Eu, antes do call: terminar os follow-ups aprovados em 1/12 (desligados, testados).
 - **East Orlando QR/postcard** (tarefa 1k5hqkfgbdk; reply-all enviado 16/12; Ed 16/12 16:19 UTC ao Frank: "set those up", Luis não mexer depois e testar, principalmente o do caminhão): CRM pronto (form "Postcard - Free Quote" 3cCWDx39HtIcjgB7DhPJ + fluxo "Postcard - Tag"). Falta: página (Atif), DNS eastorlandoflorida.poolduck.com (Ed), redirects /truck e /postcard, teste real, QR PNG/SVG. East Orlando A2P: falta só o site (privacy/terms) → enviar no mesmo dia.
 - **Tarefa 1k5hqkfg9w0** (GHL Forms On Site): planilha 1pO0AGDzKdlmjK7zZLhcyD79bHYw3ZbqDZFR0OJ_evCA ainda sem edição (pedido no Drive 15/12 e comentário na tarefa 16/12). Liberou → preencher por cliente com o scan de 15/12.
 - **Poolheads Drip/Won/Lost** (86bcn455k/b/454x, 23/12): lembrete ao Felipe no post 10589868536 enviado 16/12 (comentário 10613257272); esperar.
