@@ -68,6 +68,13 @@
   usadas ficam; checar toda automação antes de renomear — plano em docs/TODO.md), Puddle Jumper só com 480 novo (Ed autorizou a compra
   quando aparecer; checar todo dia). Scripts novos: `ph_lp_leak.py` + `ph_a2p_leak.py` (Poolheads: CRM só leak detection, inclui seções
   globais e schema), `pdf_reminder_timing.py` (Pool Duck franquia: lembretes antes do call; conta SEM número por decisão do Pedro 15/12: SMS falham "Trial mode", só e-mail; ninguém pediu número, não sugerir de novo até Ed/Jonathan pedirem SMS), `bl_derwin_to_caila.py` (Blue Lagoon).
+- **17/12 (fechamento do ano)**: tags padrão do Ed = `scripts/pp_tags_standard.py <loc> --apply` (só cria as 37; rodar em conta nova
+  e na Snapshot). **Renomear tag antiga só tudo junto** (Southern/modelo + Snapshot + scripts): o `pp_mirror` copia da Southern e ~40
+  scripts (dashboard, avisos de lead, origens) leem `adwords`/`spam`/`recurring customer`/`existing customer` — trocar só na Snapshot
+  quebra; plano de janeiro com o Ed. Pool Keepers: follow-ups M3-M17 em DRAFT (`scripts/pk_followups.py`, `GHL_AGENCY=burchtech`,
+  `--verify`/`--alerts`), publicar só depois do call de 6/1. Cliente em outra agência (BurchTech) usa o app LeadConnector, não o Pool
+  Profits. Conector Google Drive = conta do Pedro desde 17/12 (antes estava em frank@streamlineresults.com: conferir o `owner` ao criar).
+  Tarefa travada em outra pessoa = comentário com dono + data nova; perguntas ao Frank vão numa lista só por dia.
 - **Escrever como gente** (Pedro 15/12: o Ed percebeu "o bot" no e-mail da Westchase): ao time só no turno (seg–sex 9h–13h BRT),
   nunca <30 min depois, curto e simples; ler o histórico do assunto antes e nunca contradizer resposta anterior sem
   "correction"; regra externa (A2P, IRS, Google, prazos) nunca de memória (doc/fonte oficial; dúvida → [Aprovar] ao Pedro);
