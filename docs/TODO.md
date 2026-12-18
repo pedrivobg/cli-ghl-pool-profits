@@ -39,6 +39,10 @@ repete isso em toda rodada. Auditoria semanal segue no thread próprio.
 
 ## Aberto hoje
 
+- 18/12 19h UTC **Pool Duck Wesley Chapel – Derek de backup nas ligações (Ed, e-mail 1a28a60fdb0a5c12)**: IVR "Ring Debbie + Derek (desktop)" (914eab85) criado em DRAFT com `scripts/pdwc_derek_ivr.py` (toca junto o celular da Debbie como hoje + o usuário do Derek = app/web, NÃO o celular dele; 30 s; sem resposta → tag missed call + caixa postal). Linhas ainda só encaminham à Debbie (call_check 0 erro). Falta: Pedro topar 1 ligação de teste → `GHL_AGENCY=poolduck python3 scripts/pdwc_derek_ivr.py go-live` + ligação (conferir caller ID na Debbie e perna do Derek no log) + `pp_call_check`; problema → `rollback`. Depois responder ao Ed no thread, no turno (seg 21/12 9-13 BRT), curto: "set up, Debbie's cell and Derek's computer ring together, his cell isn't in it". Derek precisa estar logado no navegador (Pool Duck app/web) com o microfone liberado para tocar.
+- 18/12 **Val – versão mobile do vídeo do CRM** (Open Loop 1k5hqkfgtzb; tarefa minha 1k5hqkfgudv prazo 23/12): responder à Val no turno de seg 21/12 no thread do LOOM for GHL (reply ao comentário 1800510000120667): "Sure, I'll make a phone version showing the Pool Profits app, should have it by Wednesday." → fechar 1k5hqkfgtzb. Fazer o vídeo pela receita `scripts/crm_video/README.md` em tela de celular (login novo do usuário demo: senha/estado perdidos com o scratchpad antigo → Forgot password no Gmail do Pedro).
+- 18/12 Passion – John perguntou das fotos green-to-clean do Bradley (Basecamp 10621741480, thread Google & Meta ADS) = Open Loop da Val (1k5hqkfgtzc); nada meu (não me marcou, não é CRM). Basecamp: nenhuma foto de green-to-clean no projeto (busca 18/12).
+
 - 18/12 17:05 UTC: token de sessão do ClickUp expirado (sweep 401) → Pedro renovar (passos no recap 18/12 tarde); depois rodar `cu_mark_read.py --sweep`.
 
 - Wrigley's Leak Detection (86bc6vqr6): reply ao Atif/Val enviado 18/12 (1800510000119343) → no 1º lead real conferir card/tags/Service Needed/avisos ao Shane/gclid e confirmar à Val.
