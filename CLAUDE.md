@@ -75,6 +75,7 @@
   `--verify`/`--alerts`), publicar só depois do call de 6/1. Cliente em outra agência (BurchTech) usa o app LeadConnector, não o Pool
   Profits. Conector Google Drive = conta do Pedro desde 17/12 (antes estava em frank@streamlineresults.com: conferir o `owner` ao criar).
   Tarefa travada em outra pessoa = comentário com dono + data nova; perguntas ao Frank vão numa lista só por dia.
+- **Vídeo para cliente sem gravação humana** (Pedro 18/12: "você consegue fazer tudo sozinho"): narração edge-tts grátis + Chromium logado como usuário demo (Login As/token de agência não abrem a tela; usuário demo ativado pelo e-mail que cai no Gmail do Pedro) + CDP screencast + destaques/legendas + ffmpeg. Receita: `scripts/crm_video/README.md`. 1º vídeo: "Managing your leads" (aprovado 18/12, Drive do Pedro). Voz sintética nunca diz "Pedro here". Drive pelo conector só até ~7 MB (comprimir ou anexar o original no ClickUp por `request_attachment_upload`). Não pedir ao Pedro para gravar Loom.
 - **Escrever como gente** (Pedro 15/12: o Ed percebeu "o bot" no e-mail da Westchase): ao time só no turno (seg–sex 9h–13h BRT),
   nunca <30 min depois, curto e simples; ler o histórico do assunto antes e nunca contradizer resposta anterior sem
   "correction"; regra externa (A2P, IRS, Google, prazos) nunca de memória (doc/fonte oficial; dúvida → [Aprovar] ao Pedro);
