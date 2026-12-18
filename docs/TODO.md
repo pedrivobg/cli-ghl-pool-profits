@@ -39,6 +39,8 @@ repete isso em toda rodada. Auditoria semanal segue no thread próprio.
 
 ## Aberto hoje
 
+- 18/12 17:05 UTC: token de sessão do ClickUp expirado (sweep 401) → Pedro renovar (passos no recap 18/12 tarde); depois rodar `cu_mark_read.py --sweep`.
+
 - Wrigley's Leak Detection (86bc6vqr6): reply ao Atif/Val enviado 18/12 (1800510000119343) → no 1º lead real conferir card/tags/Service Needed/avisos ao Shane/gclid e confirmar à Val.
 - Frank: lista única enviada 18/12 (DM 80140075485455): South OC site A2P + 1º 949; Pools of Perfection 914 + EIN/logo; WP Pools CNAME; BluVantage Vanessa (até 8/1); Precision Mariel; Pool Smart OC ainda cliente? → aplicar as respostas.
 - 17/12 sessão do Pedro (fechar o ano): Pool Keepers 9 fluxos em DRAFT (`scripts/pk_followups.py --verify`; publicar só depois do walkthrough 6/1 + destinatários nos 5 fluxos publicados de aviso, lista em `--alerts`); tags padrão criadas na Snapshot + 4 contas vazias (`scripts/pp_tags_standard.py`, renomear = janeiro com OK do Ed); Corolla 1º lead real 12/12 ok (86bcyw37n fechada); dashboard do time publicado e 86bd0jxy6 fechada; Poolheads Drip/Won/Lost fechadas (Felipe 17/12: manter desligado até o Skimmer → ligar junto com o Skimmer); tabela "GHL Forms On Site" preenchida e anexada em 1k5hqkfg9w0 (planilha sem edição); Blue Lagoon Natal 298/298 enviados (linha da Blue Lagoon: só conferir respostas). Demais tarefas: comentário + prazo 8/1 com dono. Conector Google Drive reconectado pelo Pedro na conta dele (17/12, conferido: dono pedro@); planilha "GHL Forms On Site – filled" 1Ousk7qB0Icm77Obra0zRZi9Q5Go6fjzZz2DTz9UV3VE (edição success@), link na 1k5hqkfg9w0.
