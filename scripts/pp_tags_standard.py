@@ -2,6 +2,7 @@
 """Ed 14/12: cria o conjunto padrão de tags (só cria; não renomeia nada). Backup da lista em backup/tags.
     python3 scripts/pp_tags_standard.py <locationId> [--apply]   (rodar de dentro de scripts/)"""
 
+import json, os, sys, time
 from _common import load_dotenv; load_dotenv()
 from cli_anything.gohighlevel.utils.agency import BACKEND, SERVICES, Agency
 STD = ["new lead","current weekly service","one time repair","one time install","previous client leads","pool has heater","pool has salt cell","website form fill","inbound call","sms campaign","email campaign","gbp/website call in","appointment booked","google ads","facebook ads","yelp ads","mailer ads","flyer ads","lsa ads","spam likely","referral","missed call","review requested","no-show","follow-up","reactivation","reactivation campaign","won customer weekly","won customer one time","won customer construction","quote sent","in communication","do not remarket","dnd","lost lead","not qualified","drip campaign"]
