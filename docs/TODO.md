@@ -38,6 +38,7 @@ marcar o thread lido e contar no recap. (5) Fim: `is:unread` = só o recap (+ [U
 repete isso em toda rodada. Auditoria semanal segue no thread próprio.
 
 ## Aberto hoje
+- 21/12 **Poolheads Natal** (Felipe via Frank, Basecamp 10626550264): ramos XM26 no ar (`scripts/ph_christmas.py`; toca só seg 21/ter 22 9-12 CT, fechado qua 23–dom 27, caixa postal + SMS de Natal). Falta: conferir a 1ª ligação real depois de 12h CT de 21/12 (gravação = mensagem de Natal, tag missed call, SMS); resposta do Felipe sobre seg 28 (normal? fechado/9-12?) → ajustar; `ph_christmas.py off` quando voltarem (28 ou 29/12) + call_check. $10/semana: Pedro olha a carteira (recap 21/12) → eu respondo ao Frank no mesmo post.
 
 - 21/12 **Southern Pool + Outdoors (MODELO) cancelou e está PAUSADA**: Brett 17/12 "Cease all activities… I am canceling" (Open Loop do Ed 1k5hqkfgn28); sub-conta pausada 18/12 20:19 UTC → as 34 automações em draft (reason LOCATION_PAUSED), 3 linhas no IVR em draft. `pp_call_check` agora pula conta pausada (falso ERRO no dashboard). Decisão do Pedro no recap: trocar o modelo do `pp_mirror`/scripts para a Snapshot Pool Profits (Kvdj7o189zlS3caaCNuX, já no padrão Southern) ANTES de alguém apagar a sub-conta.
 
