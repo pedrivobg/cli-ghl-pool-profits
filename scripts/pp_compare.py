@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Diff each priority sub-account against the model (Southern Pool + Outdoors). Offline.
+"""Diff each priority sub-account against the model (Snapshot Pool Profits since 21/12). Offline.
 
     ./.venv/bin/python scripts/pp_compare.py                       # model vs config/priority.json
     ./.venv/bin/python scripts/pp_compare.py --target "Bahama Blue"

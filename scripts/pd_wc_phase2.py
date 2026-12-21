@@ -177,7 +177,7 @@ def step_ads(a: Agency, apply: bool) -> None:
                 print(f"   theirs → draft: {src['name']}")
 
 
-MODEL_DIR = os.path.join(ROOT, "dump", "southern-pool-outdoors")
+MODEL_DIR = os.path.join(ROOT, "dump", "snapshot-pool-profits")
 GUARD_TYPES = ("pipeline_stage_updated", "opportunity_status_changed", "contact_tag", "customer_reply")
 # V9 flows that stay OFF in the WC: per-client ads/lines (ours are the "(Pool Leads)" copies), IVR, Won welcome (Ed 11/11:
 # their tag-based welcome), Missed New Lead SMS (the native missed-call text is on), appointments/recurring (no calendar).

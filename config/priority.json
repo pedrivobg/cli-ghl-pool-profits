@@ -1,6 +1,6 @@
 {
-  "_comment": "Sub-contas por nome (resolvidas pelo nome no GHL). 'model' é a referência; 'priority' recebe o espelhamento primeiro.",
-  "model": "Southern Pool + Outdoors",
+  "_comment": "Sub-contas por nome (resolvidas pelo nome no GHL). 'model' é a referência (Snapshot Pool Profits desde 21/12: a Southern cancelou e foi pausada); 'priority' recebe o espelhamento primeiro.",
+  "model": "Snapshot Pool Profits",
   "priority": [
     "Passion Pool Care",
     "Stay Fresh Pools",

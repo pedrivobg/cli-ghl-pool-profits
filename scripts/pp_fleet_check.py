@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Is every client account on the current model? (Frank 10/11, Corolla was on the old snapshot.)
 
-Live read, nothing written. Per account vs Southern (the model):
+Live read, nothing written. Per account vs the model (Snapshot Pool Profits since 21/12; Southern cancelled):
   stages     model stages of "Pool Leads" missing in the account (No Response, No Show, Won by service type…)
   workflows  pp_mirror CONTENT workflows missing, or with a different status than the model
   gate       Review Request asks the NPS score first and sends only 4–5 to Google (pp_review_gate.py)
@@ -26,7 +26,7 @@ import pp_dashboard  # noqa: E402
 import pp_review_gate  # noqa: E402
 from pp_mirror import ALIASES, CONTENT, STAGE_ALIASES  # noqa: E402
 
-MODEL = "SylIOZiJ6YQsZOypUI8Z"
+MODEL = "Kvdj7o189zlS3caaCNuX"  # Snapshot Pool Profits (was Southern SylIOZiJ6YQsZOypUI8Z until 21/12: paused)
 
 
 def norm(s: str) -> str:
@@ -58,7 +58,8 @@ def check(a: Agency, loc: dict, model: dict) -> dict:
         found = by.get(norm(name)) or next((by[norm(x)] for x in ALIASES.get(name, []) if norm(x) in by), None)
         if not found:
             miss.append(name)
-        elif not any(w.get("status") == model["status"].get(name) for w in found):
+        elif name != "Review Request" and not any(w.get("status") == model["status"].get(name) for w in found):
+            # Review Request: draft in the master (no Google place), per account by design
             diff.append(f"{name} ({found[0].get('status')})")
     row["wf_missing"], row["wf_status"] = miss, diff
     row["gate"] = pp_review_gate.plan(a, loc, False)

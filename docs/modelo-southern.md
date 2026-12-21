@@ -1,5 +1,8 @@
 # Modelo Southern Pool + Outdoors — o que mudou na call (base para espelhar)
 
+> **21/12**: a Southern cancelou e foi pausada (18/12). O modelo do `pp_mirror`/scripts agora é a **Snapshot Pool Profits**
+> (`Kvdj7o189zlS3caaCNuX`, mesmo estado-alvo). Este arquivo fica como histórico do que foi decidido na call.
+
 Fonte: transcrição da call Edmund / Frank / Val / Pedro (outubro/2026), feita ao vivo
 na sub-conta **Southern Pool + Outdoors** sobre o snapshot **V9**. Esta lista é o
 "estado-alvo" que `scripts/pp_compare.py` usa para medir as outras sub-contas.

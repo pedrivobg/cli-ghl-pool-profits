@@ -6,7 +6,7 @@ Run with the Pool Duck token:  GHL_AGENCY=poolduck python3 scripts/pd_v9_phase1.
   1. tags: "pre-snapshot" on EVERY existing contact, "existing customer" on clients (QuickBooks contacts or client tags).
      Only tags are added (POST /contacts/{id}/tags); no published workflow of LWR/ODE listens to these tags (checked 11/11).
   2. pipeline "Pool Leads" (model stages) created next to theirs; "Leads --> Sales Pipeline" and its cards untouched.
-  3. pp_mirror --model-dir dump/southern-pool-outdoors --keep-status --new-only --apply: fields, templates, tags and every
+  3. pp_mirror --model-dir dump/snapshot-pool-profits --keep-status --new-only --apply: fields, templates, tags and every
      V9 workflow the account lacks, ALL as draft; their workflows/templates with the same name are left alone.
   4. V9 custom values that are missing, filled from the account's own ones (Known As Business Name → Friendly Business Name,
      …); prices / owner first name stay empty (Frank).
@@ -31,7 +31,7 @@ from cli_anything.gohighlevel.utils.agency import BACKEND, SERVICES, Agency, slu
 
 GUARD, CUSTOMER = "pre-snapshot", "existing customer"
 CLIENT_TAGS = {"active residential client", "new residential client", "pool duck customer", "turtle rock"}
-MODEL = os.path.join(ROOT, "dump", "southern-pool-outdoors")
+MODEL = os.path.join(ROOT, "dump", "snapshot-pool-profits")
 CV_MAP = {  # V9 name → the account's own custom value
     "Friendly Business Name": "Known As Business Name", "Business Phone": "CRM Phone Number",
     "Website Phone Number": "CRM Phone Number", "Business Email": "From Email", "Logo URL": "Logo Image URL",
@@ -111,7 +111,7 @@ def main() -> None:
         subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "pp_dump.py"), "--only", name], cwd=ROOT,
                        capture_output=True, text=True)
     cmd = [sys.executable, os.path.join(ROOT, "scripts", "pp_mirror.py"), "--target", name, "--model-dir",
-           "dump/southern-pool-outdoors", "--new-only"] + (["--apply"] if args.apply else [])
+           "dump/snapshot-pool-profits", "--new-only"] + (["--apply"] if args.apply else [])
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     with open(os.path.join(bdir, f"mirror-{stamp}.log"), "w") as fh:
         fh.write(r.stdout + r.stderr)

@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Mirror the model sub-account (Southern Pool + Outdoors) onto a snapshot-based target.
+"""Mirror the model sub-account onto a snapshot-based target.
+
+Model = the snapshot master "Snapshot Pool Profits" (Kvdj7o189zlS3caaCNuX) since 21/12 (Pedro: Southern Pool + Outdoors,
+the model until then, cancelled and was paused 18/12 → all its workflows went draft). The master has no users: empty
+assign/notify-user steps get the target's main user, and the Review Request (draft in the master, no Google place)
+keeps the target's status.
 
     ./.venv/bin/python scripts/pp_mirror.py --target "Bahama Blue"            # plan only
     ./.venv/bin/python scripts/pp_mirror.py --target "Bahama Blue" --apply    # write
@@ -23,8 +28,8 @@ What it does, in order:
   6. Status of every other model workflow mirrored (draft/published), except
      08 Paid Ads, which is left as it is (ads tracking is per client).
 
-Snapshot master ("Snapshot Pool Profits", source of the V9 snapshot): --template blanks the model's users (the
-master has none) so every workflow is copied; then Pedro clicks Refresh on the snapshot.
+Snapshot master ("Snapshot Pool Profits", source of the V9 snapshot) is now the model itself: change it there, then
+Pedro clicks Refresh on the snapshot. --template (blank the model's users) only matters with an old --model-dir.
 
 Full sequence for an account: pp_dump → pp_mirror --apply → pp_dump →
 pp_forms --apply → pp_fix --drop-booking --apply → pp_dump → pp_audit/pp_compare.
@@ -79,6 +84,8 @@ STAGE_ALIASES = {
 # never published by the mirror — it rings the model account's users and greets
 # callers with another business's voicemail (see docs/TODO.md)
 FORCE_DRAFT = {"Sequential Call Routing"}
+# draft in the master only because it has no Google place / users: the target keeps its own status (21/12)
+MASTER_KEEP_STATUS = {"Review Request"}
 SKIP_STATUS_FOLDERS = ("08 Paid Ads",)
 TRIGGER_DROP = ("id", "_id", "date_added", "date_updated", "deleted", "origin_id",
                 "company_id", "company_age", "last_conditions_change_at", "belongs_to")
@@ -462,6 +469,21 @@ class Mirror:
                 raw = raw.replace(src, self.ids[src])
         return json.loads(raw)
 
+    def fill_users(self, steps: list[dict], name: str) -> list[dict]:
+        """Model = the master (no users): an empty "Assign to user" / notify-user step gets the target's main user
+        (with Southern as the model, Brett's id was remapped to it)."""
+        for st in steps:
+            at = st.get("attributes") or {}
+            if st.get("type") == "assign_user" and not at.get("user_list"):
+                at["user_list"] = [self.main_user]
+                self.say(f"      '{st.get('name')}': usuário principal da conta (o master não tem usuário)")
+            sub = at.get(at.get("type")) if isinstance(at.get(at.get("type")), dict) else None
+            if st.get("type") == "internal_notification" and sub and sub.get("userType") == "user" \
+                    and not sub.get("selectedUser"):
+                sub["selectedUser"] = self.main_user
+                self.say(f"      '{st.get('name')}': aviso para o usuário principal (o master não tem usuário)")
+        return steps
+
     def blank_users(self, obj):
         """Snapshot master (--template): the model's users have no counterpart there; their ids become empty
         (a loaded snapshot blanks unknown users anyway, and onboarding sets the client's representative)."""
@@ -733,11 +755,15 @@ class Mirror:
                 if any(userless(st) for st in steps):
                     self.problems.append(f"{name}: aviso/atribuição sem usuário no master — mantido como está")
                     continue
+            if not self.m.users and not self.template and self.main_user:
+                steps = self.fill_users(steps, name)
             left = self.leftovers(steps)
             if left:
                 self.problems.append(f"{name}: passos com ids do modelo sem par no alvo {left} — não copiado")
                 continue
             status = mw["status"] if (self.publish or mw["status"] == "draft") else tw.get("status", "draft")
+            if not self.m.users and name in MASTER_KEEP_STATUS:
+                status = "draft" if tw["id"] in self.created or tw["id"].startswith("<") else tw.get("status", "draft")
             if self.keep_status:  # Pedro 11/11: what is live stays live, drafts and new ones stay draft
                 status = "draft" if tw["id"] in self.created or tw["id"].startswith("<") else tw.get("status", "draft")
                 if name == "Answered Incoming Call To Pipeline" and status == "draft" and self.split_from_live():
@@ -806,7 +832,10 @@ class Mirror:
 
     def draft_target_only(self) -> None:
         model_keys = {norm(n) for w in self.m.index for n in [w["name"], *ALIASES.get(w["name"], [])]}
+        per_line = lambda n: n.startswith("IVR") or n.endswith("Call - Tag") or n in ("Google Ads SMS - New Lead",  # noqa: E731
+                                                                                    "Won -> Google Ads")
         live_only = [w for w in self.t.index if w["status"] == "published" and norm(w["name"]) not in model_keys
+                     and not per_line(w["name"])
                      and w["id"] not in {x["id"] for x in self.t_by_name.values() if norm(x["name"]) in model_keys}]
         if not live_only:
             return
@@ -859,7 +888,7 @@ def main() -> int:
                         help="account NOT built from the snapshot: create every model workflow, folder "
                              "and custom field, make the funnel exactly the model's, draft target-only workflows")
     parser.add_argument("--template", action="store_true",
-                        help="target is the snapshot master: the model's users are blanked instead of skipping the step")
+                        help="target is the snapshot master (only with an old --model-dir: the master is the model now)")
     parser.add_argument("--keep-status", action="store_true",
                         help="old accounts (Pedro 11/11): update the snapshot workflows in place keeping draft/published, "
                              "create the missing ones as draft, leave the account's own versions and texts alone, no dedupe")

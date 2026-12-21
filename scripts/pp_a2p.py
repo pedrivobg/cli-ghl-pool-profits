@@ -35,7 +35,7 @@ from cli_anything.gohighlevel.utils.agency import Agency, SERVICES, match_locati
 
 BACKEND = "https://backend.leadconnectorhq.com"
 ISV = "https://backend.leadconnectorhq.com/isv_service"
-MODEL_LOC = "SylIOZiJ6YQsZOypUI8Z"  # Southern Pool + Outdoors (campaign VERIFIED, brand APPROVED)
+MODEL_LOC = "SylIOZiJ6YQsZOypUI8Z"  # Southern (campaign VERIFIED; cancelled/paused 18/12) — reference only, unused: the SOP texts below are the model
 
 
 def twilio(a: Agency, loc: str) -> dict:

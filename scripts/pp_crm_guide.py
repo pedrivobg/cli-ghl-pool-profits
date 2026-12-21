@@ -114,14 +114,11 @@ class CrmGuide:
     # ── model ──────────────────────────────────────────────────────────────
 
     def published_set(self) -> list[str]:
-        """Master workflows that are published in the Southern model, minus the per-account ones."""
+        """Master workflows that are published in the master (the model since 21/12), minus the per-account ones."""
         model = self.load("workflows/_index.json", [], self.model_dir)
-        south = {w["name"]: w["status"] for w in self.load("workflows/_index.json", [], DUMP / self.cfg["southern_slug"])}
-        if not south:
-            self.flags.append("dump da Southern ausente: usando o status do master")
         out = []
         for w in model:
-            status = south.get(w["name"], w["status"]) if south else w["status"]
+            status = w["status"]
             if status != "published" or w["name"] in self.cfg["skip_names"] or \
                     (w.get("folder") or "").startswith(tuple(self.cfg["skip_folders"])):
                 continue

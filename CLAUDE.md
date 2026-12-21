@@ -6,7 +6,8 @@
   Aqui: **todas as sub-contas** via token Firebase de agência (`utils/agency.py`).
 - Credencial: `GHL_FIREBASE_REFRESH_TOKEN` (env do ambiente ou `.env`). Nunca imprimir,
   logar ou commitar. `dump/`, `reports/`, `backup/` são dados de clientes — gitignored.
-- Sub-conta **modelo**: Southern Pool + Outdoors. Prioritárias (calls com clientes):
+- Sub-conta **modelo**: **Snapshot Pool Profits** (`Kvdj7o189zlS3caaCNuX`) desde 21/12 (Pedro: sim; a Southern Pool + Outdoors
+  cancelou e está pausada desde 18/12, todos os fluxos em draft — nunca usar o dump dela como modelo). Prioritárias (calls com clientes):
   Passion Pool Care, Stay Fresh Pools, Bahama Blue Pool & Spa, The Pool Shack, The Pool Keepers
   (`config/priority.json`). Estado-alvo: `docs/modelo-southern.md`.
 - Fluxo: `pp_dump.py --priority` → `pp_audit.py` → `pp_compare.py` → revisar → aplicar
@@ -29,9 +30,9 @@
   [--include-drafts --skip "In Communication Stage"]` → `pp_tags_missing` → `pp_skip_tag` → `pp_line_tag` →
   missed-call nativo off → Sequential Call Routing draft → `pp_audit` + `pp_ready.py` (usuário = representante
   do Business Profile em todo aviso/tarefa). Sem Google conectado o link de review vem do `google_review_link`.
-- Master do snapshot = sub-conta "Snapshot Pool Profits" (`Kvdj7o189zlS3caaCNuX`), no padrão Southern desde 22/10:
-  mudou o modelo → `pp_mirror --apply --template` + a mesma sequência nela → Pedro clica Refresh no snapshot (não vai
-  para o TODO). PDF do sistema para cliente (funis, funil de vendas, automações, todas as mensagens com código A#/M#):
+- Master do snapshot = sub-conta "Snapshot Pool Profits" (`Kvdj7o189zlS3caaCNuX`) = o próprio modelo (21/12): mudança de
+  modelo se faz direto nela → Pedro clica Refresh no snapshot (não vai para o TODO). Master sem usuário: o `pp_mirror`
+  põe o usuário principal da conta nos passos de atribuição/aviso e o Review Request mantém o status da conta. PDF do sistema para cliente (funis, funil de vendas, automações, todas as mensagens com código A#/M#):
   `pp_snapshot_guide.py --for "<cliente>"` (textos em `config/snapshot_guide.json`; nome novo de workflow → descrever lá).
   Revisão do que está NO AR numa conta (ativas, gatilho, tempos, texto real, resposta, próximo passo, linha do tempo
   simulada, decisões): `pp_automation_review.py <slug>` com `config/review/<slug>.json` (Ekahi, 22/10).

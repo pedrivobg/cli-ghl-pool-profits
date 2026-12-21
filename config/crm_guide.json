@@ -1,7 +1,6 @@
 {
-  "_note": "pp_crm_guide.py: generic CRM guide (site/crm-guide/data/<slug>.json). Flows come from the master 'Snapshot Pool Profits' (published set = Southern's, minus per-account ones); texts get the client's own values. 'automations' = workflow → stage + plain event (pp_client_sheet logic: 'Right after …' / '1 day after …'); stage 'team' = only team alerts. 'team_what' = plain description of an alert step (fallback: first line of its text). Placeholders in journey/decisions/meeting_note: {business} {owner} {codes:<stage id>} {code:<workflow>/<step>} {when:<workflow>/<step>}.",
+  "_note": "pp_crm_guide.py: generic CRM guide (site/crm-guide/data/<slug>.json). Flows come from the master 'Snapshot Pool Profits' (published set = the master's own, minus per-account ones; the master is the model since 21/12); texts get the client's own values. 'automations' = workflow → stage + plain event (pp_client_sheet logic: 'Right after …' / '1 day after …'); stage 'team' = only team alerts. 'team_what' = plain description of an alert step (fallback: first line of its text). Placeholders in journey/decisions/meeting_note: {business} {owner} {codes:<stage id>} {code:<workflow>/<step>} {when:<workflow>/<step>}.",
   "model_slug": "snapshot-pool-profits",
-  "southern_slug": "southern-pool-outdoors",
   "skip_folders": ["08 Paid Ads"],
   "skip_names": ["Sequential Call Routing", "AdWords Call In - New Lead", "AdWords Form - New Lead", "Adword Call - Conversion"],
   "prepared_by": "Pedro Garrido · Pool Profits",
