@@ -45,6 +45,11 @@ def digits(n: str) -> str:
 
 def check(a: Agency, loc: dict, since: str, others: dict[str, str]) -> list[tuple[str, str]]:
     lid, out = loc["id"], []
+    # Paused sub-account (client cancelled; GHL drafts every workflow with reason LOCATION_PAUSED): not a call error.
+    # Southern 21/12: paused 18/12 after Brett cancelled → 3 false "IVR em draft" ERRO lines in the team dashboard.
+    status = (a.call("GET", SERVICES, f"/locations/{lid}").get("location") or {}).get("activeStatusDetails") or {}
+    if status.get("isActive") is False:
+        return [("info", f"conta pausada desde {(status.get('updatedAt') or '')[:10]} ({status.get('reason')})")]
     users = {u["id"] for u in a.users(lid)}
     try:
         nums = a.call("GET", SERVICES, f"/phone-system/numbers/location/{lid}").get("numbers", [])
