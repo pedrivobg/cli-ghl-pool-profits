@@ -50,6 +50,7 @@ BACKEND = pp_a2p.BACKEND
 LINES = ["Website & GBP", "Google Ads", "Facebook Ads"]  # SOP: three numbers per client (main first)
 # fewer lines when the team says so (location id -> how many numbers; Frank 20/11: WP Pools = 2, no Facebook line for now)
 LINE_CAP = {"76DHw4YX0Tycmqcu1Ddb": 2}
+IRS_OK = json.loads((ROOT / "config" / "a2p_irs_ok.json").read_text()).get("accounts", {})  # Pedro 15/12: brand = IRS letter
 USER_LIKE_LOC = "0FSiPPwFKaeanOv7FUIg"  # Capital Lawn & Pool: its admin's permissions are copied to a new account's owner
 
 
@@ -110,8 +111,19 @@ def a2p_site(a: Agency, loc_id: str) -> tuple[str, str]:
 
 def live(url: str) -> bool:
     try:
-        return requests.get(url, timeout=20, allow_redirects=True).status_code == 200
+        r = requests.get(url, timeout=20, allow_redirects=True)
+        if r.status_code == 200:
+            return True
+        if r.status_code != 403 or "Just a moment" not in r.text:
+            return False
     except requests.RequestException:
+        return False
+    # Cloudflare challenge (sites.ludicrous.cloud answers 403 to scripts even when live): ask a real browser
+    try:
+        out = subprocess.run(["node", str(ROOT / "scripts" / "js" / "page_status.js"), url], capture_output=True, text=True,
+                             timeout=90).stdout
+        return out.strip().startswith("200 ")
+    except (OSError, subprocess.TimeoutExpired):
         return False
 
 
@@ -295,6 +307,19 @@ def process(a: Agency, loc: dict, apply: bool, submit: bool) -> list[str]:
                 say(f"   {line}")
     except Exception as e:  # noqa: BLE001
         say(f"   A2P /contact-us form: ERROR {str(e)[:200]}")
+    # the snapshot's privacy step was "/privacy-policy-440453" → 404 on /privacy-policy (Cleverblu 23/11, South OC 21/12)
+    if site:
+        for f in a.get(SERVICES, "/funnels/funnel/list", {"locationId": lid}).get("funnels", []):
+            for st in f.get("steps", []) if "a2p" in (f.get("name") or "").lower() else []:
+                if re.fullmatch(r"/privacy-policy-\d+", st.get("url") or ""):
+                    say(f"   A2P site: privacy step {st['url']} → /privacy-policy" + (" ✓" if apply else ""))
+                    if apply:
+                        cur = a.call("GET", BACKEND, f"/funnels/funnel/{f['_id']}/step/{st['id']}")["data"]
+                        pp_a2p.backup(slugify(full["name"]), f"a2p-step-{st['id']}.json", cur)
+                        a.call("PUT", BACKEND, f"/funnels/funnel/step/{f['_id']}", body={
+                            **cur, "sequence": str(cur["sequence"]), "stepId": st["id"], "url": "/privacy-policy",
+                            "locationId": lid, "funnelId": f["_id"]})
+                        time.sleep(30)  # the live domain picks the new path up in under a minute
     site_live = bool(site) and all(live(f"{site}/{p}") for p in ("privacy-policy", "terms-of-use", "contact-us"))
     review: dict = {}
     if not site:
@@ -333,6 +358,9 @@ def process(a: Agency, loc: dict, apply: bool, submit: bool) -> list[str]:
         ready = site_live and st["numbers"] and not st["profile_missing"] and st["campaign_details"] and not cv_missing
         if st["brand"] or st["campaign"]:
             say(f"   A2P: brand {st['brand'] or '—'}, campaign {st['campaign'] or '—'}")
+        elif ready and submit and apply and lid not in IRS_OK:
+            say("   A2P: READY, but not submitted — IRS letter not checked yet (config/a2p_irs_ok.json; "
+                "legal name + address must match the CP 575/147C exactly)")
         elif ready and submit and apply:
             review = pp_a2p.compliance_review(a, lid, site)
             if not review.get("isCompliant"):

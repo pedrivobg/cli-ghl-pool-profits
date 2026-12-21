@@ -1,0 +1,4 @@
+{
+  "_doc": "A2P --submit only for sub-accounts listed here (Pedro 15/12: brand = legal name, EIN and address exactly as the IRS CP 575/147C). Add {loc_id: 'checked against <letter> on <date>'} after comparing the location's legalBusinessName/address with the letter.",
+  "accounts": {}
+}
