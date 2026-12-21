@@ -1,0 +1,152 @@
+{
+ "location": "OkwVYZUEbrfNYQLTG8uy",
+ "source": "Puddle Jumper Pool Service, CRM guide answers 21/12/2026 (puddle-85a1bd97). OK as is: M2, M3, M9, M21. M14/M15 = Google review tool (not editable). M17: 'knot' -> 'know' (typo). E-mail subjects kept. Decisions: re-entry YES (default), STOP on M1 NO, follow-ups weekdays only (pd_wc_guide_extras --loc), M12 5 days for repair/install, no welcome for repair/construction.",
+ "placeholders": {
+  "[First name]": "{{contact.first_name}}",
+  "[Rating Link]": "{{custom_values.nps_survey_link}}?email={{contact.email}}&phone={{contact.phone_raw}}"
+ },
+ "messages": [
+  {
+   "workflow": "No Response Follow-up",
+   "step": "SMS 2",
+   "code": "M4",
+   "by": "Puddle Jumper (CRM guide 21/12)",
+   "text": "Hi [First name]! Just checking in from Puddle Jumper Pools. Spots are filling up fast this week for initial pool maintenance estimates. Please call or text this number to reserve your time."
+  },
+  {
+   "workflow": "No Response Follow-up",
+   "step": "SMS 3",
+   "code": "M5",
+   "by": "Puddle Jumper (CRM guide 21/12)",
+   "text": "Hi [First name]! We understand now might not be the best time, but if you ever need pool cleaning or maintenance, we're here - Puddle Jumper Pools, (480) 388-0083"
+  },
+  {
+   "workflow": "Quote Sent Follow-up",
+   "step": "SMS 1",
+   "code": "M6",
+   "by": "Puddle Jumper (CRM guide 21/12)",
+   "text": "Hi [First name]! Just following up on the quote we sent you from Puddle Jumper Pools. Do you have any questions? We'd love to get the opportunity to work on your pool!"
+  },
+  {
+   "workflow": "Quote Sent Follow-up",
+   "step": "SMS 2",
+   "code": "M7",
+   "by": "Puddle Jumper (CRM guide 21/12)",
+   "text": "Hi [First name], still deciding? Your quote from Puddle Jumper Pools is ready whenever you are. Just reply here or call us at (480) 388-0083 if you have any questions!"
+  },
+  {
+   "workflow": "No-Show Follow-up",
+   "step": "SMS 1",
+   "code": "M8",
+   "by": "Puddle Jumper (CRM guide 21/12)",
+   "text": "Hi [First name], we missed you today! We had a pool service appointment scheduled. Would you like to reschedule? Reply here or call us at (480) 388-0083"
+  },
+  {
+   "workflow": "Won Stage",
+   "step": "Welcome Email",
+   "code": "M10",
+   "by": "Puddle Jumper (CRM guide 21/12)",
+   "subject": "Welcome to {{custom_values.friendly_business_name}}!",
+   "text": "[First name],\nWelcome aboard! We're thrilled to have you as part of the Puddle Jumper Pools family.\nHere's what you can expect from us:\n✅ Consistent, reliable service every visit\n✅ Chemical balancing and water testing\n✅ Equipment inspections included\n✅ Direct communication with your technician\nYour first service will be scheduled shortly. If you have any questions before then, don't hesitate to reach out.\n(480) 388-0083\nbilling@puddlejumperaz.com\nLooking forward to keeping your pool crystal clear!\nPuddle Jumper Team"
+  },
+  {
+   "workflow": "Won Stage",
+   "step": "SMS",
+   "code": "M11",
+   "by": "Puddle Jumper (CRM guide 21/12)",
+   "text": "Hi [First name]! Welcome to Puddle Jumper Pools. We're excited to have you on board. Your first service will be scheduled shortly. Questions? Call us at (480) 388-0083"
+  },
+  {
+   "workflow": "Review Request",
+   "step": "SMS - Request NPS Feedback",
+   "code": "M12",
+   "by": "Puddle Jumper (CRM guide 21/12)",
+   "text": "Hi [First name], thanks again for choosing Puddle Jumper Pools! How did we do? Please take 10 seconds to rate your experience here: [Rating Link] We really appreciate your feedback."
+  },
+  {
+   "workflow": "Review Request",
+   "step": "SMS - Ask What Went Wrong",
+   "code": "M13",
+   "by": "Puddle Jumper (CRM guide 21/12)",
+   "text": "Hi [First name], thank you for rating Puddle Jumper Pools. We're sorry we didn't earn 5 stars this time. What could we have done better? Just reply to this text. The owner reads every answer and will reach out to make it right."
+  },
+  {
+   "workflow": "Review Response - Positive",
+   "step": "SMS 1",
+   "code": "M16",
+   "by": "Puddle Jumper (CRM guide 21/12)",
+   "text": "Hi [First name]! Thank you so much for your kind review! We truly appreciate your support. Puddle Jumper team"
+  },
+  {
+   "workflow": "Review Response - Negative",
+   "step": "SMS 1",
+   "code": "M17",
+   "by": "Puddle Jumper (CRM guide 21/12)",
+   "text": "Hi [First name], we're sorry to hear about your experience with Puddle Jumper Pools. Please let us know how we can make it right. (480) 388-0083"
+  },
+  {
+   "workflow": "Lost Stage",
+   "step": "Email - Lost Customer Feedback",
+   "code": "M18",
+   "by": "Puddle Jumper (CRM guide 21/12)",
+   "subject": "Mind sharing some quick feedback, {{contact.first_name}}?",
+   "text": "[First name],\nI know you went a different direction with your pool care and as the business owner I wanted to ask you for a favor. Do you mind letting us know why you chose to go with someone else?\nI am always looking for feedback on how I can make my company stronger and will value any feedback you give us.\nIf you have 30 seconds to spare, just reply to this email or give us a call at (480) 388-0083.\nPuddle Jumper Team"
+  },
+  {
+   "workflow": "Lost Stage",
+   "step": "Email - 90 Day Check In",
+   "code": "M19",
+   "by": "Puddle Jumper (CRM guide 21/12)",
+   "subject": "How's your pool service going, {{contact.first_name}}?",
+   "text": "[First name],\nYou spoke to my company a while back and were interested in pool service, but we weren't able to earn your business.\nHow has your current company been performing? Are they doing the following:\n- Before & After pics every week\n- Weekly report with chemical readings\n- Sharing the status of your pool equipment\n- Leaving your yard clean\nIf not, ask them why. Our customers know the details about every single visit we make at their pool. If you're feeling left in the dark about what your pool guy is doing, come experience the Puddle Jumper Team\nPuddle Jumper Pools\n(480) 388-0083"
+  },
+  {
+   "workflow": "Reactivation Campaign - SMS",
+   "step": "SMS 1",
+   "code": "M20",
+   "by": "Puddle Jumper (CRM guide 21/12)",
+   "text": "Hi [First name]! It's been a while since we've had the pleasure of servicing your pool. We'd love to have you back at Puddle Jumper Pools! Reply here or call (480) 388-0083"
+  },
+  {
+   "workflow": "Reactivation Campaign - SMS",
+   "step": "SMS 3",
+   "code": "M22",
+   "by": "Puddle Jumper (CRM guide 21/12)",
+   "text": "Last message from us, [First name]! If you ever need pool service again, we're here. Puddle Jumper Pools. Call us at (480) 388-0083"
+  },
+  {
+   "workflow": "Reactivation Campaign - Email",
+   "step": "Email 1",
+   "code": "M23",
+   "by": "Puddle Jumper (CRM guide 21/12)",
+   "subject": "We miss you, {{contact.first_name}}! Here's a free inspection",
+   "text": "[First name],\nIt's been a while since we've had the pleasure of caring for your pool, and we wanted to reach out personally.\nAt Puddle Jumper Pools, we pride ourselves on consistent, reliable service, and we'd love to have you back.\nAs a returning customer, we're happy to offer you a complimentary pool inspection on your first visit back. No strings attached.\nReady to get your pool back in top shape?\nCall us: (480) 388-0083\nHope to hear from you soon!\nPuddle Jumper Team"
+  },
+  {
+   "workflow": "Reactivation Campaign - Email",
+   "step": "Email 2",
+   "code": "M24",
+   "by": "Puddle Jumper (CRM guide 21/12)",
+   "subject": "How's your pool been, {{contact.first_name}}?",
+   "text": "[First name],\nJust checking in to see how your pool has been.\nIf your current service isn't meeting your expectations, we'd love the chance to show you what Puddle Jumper Pools can do.\nOur clients enjoy:\n✅ Consistent weekly visits\n✅ Detailed chemical reports\n✅ Equipment inspections every visit\n✅ Direct communication with their technician\nGive us a shot, reply to this email or give us a call for a free estimate.\nPuddle Jumper Team\n(480) 388-0083"
+  },
+  {
+   "workflow": "Reactivation Campaign - Email",
+   "step": "Email 3",
+   "code": "M25",
+   "by": "Puddle Jumper (CRM guide 21/12)",
+   "subject": "One last note from {{custom_values.friendly_business_name}}",
+   "text": "[First name],\nThis will be our last follow-up. We don't want to overwhelm your inbox!\nIf you ever need pool service in the future, Puddle Jumper Pools will be here. We'd love to earn your business back.\nPuddle Jumper Team\n(480) 388-0083"
+  }
+ ],
+ "pending_messages": [
+  {
+   "workflow": "Missed New Lead - Initial SMS Follow-up",
+   "step": "SMS 1",
+   "code": "M1",
+   "by": "Puddle Jumper (CRM guide 21/12)",
+   "text": "Hi [First name]! This is Puddle Jumper Pools. We're sorry we missed your call. We will be calling you back shortly. Is this the best number to call you back at?",
+   "why": "workflow ainda não existe na conta (vem com o pp_mirror quando o número 480 entrar)"
+  }
+ ]
+}
