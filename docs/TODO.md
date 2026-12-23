@@ -39,7 +39,7 @@ repete isso em toda rodada. Auditoria semanal segue no thread próprio.
 
 ## Aberto hoje
 
-- 23/12 **Val – aniversários p/ calendário do time** (ClickUp chat Pool Profits, msg 80140076451831): data do Pedro desconhecida → pedida no recap 23/12 tarde; quando vier, responder na thread da Val (curto). Atif já respondeu.
+- 23/12 **Val – aniversários p/ "Pool Profits Team Calendar"** (ClickUp chat Pool Profits, msgs 80140076451831 e 80140076459601): data do Pedro desconhecida → pedida no recap 23/12 (tarde 2), junto com aceitar o convite do calendário (clique dele); quando vier, responder na thread da Val (curto). Escritório fechado 24-25/12.
 - 23/12 **WP Pools – 2 forms do site no CRM** (Success Team, 1k5hqkfj3y1 FECHADA, DM 80140076422101): FEITO (`scripts/wp_site_forms.py`: gatilho do 'Website Form Fill To Pipeline' + e-mail à Tiffany, campo 'Are You A New Customer?' J8V5fgV5cFYEtl6enJa6, mensagem de obrigado, consentimento). Falta: conferir a 1ª submissão real (card, SMS/e-mail); rodapé do site linka privacy do kinsta.cloud (avisado à Success Team).
 - 21/12 **WP Pools – campanha Early Buy 2027 (SMS/e-mail)** (Frank, Basecamp 10627290664, interno, "@Ed please advise"; texto do cliente + Early Buy 2027.xlsx): esperando a direção do Ed; se pedirem a mim → montar como campanha agendada (`pp_sms_campaign.py`), teste ZZ antes.
 
