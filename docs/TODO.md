@@ -39,6 +39,10 @@ repete isso em toda rodada. Auditoria semanal segue no thread próprio.
 
 ## Aberto hoje
 
+- 23/12 **ClickUp: token da sessão expirou** (sweep exit 2 às 00:05 UTC) → Pedro renovar (recap 23/12); até lá o sweep não marca lido.
+- 22/12 **wppools.com no Cloudflare da agência** (23:48 UTC, NS fish/lex); go.wppools.com ainda NXDOMAIN → na rodada diária conferir; resolvendo → site New A2P Verification + envio do A2P da WP Pools (86bd772rb).
+- 22/12 **Blissful Waters** (Basecamp 10631813485, Frank ao cliente): Frank vai trazer roteamento de ligação, caixa postal e missed call para revisar comigo → esperar o pedido dele.
+
 - 21/12 **WP Pools – campanha Early Buy 2027 (SMS/e-mail)** (Frank, Basecamp 10627290664, interno, "@Ed please advise"; texto do cliente + Early Buy 2027.xlsx): esperando a direção do Ed; se pedirem a mim → montar como campanha agendada (`pp_sms_campaign.py`), teste ZZ antes.
 
 
@@ -47,7 +51,7 @@ repete isso em toda rodada. Auditoria semanal segue no thread próprio.
 - 18/12 19:32 UTC **Pools of Perfection – questionário respondido** (Christopher): o survey criou sub-conta DUPLICADA "Pools Of Perfection" `yqd84BkUl9g3IY09RrhV` (vazia, fuso SP); dados aplicados na conta real `IQVYaiZoIeGYqq0oIWSH` (razão social "Pools Of Perfection of Armonk, Inc", EIN 465148582, telefone do negócio (914) 273-7946, "523 Main Street", rep cel +1 516 458 4031; backup). E-mail "Falta 1 passo"/PIT não precisa. Duplicada APAGADA 20/12 com OK do Pedro (backup em backup/pools-of-perfection/). Falta: rodada diária comentar na tarefa "Create GHL Account For Client Pools of Perfection" (EIN/telefone chegaram; falta logo, go. DNS, 1º número).
 
 - 18/12 **Pool Duck Wesley Chapel – Derek de backup NO AR** (IVR 'Ring Debbie + Derek (desktop)' 914eab85 nas 4 linhas, call_check 21/12 ok; `scripts/pdwc_derek_ivr.py rollback` volta só a Debbie). Ed confirmado por e-mail 21/12 (msg 1a2988742db606a2), Open Loop 1k5hqkfgukw fechado. Falta: conferir 1ª ligação real (perna do Derek).
-- 18/12 **Val – versão mobile do vídeo do CRM** (tarefa minha 1k5hqkfgudv prazo 23/12): Val respondida 21/12 ("by Wednesday", comentário 1800510000125008), Open Loop 1k5hqkfgtzb fechado. **Frank 21/12 pediu o mesmo vídeo de celular para a Stay Fresh** (Kris e Mike; e-mail 1a299b7d42237bdc "Fwd: Pool Profits App Demo") → respondido 22/12 (msg 1a29daa97cb5f48f, Open Loop 1k5hqkfhy8c fechado); na entrega mandar o link ao Frank também. FAZER até qua 23/12: vídeo pela receita `scripts/crm_video/README.md` em tela de celular mostrando o app Pool Profits (login novo do usuário demo: Forgot password no Gmail do Pedro) → Drive + comentário à Val na 1k5hqkffam8.
+- 18/12 **Val – versão mobile do vídeo do CRM** (tarefa minha 1k5hqkfgudv prazo 23/12): Val respondida 21/12 ("by Wednesday", comentário 1800510000125008), Open Loop 1k5hqkfgtzb fechado. **Frank 21/12 pediu o mesmo vídeo de celular para a Stay Fresh** (Kris e Mike; e-mail 1a299b7d42237bdc "Fwd: Pool Profits App Demo") → respondido 22/12 (msg 1a29daa97cb5f48f, Open Loop 1k5hqkfhy8c fechado); na entrega mandar o link ao Frank também. FAZER no turno de qua 23/12 (prazo da tarefa movido para 23/12 13:00 UTC na revisão da noite): vídeo pela receita `scripts/crm_video/README.md` em tela de celular mostrando o app Pool Profits (login novo do usuário demo: Forgot password no Gmail do Pedro) → Drive + comentário à Val na 1k5hqkffam8.
 - 18/12 Passion – John perguntou das fotos green-to-clean do Bradley (Basecamp 10621741480, thread Google & Meta ADS) = Open Loop da Val (1k5hqkfgtzc); nada meu (não me marcou, não é CRM). Basecamp: nenhuma foto de green-to-clean no projeto (busca 18/12).
 
 
