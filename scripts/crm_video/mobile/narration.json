@@ -1,0 +1,46 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "-4%",
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "Managing your leads",
+   "text": "Hi, and welcome to Pool Profits. Here's how to manage your leads from your phone. {app} Everything you'll see also works in the Pool Profits app, on the App Store and Google Play. You log in with the same email and password you use at app dot pool profits dot com."
+  },
+  {
+   "id": "c1",
+   "title": "1. Where leads live",
+   "text": "{opps} Open Opportunities, and pick the Pool Leads pipeline. {newlead} Every call, text, website form and ad lead lands here in New Lead, automatically. {card} Each card shows the lead's name and where they came from, like this inbound call. You never type a lead in by hand."
+  },
+  {
+   "id": "c2",
+   "title": "2. The stages",
+   "text": "{swipe} Swipe sideways to walk through the stages. {s_nr} No Response sends three follow up texts over about five days. {s_ic} In Communication and Scheduled send nothing. {s_qs} Quote Sent sends two follow up texts. {s_won} And the Won stages send a welcome, and later a review request."
+  },
+  {
+   "id": "c3",
+   "title": "3. Moving a card",
+   "text": "{open} To move a lead on your phone, tap the card to open it. {opptab} Then tap the opportunities icon, and tap the opportunity to edit it. {stage} Now tap Stage, {pick} and pick the new one, like In Communication. {save} Then tap Update. Move it the same day things change, because the stage is what triggers the follow ups."
+  },
+  {
+   "id": "c4",
+   "title": "4. Won and Lost",
+   "text": "{won} When you close the deal, pick the right Won stage: weekly service, repair or install, or construction. {lost} Not a fit? Use Lost or Not Qualified. And spam goes to Spam, so that number gets no more texts."
+  },
+  {
+   "id": "c5",
+   "title": "5. Contact details and notes",
+   "text": "{contact} Tap a lead to open it, and you'll see their phone, email and tags right at the top. {notes} Add a note after every call, like what you quoted and which day they want. Notes are what your team sees next time. {tasks} And add a task to remind you to call back."
+  },
+  {
+   "id": "c6",
+   "title": "6. Texts and calls",
+   "text": "{convs} The Conversations tab keeps every text and call with that lead in one thread, including the automatic follow ups. {reply} You can reply right from your phone. {notif} And turn on notifications in the Pool Profits app, so you see new leads right away."
+  },
+  {
+   "id": "c7",
+   "title": "7. Keep in mind",
+   "text": "{b1} A few things to keep in mind. Don't move old customers into New Lead, No Response or Quote Sent, or they'll get lead texts. {b2} Don't delete a lead. Move it to Lost or Spam instead. {b3} When a lead replies, the follow ups stop on their own. {b4} And if you have any questions, just message us."
+  }
+ ]
+}

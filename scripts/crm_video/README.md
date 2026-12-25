@@ -24,3 +24,10 @@ Rodar numa pasta de trabalho FORA do repo (scratchpad), com estes arquivos copia
 6. Depois: `python3 reset_sarah.py` (o arraste muda a Sarah de etapa) e `loom_demo.py cleanup` quando aprovado.
 
 Voz sintética: o texto não diz "Pedro here" (cliente que já ouviu o Pedro em call estranharia outra voz com o nome dele).
+
+## Versão de celular (24/12, tarefa 1k5hqkfgudv)
+`mobile/`: mesmo roteiro em tela de iPhone 14 Pro (393x852 @2x) dentro de moldura sobre o gradiente da marca, vídeo vertical
+1080x1920, 2:18. `run.sh` renomeia a conta para "Demo Pool Service" e volta "Test Snapshot" no EXIT (+ reset_sarah); depois
+`build_m.py <pasta>`. Login: o pw.txt antigo se perdeu → "Forgot password" do Demo Owner (senha nova só no pw.txt da pasta de trabalho).
+Test Snapshot sem número: a caixa de SMS não aceita texto (só destaque "Reply right from your phone"). Drive:
+https://drive.google.com/file/d/1Z5Wu4jTMVgebyX62ZQhSFmor14pdmZOS/view (link público, 5,6 MB).
