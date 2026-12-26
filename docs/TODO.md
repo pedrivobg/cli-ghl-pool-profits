@@ -39,6 +39,8 @@ repete isso em toda rodada. Auditoria semanal segue no thread próprio.
 
 ## Aberto hoje
 
+- 26/12 **ClickUp: token da sessão expirou** (sweep 401 às 00:05 UTC) → passo 1 do recap 26/12; renovado → rodar `cu_mark_read.py --sweep`. n8n fora (502) desde 25/12: ledger (linhas nightly 24-25/12, daily 25/12) e Basecamp não lidos pendentes → refazer quando voltar.
+
 - 24/12 **Bonneville – site no Lovable** (Success Team DM 2kyd9h1f-1094): FEITO (form eV0Jsarv em 25 páginas, lead real 11/12 ok, e-mail a service@ adicionado `scripts/bn_form_email.py`, respondido msg 80140076656393). Falta: remetente dos e-mails da conta = "Booneville Pool Maintenance " (domínio dedicado reply.bonnevillepool.com, sem endpoint conhecido) → passo do Pedro no recap 24/12 (Settings → Email Services → reply.bonnevillepool.com → From name "Bonneville Pool Maintenance").
 - 23/12 **WP Pools – GHL Integrations** (Success Team, tarefa 1k5hqkfj3y5, Onboarding @ WP Pools): Google Ads + GBP conectados (conferido 24/12 00:05 UTC); GA4 falta → passo do Pedro no recap (tela: Settings → Integrations → Google Analytics, propriedade da WP Pools). Comentado (1800510000136140). Depois: conferir e fechar.
 
