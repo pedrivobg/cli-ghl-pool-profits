@@ -137,7 +137,7 @@ def cmd_status(a: Agency, locs: list[dict]) -> None:
               + (f" | ERRORS {r['campaign_errors']}" if r["campaign_errors"] else ""))
 
 
-def build_campaign(a: Agency, full: dict, site: str, validation_id: str = "") -> dict:
+def build_campaign(a: Agency, full: dict, site: str, validation_id: str = "", privacy_url: str = "") -> dict:
     """Campaign details exactly as the SOP: Low Volume Standard, manual setup, opt-in by website, approved texts."""
     legal = (full.get("legalBusinessName") or full.get("name") or "").strip()
     fix = lambda t: t.replace("..", ".")  # noqa: E731  legal names ending in "inc." / "LLC."
@@ -149,7 +149,7 @@ def build_campaign(a: Agency, full: dict, site: str, validation_id: str = "") ->
         "endUserConsent": fix(SOP_CONSENT.format(legal=legal, site=site)),
         "optInKeywords": "START, SUBSCRIBE",
         "optInMessage": fix(SOP_OPTIN_MSG.format(legal=legal)),
-        "privacyPolicyUrl": f"{site}/privacy-policy", "termsAndConditionsUrl": f"{site}/terms-of-use",
+        "privacyPolicyUrl": privacy_url or f"{site}/privacy-policy", "termsAndConditionsUrl": f"{site}/terms-of-use",
         "optInMethod": "website", "optInImageUrl": f"{site}/contact-us",
         "checkboxStates": {k: True for k in ("optInMethodMentioned", "websiteLiveNoErrors", "businessWebsiteLinkProvided",
                                              "optInFormCompliant", "tosPrivacyPolicyAdded", "tosCorrect",
@@ -181,6 +181,7 @@ def main() -> None:
     p.add_argument("--to", help="forward target, E.164")
     p.add_argument("--number", help="only this GHL number")
     p.add_argument("--site", help="base URL for privacy/terms (default: from custom values)")
+    p.add_argument("--privacy-url", default="", help="full privacy URL when the page slug is not /privacy-policy (WP Pools: /privacy-policy-440453)")
     args = p.parse_args()
     a = Agency()
 
@@ -196,7 +197,7 @@ def main() -> None:
         site = args.site or a2p_site(loc, a)
         if not site:
             sys.exit("no privacy_policy custom value; pass --site https://go.<domain>")
-        new = build_campaign(a, full, site)
+        new = build_campaign(a, full, site, privacy_url=args.privacy_url)
         print(json.dumps(new, indent=1, ensure_ascii=False))
         if args.apply:
             backup(slug, "twilio-accounts.json", tw)
