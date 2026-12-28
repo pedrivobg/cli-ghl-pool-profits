@@ -24,3 +24,7 @@ Rodar numa pasta de trabalho FORA do repo (scratchpad), com estes arquivos copia
 6. Depois: `python3 reset_sarah.py` (o arraste muda a Sarah de etapa) e `loom_demo.py cleanup` quando aprovado.
 
 Voz sintética: o texto não diz "Pedro here" (cliente que já ouviu o Pedro em call estranharia outra voz com o nome dele).
+
+## Versão celular (app Pool Profits)
+
+O app nativo não roda neste ambiente (sem emulador). Caminho: Android ligado no USB com depuração, scrcpy (já traz o adb) numa pasta liberada no Remote Control; `adb shell input` para tocar/rolar e `adb shell screenrecord` para gravar (até 3 min por arquivo). Celular em Não perturbe. Usuário demo recriado em 21/12 (o antigo foi apagado). Narração, legendas e montagem iguais, em 1080x1920.
