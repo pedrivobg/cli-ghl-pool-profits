@@ -3,7 +3,7 @@
 
 The data is inlined into the page (placeholder /*DASH_DATA*/null) and POSTed to the n8n workflow
 "Team Dashboard (team board page)" (c7AKOYjXblWMtsrW), which stores it in the data table "Team Dashboard"
-and serves it at https://n8n.valenteai.cloud/webhook/team-dash?k=<viewer key>.
+and serves it at https://n8n.vortexsystems.tech/webhook/team-dash?k=<viewer key>.
 
 Admin key: env CRM_GUIDE_ADMIN_KEY (the same key as the CRM guide; also in the workflow's "Check admin key"
 node). The viewer key lives only in the "Check viewer key" node. Never commit either.
@@ -19,7 +19,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HOST = "https://n8n.valenteai.cloud/webhook"
+HOST = "https://n8n.vortexsystems.tech/webhook"
 
 
 def build(page_json):

@@ -1,6 +1,6 @@
 # Inbox automático — n8n detecta, Claude faz (04/11)
 
-**n8n** (https://n8n.valenteai.cloud/workflow/ktHFt1DCNDSxWHjd): só detecta, **sem IA, sem responder, sem criar
+**n8n** (https://n8n.vortexsystems.tech/workflow/ktHFt1DCNDSxWHjd): só detecta, **sem IA, sem responder, sem criar
 tarefa, sem gastar token**. Seg–sex a cada 15 min das 9h às 12h45 e de hora em hora das 13h às 19h (America/Sao_Paulo).
 
 - **Fontes** (o que vi nos últimos 14 dias de e-mail/ClickUp/Basecamp):

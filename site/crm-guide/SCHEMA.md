@@ -58,7 +58,7 @@ One interactive page (`site/crm-guide/index.html`) serves every client; only thi
 ## Publicar (padrão para todo cliente novo, antes do go-live) — hospedado no n8n, link público automático
 1. `scripts/pp_crm_guide.py <slug>` → `site/crm-guide/data/<slug>.json` (revisar).
 2. `CRM_GUIDE_ADMIN_KEY=… scripts/pp_crm_guide_publish.py <slug>` → imprime o link
-   `https://n8n.valenteai.cloud/webhook/crm-guide?c=<key>` (guardado em `config/crm_guide_links.json`; republicar
+   `https://n8n.vortexsystems.tech/webhook/crm-guide?c=<key>` (guardado em `config/crm_guide_links.json`; republicar
    mantém o link e as respostas). Mudou o layout (`index.html`/logo) → `pp_crm_guide_publish.py --template` (vale para
    todos os clientes na hora). A chave de admin está no nó "Check admin key" do workflow n8n
    `SlfpWZmKH1d62hB9` (nunca no repo).

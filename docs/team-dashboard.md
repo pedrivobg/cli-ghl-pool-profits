@@ -1,6 +1,6 @@
 # Dashboard do time (ClickUp 86bd0jxy6, Pedro 7/12: "faz 100% do dashboard pro time")
 
-Página pública (Pedro 7/12: "HTML para colocar publicamente"): **https://n8n.valenteai.cloud/webhook/team-dash?k=<chave>**
+Página pública (Pedro 7/12: "HTML para colocar publicamente"): **https://n8n.vortexsystems.tech/webhook/team-dash?k=<chave>**
 — a chave de leitura fica só no nó "Check viewer key" do workflow n8n "Team Dashboard (team board page)"
 (`c7AKOYjXblWMtsrW`); nunca no repo. Página: `site/team-dashboard/index.html` (HTML puro, gráficos em SVG, celular). Dados embutidos no placeholder `/*DASH_DATA*/null`; o workflow guarda o HTML pronto na tabela n8n "Team Dashboard"
 (`gpxvtCyeQpR7bqRu`, linha `key=page`) e responde com `noindex`/`no-store`. Webhook com `ignoreBots`: curl/headless sem

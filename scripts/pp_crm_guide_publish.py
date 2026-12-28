@@ -5,7 +5,7 @@
   scripts/pp_crm_guide_publish.py --template           # page layout (site/crm-guide/index.html + logo)
 
 n8n workflow "CRM Guide (client pages + answers)" (SlfpWZmKH1d62hB9) serves
-  https://n8n.valenteai.cloud/webhook/crm-guide?c=<key>
+  https://n8n.vortexsystems.tech/webhook/crm-guide?c=<key>
 and saves the client's answers in the n8n data table "CRM Guide Answers" (tju295LzOR6tfp8J); "Send to Pedro" emails
 pedro@ (cc Frank). Each client's key (= the link) lives in config/crm_guide_links.json and never changes on republish.
 Admin key: env CRM_GUIDE_ADMIN_KEY (also inside the workflow's "Check admin key" node). Never commit it.
@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site" / "crm-guide"
 LINKS = ROOT / "config" / "crm_guide_links.json"
-HOST = "https://n8n.valenteai.cloud/webhook"
+HOST = "https://n8n.vortexsystems.tech/webhook"
 
 
 def admin_key():
