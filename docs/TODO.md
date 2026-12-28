@@ -41,6 +41,18 @@ repete isso em toda rodada. Auditoria semanal segue no thread próprio.
 Nenhuma rotina abre, responde, marca lido, etiqueta, arquiva, resume ou cita (recap, ledger, TODO, log, ClickUp). Pode ficar não lido:
 ignorar na conferência final do `is:unread`. Não falar com Ed/Jonathan sobre esse assunto em canal nenhum.
 
+**Regra — recap nunca é copiado (Pedro 28/12)**: o recap de 28/12 10h32 pediu ao Pedro para preparar o Android do vídeo que já tinha sido
+entregue às 9h08, porque o item veio copiado do recap anterior. Montar "O que é seu" do zero a partir deste TODO (depois do `git pull`) e,
+antes de listar cada item, conferir a seção "Concluído há pouco", o fim do log e o estado ao vivo. Feito = não aparece.
+
+## Concluído há pouco (não pedir, não refazer; apagar linhas com mais de 10 dias)
+
+- 28/12 **Vídeo do app no celular**: gravado, aprovado e ENTREGUE (Val na 1k5hqkffam8, respondeu "amazing"; Frank por e-mail para Kris e Mike). Tarefa 1k5hqkfgudv fechada, conta demo limpa (nome, 11 leads, usuário). Nada de Android/scrcpy. Vídeo que vale: Drive 1I_k9vKzppgx8AeP3ly3CjhwwXnV752DV.
+- 28/12 **n8n em endereço novo** (n8n.vortexsystems.tech; o antigo não volta): GHL, repo, ClickUp e Basecamp trocados; links novos do guia enviados aos 5 clientes, ao Frank e à Val. Callback nova cadastrada pelo Pedro no Basecamp e no Google Cloud.
+- 28/12 **Bonneville, nome do remetente**: Pedro corrigiu na tela.
+- 28/12 **Compra de número** = time (Frank); **Google Analytics** = Val. Nunca listar como passo do Pedro.
+- 20/12 **Pools of Perfection duplicada**: apagada com OK do Pedro.
+
 ## Aberto hoje
 
 - 28/12 **Precision – Mariel pediu etapas** (e-mail "GHL Opps" 1a2bccf2438be1a6): FEITO e conferido ao vivo: Wrong Number + Home Warranty (depois de Not Qualified) e Current Customer (depois de Recurring Customer) no pipeline Pool Leads `jd6iMHHOT0UZk6xqhyET` (backup backup/precision-pools/). Falta: resposta à Mariel = [Aprovar] no recap 28/12 (atualizado 3) → quando o Pedro aprovar, responder no thread dela.
