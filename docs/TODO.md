@@ -47,6 +47,7 @@ antes de listar cada item, conferir a seção "Concluído há pouco", o fim do l
 
 ## Concluído há pouco (não pedir, não refazer; apagar linhas com mais de 10 dias)
 
+- 28/12 **Precision – etapas da Mariel**: Wrong Number, Home Warranty, Current Customer no Pool Leads (conferido ao vivo 14:3x UTC); resposta aprovada pelo Pedro enviada no thread "GHL Opps".
 - 28/12 **Vídeo do app no celular**: gravado, aprovado e ENTREGUE (Val na 1k5hqkffam8, respondeu "amazing"; Frank por e-mail para Kris e Mike). Tarefa 1k5hqkfgudv fechada, conta demo limpa (nome, 11 leads, usuário). Nada de Android/scrcpy. Vídeo que vale: Drive 1I_k9vKzppgx8AeP3ly3CjhwwXnV752DV.
 - 28/12 **n8n em endereço novo** (n8n.vortexsystems.tech; o antigo não volta): GHL, repo, ClickUp e Basecamp trocados; links novos do guia enviados aos 5 clientes, ao Frank e à Val. Callback nova cadastrada pelo Pedro no Basecamp e no Google Cloud.
 - 28/12 **Bonneville, nome do remetente**: Pedro corrigiu na tela.
@@ -55,7 +56,6 @@ antes de listar cada item, conferir a seção "Concluído há pouco", o fim do l
 
 ## Aberto hoje
 
-- 28/12 **Precision – Mariel pediu etapas** (e-mail "GHL Opps" 1a2bccf2438be1a6): FEITO e conferido ao vivo: Wrong Number + Home Warranty (depois de Not Qualified) e Current Customer (depois de Recurring Customer) no pipeline Pool Leads `jd6iMHHOT0UZk6xqhyET` (backup backup/precision-pools/). Falta: resposta à Mariel = [Aprovar] no recap 28/12 (atualizado 3) → quando o Pedro aprovar, responder no thread dela.
 - 27/12 **Pool Duck Westchase – site novo** (e-mail "Pool Duck Westchase Set Up", Chris/Vik/Atif): reply-all enviado 28/12 12:1x UTC com a linha GBP - WEBSITE (656) 221-1189 e o embed do form "Pool Request Form (on the website)" `fPacTDhfNdYtqI6XG0U4` (no "Website Form Fill To Pipeline" publicado, conferido). Falta: quando a página poolduck.com/locations/westchase estiver com o form → testar (contato ZZ TEST, apagar depois).
 - 24/12 **Bonneville – site no Lovable** (Success Team DM 2kyd9h1f-1094): FEITO (form eV0Jsarv em 25 páginas, lead real 11/12 ok, e-mail a service@ adicionado `scripts/bn_form_email.py`, respondido msg 80140076656393). Falta: remetente dos e-mails da conta = "Booneville Pool Maintenance " (domínio dedicado reply.bonnevillepool.com, sem endpoint conhecido) → Pedro CORRIGIU na tela 28/12. Falta: conferir o From no próximo e-mail real enviado pela conta.
 - 23/12 **WP Pools – GHL Integrations** (Success Team, tarefa 1k5hqkfj3y5, Onboarding @ WP Pools): Google Ads + GBP conectados (conferido 24/12 00:05 UTC); GA4 falta → é da Val (Pedro 28/12: sem acesso ao GA) → no turno, comentar na tarefa pedindo à Val para conectar o GA da WP Pools. Comentado (1800510000136140). Depois: conferir e fechar.
