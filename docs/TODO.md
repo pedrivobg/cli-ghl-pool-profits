@@ -39,6 +39,7 @@ repete isso em toda rodada. Auditoria semanal segue no thread próprio.
 
 ## Aberto hoje
 
+- 27/12 **Pool Duck Westchase – site novo** (e-mail "Pool Duck Westchase Set Up" do Chris, Val me copiou para a parte do GHL). Turno seg 28/12: reply-all curto com a linha "GBP - WEBSITE" da sub-conta Westchase e o embed do form "Pool Request Form (on the website)" (é o que cai no pipeline pelo "Website Form Fill To Pipeline"); GBP/e-mail/redes/fotos = Val/Frank. Depois testar o form na página e apagar o teste.
 - 24/12 **Bonneville – site no Lovable** (Success Team DM 2kyd9h1f-1094): FEITO (form eV0Jsarv em 25 páginas, lead real 11/12 ok, e-mail a service@ adicionado `scripts/bn_form_email.py`, respondido msg 80140076656393). Falta: remetente dos e-mails da conta = "Booneville Pool Maintenance " (domínio dedicado reply.bonnevillepool.com, sem endpoint conhecido) → passo do Pedro no recap 24/12 (Settings → Email Services → reply.bonnevillepool.com → From name "Bonneville Pool Maintenance").
 - 23/12 **WP Pools – GHL Integrations** (Success Team, tarefa 1k5hqkfj3y5, Onboarding @ WP Pools): Google Ads + GBP conectados (conferido 24/12 00:05 UTC); GA4 falta → é da Val (Pedro 28/12: sem acesso ao GA) → no turno, comentar na tarefa pedindo à Val para conectar o GA da WP Pools. Comentado (1800510000136140). Depois: conferir e fechar.
 
