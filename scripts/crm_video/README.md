@@ -27,4 +27,6 @@ Voz sintética: o texto não diz "Pedro here" (cliente que já ouviu o Pedro em 
 
 ## Versão celular (app Pool Profits)
 
-O app nativo não roda neste ambiente (sem emulador). Caminho: Android ligado no USB com depuração, scrcpy (já traz o adb) numa pasta liberada no Remote Control; `adb shell input` para tocar/rolar e `adb shell screenrecord` para gravar (até 3 min por arquivo). Celular em Não perturbe. Usuário demo recriado em 21/12 (o antigo foi apagado). Narração, legendas e montagem iguais, em 1080x1920.
+Sessão local no Windows do Pedro + janela "Tela do telefone" (Vincular ao Celular). Funciona sem USB: ffmpeg gdigrab na área da janela; clique normal pega; deslize só com eventos reais de mouse (`mouse_event` com movimento absoluto). Janela o maior possível (522 px de largura borra em 1080) e `-draw_mouse 0`.
+
+Edição 1080x1920: degradê azul, logo, título do capítulo, app numa moldura de ~700-760 px, destaques + etiquetas, legendas, cartões de abertura/fim. Cortar a barra de status e a de gesto. O app abre filtrado em leads abertos (Filters → Clear All mostra Won/Lost). Na Test Snapshot não mostrar as etapas ⛔ Not Qualified e ⭐ Current Customer (não são do modelo) nem o fim da lista de conversas.
