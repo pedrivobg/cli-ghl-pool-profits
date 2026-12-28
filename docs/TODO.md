@@ -37,6 +37,10 @@ não toca, site/form fora, cliente travado hoje, prazo hoje) → e-mail próprio
 marcar o thread lido e contar no recap. (5) Fim: `is:unread` = só o recap (+ [URGENTE]). O texto do n8n (nó "One batch for Claude")
 repete isso em toda rodada. Auditoria semanal segue no thread próprio.
 
+**Regra — assuntos só do Pedro (Pedro 28/12; vale acima da limpeza)**: e-mail com assunto contendo "Looking ahead to 2027" é tratado só pelo Pedro.
+Nenhuma rotina abre, responde, marca lido, etiqueta, arquiva, resume ou cita (recap, ledger, TODO, log, ClickUp). Pode ficar não lido:
+ignorar na conferência final do `is:unread`. Não falar com Ed/Jonathan sobre esse assunto em canal nenhum.
+
 ## Aberto hoje
 
 - **28/12 TURNO (9–13 BRT) – LINKS NOVOS do guia do CRM e do dashboard (Pedro 28/12: "não vou renovar o valente, está decidido, atualize tudo que precisar").** O endereço `n8n.valenteai.cloud` morreu; o novo é `n8n.vortexsystems.tech` (mesmos caminhos e chaves; links em `config/crm_guide_links.json`, todos conferidos). Já feito 28/12: comentários do ClickUp e o post da Cleverblu no Basecamp editados no lugar. Falta mandar, só no turno, sem nova aprovação, conferindo antes nos Enviados se já não foi:
