@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Google Ads Lead Form (+ SMS asset) → CRM, per account (Val 30/11: Corolla 86bcp75bk, Clear Pool 86bc6vvha).
 
-    python3 scripts/pp_ads_leadflows.py <corolla|clearpool> plan
-    python3 scripts/pp_ads_leadflows.py <corolla|clearpool> test --to pedro@poolprofits.com
-    python3 scripts/pp_ads_leadflows.py <corolla|clearpool> apply
+    python3 scripts/pp_ads_leadflows.py <corolla|clearpool|poolshack> plan
+    python3 scripts/pp_ads_leadflows.py <corolla|clearpool|poolshack> test --to pedro@poolprofits.com
+    python3 scripts/pp_ads_leadflows.py <corolla|clearpool|poolshack> apply
 
 Same shape as `bv_ads_launch.py` (Bonneville 19/11), parameterized:
 - "Google Ads Lead Form - New Lead": Google Lead Form Submitted (adAccountId of the account) → spam/DND or already in the
@@ -47,6 +47,15 @@ ACCOUNTS = {
         "page_field": None, "folder_of": "AdWords Form - New Lead",
         "customer": ["current customer", "existing customer"],
         "sms": None,  # "AdWords SMS - New Lead" already live on 520-777-1392
+    },
+    # Val 29/12: Google Ads SMS to the Repairs line came in with no tag. Lead form flow is ps_lead_form.py (live): SMS only.
+    "poolshack": {
+        "loc": "3CozZ1NfujYWEPIYgzx0", "name": "The Pool Shack", "brand": "The Pool Shack",
+        "owner": ("Rob", "aLOlBW4qUvVVf1GOopah", "thepoolshackaz@gmail.com"),
+        "pipeline": "YAWctFyQuPj6SncrCYJL", "new_lead": "f682f58d-ae36-436b-99bd-9d116e5a3a63", "value": "",
+        "page_field": None, "folder_of": "Google Ads LP - Weekly",
+        "customer": ["existing customer", "recurring customer", "won"],
+        "sms": ["+14804181231", "+14805683370"], "keys": ["sms"],  # Ads lines Weekly / Repairs (ps_ads_lines.py)
     },
 }
 SPAM = ["spam", "spam likely", "dnd"]
@@ -138,7 +147,8 @@ def build(key: str, test_to: str | None = None) -> list[dict]:
 def trigger(key: str, wid: str, first: str, loc: dict) -> dict:
     if key == "sms":
         conds = [{"operator": "==", "field": "message.type", "value": 2, "title": "Reply channel", "type": "select"},
-                 {"operator": "contains-any", "field": "inbound_number", "value": [C["sms"]], "title": "In phone number",
+                 {"operator": "contains-any", "field": "inbound_number", "value": C["sms"] if isinstance(C["sms"], list) else [C["sms"]],
+                  "title": "In phone number",
                   "type": "multiselect", "id": "inbound-twilio-number"}]
         kind, name, master = "customer_reply", "Customer Replied", "highlevel"
     else:
@@ -165,7 +175,7 @@ def check(a: Agency, wid: str, name: str) -> bool:
 
 
 def keys() -> list[str]:
-    return ["form", "sms"] if C["sms"] else ["form"]
+    return C.get("keys") or (["form", "sms"] if C["sms"] else ["form"])
 
 
 def test(a: Agency, folder: str | None, to: str) -> int:
