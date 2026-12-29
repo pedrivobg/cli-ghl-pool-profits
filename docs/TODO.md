@@ -47,6 +47,7 @@ antes de listar cada item, conferir a seção "Concluído há pouco", o fim do l
 
 ## Concluído há pouco (não pedir, não refazer; apagar linhas com mais de 10 dias)
 
+- 29/12 **Pool Shack SMS do Google Ads** (Val): contato de 26/12 tagueado adwords; fluxo "Google Ads SMS - New Lead" nas linhas Weekly 418-1231 + Repairs 568-3370 (`pp_ads_leadflows.py poolshack`, testado ZZ). Val respondida.
 - 28/12 **NorTex obrigado winter inspection**: Atif trocou a description; conferida no preview e respondida (só falta o 1º lead real).
 - 28/12 **Precision – etapas da Mariel**: Wrong Number, Home Warranty, Current Customer no Pool Leads (conferido ao vivo 14:3x UTC); resposta aprovada pelo Pedro enviada no thread "GHL Opps".
 - 28/12 **Vídeo do app no celular**: gravado, aprovado e ENTREGUE (Val na 1k5hqkffam8, respondeu "amazing"; Frank por e-mail para Kris e Mike). Tarefa 1k5hqkfgudv fechada, conta demo limpa (nome, 11 leads, usuário). Nada de Android/scrcpy. Vídeo que vale: Drive 1I_k9vKzppgx8AeP3ly3CjhwwXnV752DV.
@@ -57,6 +58,7 @@ antes de listar cada item, conferir a seção "Concluído há pouco", o fim do l
 
 ## Aberto hoje
 
+- 29/12 **Bonneville – LP Meta (quiz)** (Val, tarefa 1k5hqkfj51e; minha 1k5hqkfjfzr, prazo 8/1): respondido à Val e ao Atif (pedido form GHL + TY). Falta: (1) ok do Pedro para comprar o número Meta (recap 29/12 atualizado: "compra" ou "frank") → encaminhar ao Justin + passar ao Atif; (2) quando o Atif der o form: "Meta Ads Form - New Lead" + "Meta Ads Call" (atendida e perdida) com SMS+e-mail ao Justin, origem Meta, card em Pool Leads → New Lead (padrão `pc_meta_lp.py`/`pc_meta_call.py`), teste ZZ. Google Ads intocado.
 - 27/12 **Pool Duck Westchase – site novo** (e-mail "Pool Duck Westchase Set Up", Chris/Vik/Atif): reply-all enviado 28/12 12:1x UTC com a linha GBP - WEBSITE (656) 221-1189 e o embed do form "Pool Request Form (on the website)" `fPacTDhfNdYtqI6XG0U4` (no "Website Form Fill To Pipeline" publicado, conferido). Falta: quando a página poolduck.com/locations/westchase estiver com o form → testar (contato ZZ TEST, apagar depois).
 - 24/12 **Bonneville – site no Lovable** (Success Team DM 2kyd9h1f-1094): FEITO (form eV0Jsarv em 25 páginas, lead real 11/12 ok, e-mail a service@ adicionado `scripts/bn_form_email.py`, respondido msg 80140076656393). Falta: remetente dos e-mails da conta = "Booneville Pool Maintenance " (domínio dedicado reply.bonnevillepool.com, sem endpoint conhecido) → Pedro CORRIGIU na tela 28/12. Falta: conferir o From no próximo e-mail real enviado pela conta.
 - 23/12 **WP Pools – GHL Integrations** (Success Team, tarefa 1k5hqkfj3y5, Onboarding @ WP Pools): Google Ads + GBP conectados (conferido 24/12 00:05 UTC); GA4 falta → é da Val (Pedro 28/12: sem acesso ao GA) → no turno, comentar na tarefa pedindo à Val para conectar o GA da WP Pools. Comentado (1800510000136140). Depois: conferir e fechar.
