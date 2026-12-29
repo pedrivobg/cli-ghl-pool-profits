@@ -5,7 +5,8 @@
   pp_a2p.py campaign -n "<name>" [--apply]           campaign details from the Southern model (dry-run by default)
   pp_a2p.py forward -n "<name>" --to +1XXXXXXXXXX [--number +1...] [--apply]   call forwarding per number
   pp_a2p.py submit -n "<name>" --yes                 SUBMITS the standard (low volume) brand + campaign. Paid,
-                                                     goes to the carriers: only after Pedro approves.
+                                                     goes to the carriers. First submissions: use pp_a2p_auto.py
+                                                     (standing approval, Pedro 29/12); resubmissions: ask Pedro.
 
 Found 10/11 from the Trust Center bundle (appcdn …/revex/phone-integration, module LocationTrustCenterV2):
 - Business Profile (A2P fields): GET/PUT services /locations/{loc} — legalBusinessName, businessInformation
@@ -225,7 +226,7 @@ def main() -> None:
         if r["brand"] or r["campaign"]:
             sys.exit(f"already submitted: brand {r['brand']}, campaign {r['campaign']}")
         if not args.yes:
-            sys.exit("paid submission to the carriers: run again with --yes (only after Pedro approves)")
+            sys.exit("paid submission: use pp_a2p_auto.py (automatic, approved by Pedro 29/12) or run again with --yes")
         backup(slug, "twilio-accounts-before-submit.json", tw)
         out = a.call("POST", ISV, f"/compliance/{full['companyId']}/standard-registration/{loc['id']}?brandType=standard")
         print(json.dumps(out, indent=1)[:2000])

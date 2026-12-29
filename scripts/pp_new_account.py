@@ -359,8 +359,7 @@ def process(a: Agency, loc: dict, apply: bool, submit: bool) -> list[str]:
         if st["brand"] or st["campaign"]:
             say(f"   A2P: brand {st['brand'] or '—'}, campaign {st['campaign'] or '—'}")
         elif ready and submit and apply and lid not in IRS_OK:
-            say("   A2P: READY, but not submitted — IRS letter not checked yet (config/a2p_irs_ok.json; "
-                "legal name + address must match the CP 575/147C exactly)")
+            say("   A2P: READY, waiting on the IRS letter → pp_a2p_auto.py letter, then pp_a2p_auto.py run submits it")
         elif ready and submit and apply:
             review = pp_a2p.compliance_review(a, lid, site)
             if not review.get("isCompliant"):
