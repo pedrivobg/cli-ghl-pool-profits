@@ -476,6 +476,10 @@ class Mirror:
             at = st.get("attributes") or {}
             if st.get("type") == "assign_user" and not at.get("user_list"):
                 at["user_list"] = [self.main_user]
+                # without the round-robin weights the step assigns nobody (Miracle 29/12, tested)
+                at.update({"traffic_weightage": {self.main_user: 1},
+                           "traffic_index": [{"id": self.main_user, "indexes": [1]}], "total_index": 1})
+                at.pop("customUserList", None)
                 self.say(f"      '{st.get('name')}': usuário principal da conta (o master não tem usuário)")
             sub = at.get(at.get("type")) if isinstance(at.get(at.get("type")), dict) else None
             if st.get("type") == "internal_notification" and sub and sub.get("userType") == "user" \

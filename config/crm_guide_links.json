@@ -93,5 +93,10 @@
     "key": "south-95c916f0",
     "name": "South OC Pools Service and Repairs",
     "url": "https://n8n.vortexsystems.tech/webhook/crm-guide?c=south-95c916f0"
+  },
+  "miracle-pools": {
+    "key": "miracle-89294ed2",
+    "name": "Miracle Pools",
+    "url": "https://n8n.vortexsystems.tech/webhook/crm-guide?c=miracle-89294ed2"
   }
 }

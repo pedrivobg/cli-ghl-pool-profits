@@ -46,6 +46,7 @@ entregue às 9h08, porque o item veio copiado do recap anterior. Montar "O que �
 antes de listar cada item, conferir a seção "Concluído há pouco", o fim do log e o estado ao vivo. Feito = não aparece.
 
 ## Concluído há pouco (não pedir, não refazer; apagar linhas com mais de 10 dias)
+- 29/12 **Miracle Pools – conta nova** (questionário 14:48 UTC, `SYuoS7Hdjk14LCXPCoNx`): survey, fuso NY, perfil A2P, usuário Greg, sequência do modelo (audit 0 ALTA, ready 0 ERRO), add owner testado; guia `miracle-89294ed2` enviado ao Greg (cc Frank); e-mail "Falta 1 passo"/PIT não precisa.
 - 29/12 **Frank – 4 rascunhos do turno** enviados (Puddle Jumper/EO QR+A2P 12:15 UTC, WP Pools IRS, Capital 14:3x UTC).
 
 - 29/12 **Capital – forms do site novo no CRM** (cap_site_forms.py) e **QR da East Orlando** conferido; South OC tarefa 1k5hqkfhxmn → 5/1 (esperando carta do IRS do Steve).
@@ -63,6 +64,7 @@ antes de listar cada item, conferir a seção "Concluído há pouco", o fim do l
 
 ## Aberto hoje
 
+- 29/12 **Miracle Pools – falta do time** (tarefa 1k5hqkfjan3, DM Frank 80140077226974): 1º número 239 (Frank, KYC) → eu compro as outras 2 linhas + encaminhamento; Frank conecta go.miracle-pools.com ao site "New A2P Verification" + CNAME do Greg; logo → custom value Logo URL. A2P sai sozinho (`pp_a2p_auto.py run`). Fechar a tarefa com número + A2P enviado.
 - 29/12 **Capital – forms do site novo**: conferir a 1ª submissão real (forms CVLHhZAk0Tj0tGYEIaEZ + jDqqfx8kgmtad7vgiBuO no "Website Form Fill To Pipeline") quando o site for ao ar no domínio real; Frank respondido 29/12 (80140077209729).
 
 - 29/12 **Bonneville – LP Meta (quiz)** (Val, tarefa 1k5hqkfj51e; minha 1k5hqkfjfzr, prazo 8/1): número e ligações PRONTOS (ver acima), passado ao Atif e à Val na tarefa. Falta: Atif mandar o nome do form do quiz + URL do obrigado → "Meta Ads Form - New Lead" (todas as respostas, SMS+e-mail ao Justin, origem Meta, card em New Lead; padrão `pc_meta_lp.py`), teste ZZ e conferir a 1ª ligação real na linha (card com origem "Meta Ads - Phone Call", sem card em dobro). Google Ads intocado. Se aparecer na conta um 2º número (385) 758-5845 (compra que deu timeout 29/12) → avisar o Pedro.

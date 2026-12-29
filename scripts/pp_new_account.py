@@ -79,6 +79,7 @@ def rep_from(text: str, fallback_name: str) -> dict:
     phone = next((e164(x) for x in lines if len(re.sub(r"\D", "", x)) >= 10), "")
     name = next((x for x in lines if "@" not in x and len(re.sub(r"\D", "", x)) < 7 and x.lower() not in titles),
                 fallback_name or "")
+    name = re.split(r"\s*[|,]\s*", name)[0].strip()  # "Greg Teets | Owner, Miracle Pools" (Miracle 29/12)
     m = re.search(r"[\w.+-]+@[\w-]+(\.[\w-]+)+", email)
     email = m.group(0) if m else ""
     first, _, last = name.title().partition(" ") if name.islower() else name.partition(" ")
