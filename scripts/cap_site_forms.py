@@ -20,11 +20,39 @@ from _common import ROOT, load_dotenv
 load_dotenv()
 from cli_anything.gohighlevel.utils.agency import BACKEND, Agency  # noqa: E402
 from wp_site_forms import latest_form  # noqa: E402
+from pp_lead_email import email_step, insert_after, put  # noqa: E402
 
 LOC = "0FSiPPwFKaeanOv7FUIg"
 FORMS = ["CVLHhZAk0Tj0tGYEIaEZ", "jDqqfx8kgmtad7vgiBuO"]
 FLOW_NAME = "Website Form Fill To Pipeline"
 BDIR = ROOT / "backup" / "capital-lawn-pool-llc"
+# 29/12 (site live on capitallawnandpool.com): e-mail alert to Zuriel after the SMS, same as WP Pools/Bonneville/Smart Chem
+TO = ["capitallandp@gmail.com"]  # Business Email custom value = Zuriel's user e-mail
+SUBJECT = "🚨 New website lead: {{contact.name}}"
+HEAD = "🚨 NEW LEAD FROM YOUR WEBSITE 🚨"
+LINES = ["Name: {{contact.name}}", "Phone: {{contact.phone}}", "Email: {{contact.email}}",
+         "The card is in Opportunities → Pool Leads → New Lead."]
+
+
+def email(a: Agency, flow: str, apply: bool) -> None:
+    live = a.workflow(LOC, flow)
+    tpl = live["workflowData"]["templates"]
+    if any(s["type"] == "internal_notification" and s["attributes"].get("type") == "email" for s in tpl):
+        print("flow: e-mail já existe"); return
+    after = next(s for s in tpl if s["type"] == "internal_notification" and s["attributes"].get("type") == "sms")["id"]
+    for to in TO:
+        st = email_step(SUBJECT, HEAD, LINES, to)
+        tpl = insert_after(tpl, after, st)
+        after = st["id"]
+    print("flow:", [s["name"] for s in sorted(tpl, key=lambda s: s.get("order", 0))])
+    if not apply:
+        return
+    put(a, LOC, flow, live, tpl)
+    time.sleep(5)
+    chk = a.workflow(LOC, flow)
+    t2 = chk["workflowData"]["templates"]
+    ok = len(t2) == len(tpl) and chk["status"] == live["status"] and chk.get("allowMultiple") == live.get("allowMultiple")
+    print(("✓" if ok else "✗ VERIFICAR"), chk["status"], [s["name"] for s in sorted(t2, key=lambda s: s.get("order", 0))])
 
 
 def flow_id(a: Agency) -> str:
@@ -74,6 +102,7 @@ def main() -> int:
             print(("✓" if p2.get("enableCountryPicker") and len(chk["form"]["fields"]) == len(fd["form"]["fields"])
                    and str(chk["form"]["formAction"].get("actionType")) == "2" else "✗ VERIFICAR"), "form salvo")
     trigger(a, flow, args.apply)
+    email(a, flow, args.apply)
     return 0
 
 
