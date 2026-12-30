@@ -46,6 +46,7 @@ entregue às 9h08, porque o item veio copiado do recap anterior. Montar "O que �
 antes de listar cada item, conferir a seção "Concluído há pouco", o fim do log e o estado ao vivo. Feito = não aparece.
 
 ## Concluído há pouco (não pedir, não refazer; apagar linhas com mais de 10 dias)
+- 29/12 noite **Miracle – Business Info do Frank** (Basecamp 10645042849) conferido: nome legal, EIN, endereço, fuso, link de review batem com o GHL; custom value Service Area estava vazio → 'Cape Coral and Fort Myers, FL' (backup). Frank quer foco em Cape Coral, sem Punta Gorda/Port Charlotte (Ads = Val).
 - 29/12 **East Orlando – linha do postal (689) 308-1175** (comprada pelo Frank): encaminha ao Luis + tag postcard por ligação (`pd_eo_postcard_line.py`, backup). LP nova da LWR (Atif) já usa o form/linha do postal: nada no CRM. Respostas (c)/(e) na fila do turno; Smart Chem (a) idem.
 - 29/12 **Miracle Pools – linha (239) 766-5713** encaminha ao Greg e é o A2P Verification Number (18:20 UTC, backup). Checklist de onboarding conferido; comentários na fila do turno 30/12 (d).
 - 29/12 **Bonneville – quiz Meta no CRM**: form zjdjUF2bOEI6lwl36eod → "Meta Ads LP - Hot Tub Repair Quiz" publicado e testado (`bn_meta_lp.py`), redirect do obrigado corrigido, Atif/Val avisados na tarefa 1k5hqkfj51e.
