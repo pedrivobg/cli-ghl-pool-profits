@@ -46,6 +46,7 @@ entregue às 9h08, porque o item veio copiado do recap anterior. Montar "O que �
 antes de listar cada item, conferir a seção "Concluído há pouco", o fim do log e o estado ao vivo. Feito = não aparece.
 
 ## Concluído há pouco (não pedir, não refazer; apagar linhas com mais de 10 dias)
+- 30/12 **LWR postcard – design novo do Atif no domínio** (Val, Group DM 2kyd9h1f-5614): funil "Postcard - Free Quote - Lakewood Ranch v2" `uGrjTiZW33peeMS6j4Hz` (`pd_lwr_postcard_page.py --v2`): lakewoodranchflorida.poolduck.com/pool-service-lakewood-ranch-v2 + /postcard-thank-you-v2; página atual, QR e form intocados. Val respondida (80140077400148). Se o cliente aprovar: trocar a página atual pelo v2 (ou form → obrigado v2).
 - 30/12 **Fila do turno 30/12 postada**: Success Team (Smart Chem 80140077399070, Capital 80140077399076); 7 tarefas Capital e 6 Miracle comentadas (concluídas fechadas); Open Loops 1k5hqkfjj9d e 1k5hqkfjhj4 fechados. `pp_new_account` só compra número com `--buy`.
 - 29/12 **Miracle Pools – linha (239) 766-5713** encaminha ao Greg e é o A2P Verification Number (18:20 UTC, backup). Checklist de onboarding conferido; comentários na fila do turno 30/12 (d).
 - 29/12 **Bonneville – quiz Meta no CRM**: form zjdjUF2bOEI6lwl36eod → "Meta Ads LP - Hot Tub Repair Quiz" publicado e testado (`bn_meta_lp.py`), redirect do obrigado corrigido, Atif/Val avisados na tarefa 1k5hqkfj51e.

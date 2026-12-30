@@ -4,6 +4,7 @@ task 1k5hqkff4z6). Same mechanics as pd_lwr_commercial_page.py (03/11), describe
 
     python3 scripts/pd_lwr_postcard_page.py export                       # Pool Profits token: Atif's pages → dump/poolduck
     GHL_AGENCY=poolduck python3 scripts/pd_lwr_postcard_page.py plan|apply
+    ... --v2 export|plan|apply   # Atif's NEW design (Val 30/12) on its own funnel/paths (*-v2), live page and form untouched
 
 Differences: source funnel "Postcard - Free Quote - Lakewood Ranch" `ViZ19d4nMPZfkgObHsVB`; LWR funnel = clone of the
 commercial funnel; the pages keep the postcard line (941) 841-7860 (no phone swap: calls are tagged "postcard"); form
@@ -47,6 +48,15 @@ FORM = "DnXtXJJcDLbPjn2WcCNb"
 FORM_NAME = "Postcard - Free Quote"
 SRC = ROOT / "dump" / "poolduck" / "postcard-pages.json"
 BDIR = ROOT / "backup" / "pool-duck-lakewood-ranch"
+V2 = "--v2" in sys.argv  # second copy: new funnel + paths with -v2, clone of the live postcard funnel, form not changed
+if V2:
+    sys.argv.remove("--v2")
+    NAME, CLONE_OF = NAME + " v2", "k7QecKR5TUbN5uqvdRIT"
+    SRC = SRC.with_name("postcard-pages-v2.json")
+
+
+def vpath(url: str) -> str:
+    return url + "-v2" if V2 else url
 
 
 def export() -> int:
@@ -88,7 +98,7 @@ def settings(f: dict, head: str) -> dict:
 
 def landing_path() -> str:
     """Public URL of the postcard = Atif's landing step path (his funnel path is /postcard---free-quote---…)."""
-    return json.loads(SRC.read_text())["steps"][0]["url"]
+    return vpath(json.loads(SRC.read_text())["steps"][0]["url"])
 
 
 def src_funnel() -> dict:
@@ -147,11 +157,11 @@ def main() -> int:
                 break
     steps = sorted(f["steps"], key=lambda s: s["sequence"])
     head = funnel(a, GOOGLE_FUNNEL).get("trackingCodeHead") or ""
-    thanks = HOST + src["steps"][1]["url"]
+    thanks = HOST + vpath(src["steps"][1]["url"])
     print(f"   funil {f['_id']}: {f.get('url')} → {landing_path()} · domínio {f.get('domainId') or '-'} → {DOMAIN} · "
           f"tag Google Ads {'AW-' + head.split('AW-')[1][:11] if 'AW-' in head else '—'}")
     for s, new in zip(steps, src["steps"]):
-        print(f"   passo {s['name']!r} {s['url']} → {new['name']!r} {new['url']} · página {s['pages'][0]}")
+        print(f"   passo {s['name']!r} {s['url']} → {new['name']!r} {vpath(new['url'])} · página {s['pages'][0]}")
     _, fd = latest_form_data(a, FORM)
     act = fd["form"]["formAction"]
     print(f"   form {FORM}: ação {act.get('actionType')} {act.get('redirect_url') or ''} → redireciona para {thanks}")
@@ -162,7 +172,7 @@ def main() -> int:
     (BDIR / f"funnel-{f['_id']}-{stamp}.json").write_text(json.dumps(f))
     for i, (s, new) in enumerate(zip(steps, src["steps"])):
         cur = a.call("GET", BACKEND, f"/funnels/funnel/{f['_id']}/step/{s['id']}")["data"]
-        url = new["url"] + ("-page" if i == 0 else "")  # the funnel path (= Atif's landing path) serves step 1
+        url = vpath(new["url"]) + ("-page" if i == 0 else "")  # the funnel path (= Atif's landing path) serves step 1
         a.call("PUT", BACKEND, f"/funnels/funnel/step/{f['_id']}",
                body={**cur, "sequence": str(cur["sequence"]), "stepId": s["id"], "name": new["name"], "url": url,
                      "locationId": LWR, "funnelId": f["_id"]})
@@ -177,6 +187,12 @@ def main() -> int:
         a.call("POST", BACKEND, f"/funnels/funnel/funnel-page/{pid}", body={"meta": meta, "name": new["name"]})
         print(f"   ✓ página {new['name']}: corpo do Atif ({n}x 941-841-7860 mantido), título {meta.get('title')!r}")
     a.call("POST", BACKEND, "/funnels/funnel/update-settings", body=settings(f, head))
+    if V2:
+        time.sleep(8)
+        f = funnel(a, f["_id"])
+        print(f"   funil v2: {f.get('url')} · domínio {f.get('domainId')} · passos {[(s['name'], s['url']) for s in f['steps']]}"
+              f" · form {FORM} NÃO mexido (o envio segue para o obrigado atual)")
+        return 0
     (BDIR / f"form-{FORM}-{stamp}.json").write_text(json.dumps(fd))
     fd["form"]["formAction"] = {**act, "actionType": "1", "redirectUrl": thanks, "redirect_url": thanks}
     a.call("POST", BACKEND, f"/forms/{FORM}", body={"name": FORM_NAME, "formData": keep_redirect(fd)})
