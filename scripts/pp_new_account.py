@@ -50,6 +50,7 @@ BACKEND = pp_a2p.BACKEND
 LINES = ["Website & GBP", "Google Ads", "Facebook Ads"]  # SOP: three numbers per client (main first)
 # fewer lines when the team says so (location id -> how many numbers; Frank 20/11: WP Pools = 2, no Facebook line for now)
 LINE_CAP = {"76DHw4YX0Tycmqcu1Ddb": 2}
+BUY = False  # Pedro 28/12: number purchases are the team's (Frank); --buy only when someone asked Pedro to buy
 IRS_OK = json.loads((ROOT / "config" / "a2p_irs_ok.json").read_text()).get("accounts", {})  # Pedro 15/12: brand = IRS letter
 USER_LIKE_LOC = "0FSiPPwFKaeanOv7FUIg"  # Capital Lawn & Pool: its admin's permissions are copied to a new account's owner
 
@@ -231,15 +232,15 @@ def process(a: Agency, loc: dict, apply: bool, submit: bool) -> list[str]:
             if not picks:
                 say(f"   phone: no {target[2:5]} numbers available")
             for pick in picks:
-                if apply:
+                if apply and BUY:
                     a.call("POST", BACKEND, f"/phone-system/numbers/location/{lid}/purchase", body={
                         "addressSid": "", "bundleSid": "", "countryCode": "US", "numberType": "local",
                         "phoneNumber": pick["phoneNumber"], "stripeAccountId": "", "locality": pick.get("locality", ""),
                         "region": pick.get("region", ""), "paymentIntentId": "", "paymentMethodId": "",
                         "fingerprintId": avail.get("fingerprintId"), "skipLocationKYC": False})
                     nums.append(pick["phoneNumber"])
-                say(f"   phone: {'bought' if apply else 'would buy'} {pick['phoneNumber']} ({pick.get('locality')})")
-            if apply and picks:
+                say(f"   phone: {'bought' if apply and BUY else 'would buy (team buys; --buy only if someone asked Pedro)'} {pick['phoneNumber']} ({pick.get('locality')})")
+            if apply and BUY and picks:
                 time.sleep(5)
                 tw = pp_a2p.twilio(a, lid)
                 names = dict(tw.get("numberName") or {})
@@ -388,7 +389,10 @@ def main() -> None:
     p.add_argument("--scan", action="store_true", help="sub-accounts created in the last 30 days")
     p.add_argument("--apply", action="store_true")
     p.add_argument("--submit", action="store_true")
+    p.add_argument("--buy", action="store_true", help="really buy missing numbers (Pedro 28/12: only on request)")
     args = p.parse_args()
+    global BUY
+    BUY = args.buy
     a = Agency()
     locs = a.locations()
     if args.scan:
