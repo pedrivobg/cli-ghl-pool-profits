@@ -176,6 +176,9 @@
   auditoria de quinta). `meta.ivr[].answeredBy: machine_start` NÃO quer dizer caixa postal: veio assim em ligação atendida
   por pessoa (teste do Pedro e ligação real de 2 min, 12/11). Desligar um IVR que ouve número de outra conta não mexe na
   linha da outra conta (testado 12/11).
+- **"O número toca uma vez e cai" = ver primeiro se a conta está pausada** (Capital 31/12): `GET /locations/{id}` → `activeStatusDetails.isActive` false +
+  `settings.saasSettings.stripePlanDetails.subscriptionStatus` (`incomplete` = pagamento não concluído). A pausa põe os fluxos em draft com `reason: LOCATION_PAUSED`
+  (só esses estavam publicados: conferir a volta deles depois). Número e encaminhamento podem estar certos. Despausar = cobrança (Frank/Ed), nunca por conta própria.
 - **Triagem de chamadas do iPhone derruba IVR que toca celular** (Blissful 31/12): "record your name and reason for calling" atende a ligação →
   `dialCallStatus` completed → o próximo toque e o `missed call` nunca acontecem. Antes de pôr celular no IVR: dono em Settings > Apps > Phone >
   Screen Unknown Callers > Never + ligação de teste (a gravação está em `/conversations/messages/{id}/locations/{loc}/recording`). Desfazer = workflow em
