@@ -172,6 +172,10 @@
   auditoria de quinta). `meta.ivr[].answeredBy: machine_start` NÃO quer dizer caixa postal: veio assim em ligação atendida
   por pessoa (teste do Pedro e ligação real de 2 min, 12/11). Desligar um IVR que ouve número de outra conta não mexe na
   linha da outra conta (testado 12/11).
+- **Triagem de chamadas do iPhone derruba IVR que toca celular** (Blissful 31/12): "record your name and reason for calling" atende a ligação →
+  `dialCallStatus` completed → o próximo toque e o `missed call` nunca acontecem. Antes de pôr celular no IVR: dono em Settings > Apps > Phone >
+  Screen Unknown Callers > Never + ligação de teste (a gravação está em `/conversations/messages/{id}/locations/{loc}/recording`). Desfazer = workflow em
+  draft: `inboundCallService` continua apontando para ele, mas a linha toca o encaminhamento normal (Precision 17/11).
 - IVR: gatilho `ivr_incoming_call` publicado liga o número ao workflow (`inboundCallService`). Com IVR,
   toda ligação de entrada vira "completed" → gatilhos de chamada perdida param; marcar `missed call`
   dentro do IVR (`scripts/pp_ivr.py`). Número externo em `ivr_connect_call.customNumbers`:

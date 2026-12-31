@@ -35,7 +35,9 @@ from cli_anything.gohighlevel.utils.agency import SERVICES, Agency, match_locati
 SKIP = {"Kvdj7o189zlS3caaCNuX", "ry6sFIgFjqY8XLwTVYEj", "hmzX5j1dPhOQKX2dH4kf", "6lzYFANJTxKkAUA8Z18b",
         "XPTb5f0mJ9i1rEuGcbMx", "9RRhRHphfPCXM1glTaqL"}  # snapshot master/old, Test Snapshot, test inc, sample, billing
 # IVRs left in draft on purpose (the line still rings through its forwarding): reported as info, not ERRO.
-INTENTIONAL_DRAFT = {("JJnmzad1jSExS24aAOjq", "IVR SPAM Detection")}  # Blue Lagoon: client asked to drop the IVR (17/11)
+INTENTIONAL_DRAFT = {("JJnmzad1jSExS24aAOjq", "IVR SPAM Detection"),  # Blue Lagoon: client asked to drop the IVR (17/11)
+                     # Blissful: Jason's iPhone call screening answers the ring; line forwards to eVoice (31/12)
+                     ("KEJlwJ9kRS8u9QM5kv1X", "Sequential Call Routing")}
 
 
 def digits(n: str) -> str:
