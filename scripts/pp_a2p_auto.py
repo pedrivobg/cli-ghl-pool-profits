@@ -18,13 +18,14 @@ import datetime as dt
 import json
 import re
 import sys
+import time
 
 from _common import ROOT, load_dotenv, slugify
 
 load_dotenv()
-from cli_anything.gohighlevel.utils.agency import Agency, match_location  # noqa: E402
+from cli_anything.gohighlevel.utils.agency import BACKEND, SERVICES, Agency, match_location  # noqa: E402
 import pp_a2p  # noqa: E402
-from pp_new_account import live  # noqa: E402
+from pp_new_account import a2p_site, live  # noqa: E402
 
 CFG = ROOT / "config" / "a2p_irs_ok.json"
 norm = lambda s: re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()  # noqa: E731  case and punctuation only
@@ -48,6 +49,35 @@ def letter(a: Agency, args) -> int:
     return 0
 
 
+def prep_site(a: Agency, lid: str, name: str, dry: bool) -> str:
+    """The domain of the A2P website (go.<domain>), with the snapshot leftovers fixed at any account age: privacy step
+    /privacy-policy-440453 -> /privacy-policy (404 otherwise, WP Pools 31/12) and empty Privacy/Terms custom values."""
+    site = (a2p_site(a, lid)[0] or "").rstrip("/").lower()
+    if not site:
+        return ""
+    for f in a.call("GET", SERVICES, "/funnels/funnel/list", params={"locationId": lid}).get("funnels", []):
+        for st in f.get("steps", []) if "a2p" in (f.get("name") or "").lower() else []:
+            if re.fullmatch(r"/privacy-policy-\d+", st.get("url") or ""):
+                print(f"{name}: privacy page {st['url']} -> /privacy-policy{' (dry)' if dry else ''}")
+                if not dry:
+                    cur = a.call("GET", BACKEND, f"/funnels/funnel/{f['_id']}/step/{st['id']}")["data"]
+                    pp_a2p.backup(slugify(name), f"a2p-step-{st['id']}.json", cur)
+                    a.call("PUT", BACKEND, f"/funnels/funnel/step/{f['_id']}", body={
+                        **cur, "sequence": str(cur["sequence"]), "stepId": st["id"], "url": "/privacy-policy",
+                        "locationId": lid, "funnelId": f["_id"]})
+                    time.sleep(30)  # the live domain picks the new path up in under a minute
+    return site
+
+
+def fill_links(a: Agency, lid: str, name: str, site: str) -> None:
+    for cv in a.custom_values(lid):
+        path = {"privacy policy": "privacy-policy", "terms of use": "terms-of-use"}.get((cv.get("name") or "").strip().lower())
+        if path and not cv.get("value"):
+            a.call("PUT", SERVICES, f"/locations/{lid}/customValues/{cv['id']}",
+                   body={"name": cv["name"], "value": f"{site}/{path}"})
+            print(f"{name}: custom value {cv['name']} -> {site}/{path}")
+
+
 def run(a: Agency, dry: bool) -> int:
     mine = {l["id"]: l for l in a.locations()}
     for lid in json.loads(CFG.read_text())["accounts"]:
@@ -60,13 +90,12 @@ def run(a: Agency, dry: bool) -> int:
                 print(f"{name}: brand {st['brand'] or '—'}, campaign {st['campaign'] or '—'} {st['campaign_errors'] or ''}")
                 continue
             full, tw = a.location(lid), pp_a2p.twilio(a, lid)
-            # A2P pages live on go.<domain> (Privacy Policy custom value), not on the client's main website
-            site = (pp_a2p.a2p_site(mine[lid], a) or (full.get("website") or "").rstrip("/")).lower()
+            site = prep_site(a, lid, name, dry)  # the A2P website's own domain, never the client's main website
             wait = [f"profile: {', '.join(st['profile_missing'])}"] if st["profile_missing"] else []
             wait += [] if st["numbers"] else ["number"]
             pages = ("privacy-policy", "terms-of-use", "contact-us")
             if not site or not all(live(f"{site}/{p}") for p in pages):
-                wait.append(f"site ({site or 'none'})")
+                wait.append(f"site ({site or 'no domain connected'})")
             if wait:
                 print(f"{name}: waiting on {'; '.join(wait)}")
                 continue
@@ -78,6 +107,7 @@ def run(a: Agency, dry: bool) -> int:
             if dry:
                 print(f"{name}: READY ({rev.get('passedChecks')}/{rev.get('totalChecks')}), would submit")
                 continue
+            fill_links(a, lid, name, site)
             pp_a2p.backup(slugify(full["name"]), "twilio-accounts-before-submit.json", tw)
             cd = pp_a2p.build_campaign(a, full, site, rev.get("optInValidationId", ""))
             a.call("PUT", pp_a2p.BACKEND, f"/phone-system/twilio-accounts?locationId={lid}", body={"campaignDetails": cd})

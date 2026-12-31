@@ -211,6 +211,9 @@
   `run` envia sozinho quando número, perfil, site e revisão do GHL estão ok. Não pedir clique nem "pode enviar". Reenvio de A2P recusado
   continua sendo decisão do Pedro. Travava porque a lista `config/a2p_irs_ok.json` estava vazia, a rodada só via contas de 30 dias da
   Pool Profits e o texto antigo dizia "só com OK do Pedro".
+  31/12 (WP Pools): o `run` também arruma, em conta de qualquer idade, a página de privacidade do snapshot (`/privacy-policy-<n>` → `/privacy-policy`, senão
+  404 e a operadora pode recusar) e os custom values Privacy/Terms vazios; o site vem do domínio ligado ao site do A2P, nunca do site principal do cliente.
+  Se a rotina for barrada no envio, a falta é de permissão na rotina (o prompt dela não cita a autorização; só o Pedro edita), não de aprovação do Pedro.
 - **Dashboard padrão** (Pedro 10/11: o da SwimReady, da reunião): "Pool Profits Dashboard" (16 widgets) na Snapshot Pool Profits
   e como padrão em todas as contas de cliente (`scripts/pp_dashboard.py`; o `pp_new_account.py` faz nas novas). Copiar entre
   contas: `POST services /reporting/dashboards/{id}/duplicate {locationId, targetLocationId, title}` (a cópia vem privada) →
