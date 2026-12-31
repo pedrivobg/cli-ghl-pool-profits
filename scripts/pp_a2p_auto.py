@@ -60,7 +60,8 @@ def run(a: Agency, dry: bool) -> int:
                 print(f"{name}: brand {st['brand'] or '—'}, campaign {st['campaign'] or '—'} {st['campaign_errors'] or ''}")
                 continue
             full, tw = a.location(lid), pp_a2p.twilio(a, lid)
-            site = ((full.get("website") or "").rstrip("/")).lower()
+            # A2P pages live on go.<domain> (Privacy Policy custom value), not on the client's main website
+            site = (pp_a2p.a2p_site(mine[lid], a) or (full.get("website") or "").rstrip("/")).lower()
             wait = [f"profile: {', '.join(st['profile_missing'])}"] if st["profile_missing"] else []
             wait += [] if st["numbers"] else ["number"]
             pages = ("privacy-policy", "terms-of-use", "contact-us")
