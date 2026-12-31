@@ -81,7 +81,7 @@ O n8n (Pedro Inbox Watch, nó "Daily new-accounts item") manda esse item uma vez
 2. `P/pp_new_account.py --scan` (ler o plano) → `P/pp_new_account.py --scan --apply --submit`.
 2b. **A2P automático (Pedro 29/12, envio pago autorizado de forma permanente; as duas agências, qualquer idade de conta)**: carta do IRS nova
    (Gmail/Basecamp/ClickUp) → ler o PDF → `P/pp_a2p_auto.py letter -n "<conta>" --legal … --ein … --address … --zip … --src "CP575B <data>"`
-   (não bateu → corrigir o perfil pela carta e repetir). Depois, todo dia: `P/pp_a2p_auto.py run` e `GHL_AGENCY=poolduck P/pp_a2p_auto.py run`.
+   (não bateu → corrigir o perfil pela carta e repetir). Depois, todo dia, da raiz do repo e cada um sozinho na chamada, exatamente assim (permissão liberada pelo Pedro 31/12): `python3 scripts/pp_a2p_auto.py run` e `GHL_AGENCY=poolduck python3 scripts/pp_a2p_auto.py run`.
    Mudou para APPROVED/VERIFIED → avisar quem pediu. Não pedir ok ao Pedro; só recusado/FAILED vai para ele.
 3. Toda sub-conta criada nos últimos 30 dias: `pp_dump` + `pp_audit` + `pp_ready`. Sem a sequência do modelo (sem os workflows
    V9, ALTA no audit ou ERRO no ready) → seções 1–3 acima completas (usuário = representante em todo aviso/tarefa).
