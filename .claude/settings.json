@@ -9,7 +9,9 @@
       "mcp__Basecamp__*",
       "mcp__n8n",
       "mcp__n8n__*",
-      "mcp__Google_Drive__*"
+      "mcp__Google_Drive__*",
+      "Bash(python3 scripts/pp_a2p_auto.py run)",
+      "Bash(GHL_AGENCY=poolduck python3 scripts/pp_a2p_auto.py run)"
     ]
   }
 }
