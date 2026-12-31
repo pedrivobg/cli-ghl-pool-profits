@@ -1,6 +1,7 @@
 {
  "_doc": "Accounts whose IRS letter (CP 575/147C) matched the A2P profile. Written by scripts/pp_a2p_auto.py letter; pp_a2p_auto.py run submits them automatically (standing approval, Pedro 29/12). No client data here.",
  "accounts": {
-  "m2glhRgphyM7uXh4Rc8u": "Pool Duck East Orlando: CP575B 16/10/2026, matched 2026-12-29"
+  "m2glhRgphyM7uXh4Rc8u": "Pool Duck East Orlando: CP575B 16/10/2026, matched 2026-12-29",
+  "aGbVqAxRmOcXMlUWOPb4": "ACORB POOLS: CP575A 03/30/2023, matched 2026-12-31"
  }
 }
