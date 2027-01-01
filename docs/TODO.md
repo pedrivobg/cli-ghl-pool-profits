@@ -79,6 +79,7 @@ antes de listar cada item, conferir a seção "Concluído há pouco", o fim do l
 
 ## Aberto hoje
 
+- 1/1 **Blue Lagoon – Caila: "AI Answering Service"** (Basecamp 10650741984, cliente vê; Open Loop 1k5hqkfjr85, prazo seg 4/1): querem trocar a Mae (atendente de IA) por algo nosso. Serviço novo/preço → [Aprovar] com rascunho no recap 01/01 (tarde); depois do OK do Pedro, postar no turno e fechar o Open Loop.
 - 1/1 **Smart Chem – Steve pediu 12 mudanças no site (Lovable) + Ads** (Basecamp 10627007342, comentário 10650622638, para o time, lançamento do Ads na semana que vem): site/Ads = Val/Atif. Minha parte no turno de seg 4/1: ver se o form de agendamento do site é o do CRM (item 5: tipo de piscina só saltwater; e-mail de aviso tem que chegar no Service@ da Smart Chem) e ajustar/testar com ZZ; sem resposta ao cliente sem [Aprovar].
 - 31/12 **Capital Lawn – conta REATIVADA 31/12 20:09 UTC** ("Re-activated from stripe webhook", assinatura active; conferido 1/1 00:05 UTC): 19 fluxos publicados de novo, `pp_call_check --only Capital` ok (linha Website & GBP (916) 312-4701 → celular do Zuriel). Frank já avisou o cliente (ClickUp 31/12 20:29). Falta só: 1 ligação de teste real (Pedro, opcional) ou a 1ª ligação real na conversa.
 
