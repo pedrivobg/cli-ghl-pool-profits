@@ -46,6 +46,7 @@ entregue às 9h08, porque o item veio copiado do recap anterior. Montar "O que �
 antes de listar cada item, conferir a seção "Concluído há pouco", o fim do log e o estado ao vivo. Feito = não aparece.
 
 ## Concluído há pouco (não pedir, não refazer; apagar linhas com mais de 10 dias)
+- 1/1 Check-in proativo do dia: nada enviado (feriado dos EUA); próximo dia útil seg 4/1.
 - 1/1 Val criou no ClickUp (Pool Duck Onboarding) o checklist L06/E05/W18 já como done (registro do que fiz 28–31/12): nada a responder.
 - 31/12 **Capital Lawn reativada** 20:09 UTC (fluxos publicados, linha ok); **WP Pools A2P enviado** (não pedir "pode enviar").
 - 31/12 **WP Pools – carta do IRS (CP 575 A, WPRETAIL LLC)** mandada pelo Frank na DM: perfil A2P corrigido para a carta (nome legal WPRETAIL LLC, endereço da carta; backup; Business Address público continua o de Ionia) e `pp_a2p_auto.py letter` ✓. Revisão do GHL 23/23. **A2P ENVIADO 31/12 19:2x UTC**; 19:42 UTC: brand APPROVED, campanha IN_PROGRESS. Nada do Pedro; VERIFIED → avisar o Frank no turno. `pp_a2p_auto run` pega o site do domínio ligado ao site do A2P e arruma a página de privacidade.
